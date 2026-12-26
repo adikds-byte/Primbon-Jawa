@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BERKAH JAWA × ZODIAK PRO v2.1 — Weton, Neptu, Zodiak, 3D Earth &amp; My Aplikasi</title>
+<title>BERKAH JAWA × ZODIAK PRO v2.2 — Weton, Neptu, Zodiak, 3D Earth, Cyber Guard &amp; Music Pro</title>
 <meta name="description" content="Aplikasi profesional Ramal Weton, Hitung Neptu, Zodiak &amp; Shio, Kalender Jawa &amp; Hijriyah, Kecocokan Pegat-Pesthi, Ensiklopedia Budaya Jawa, Chatbot AI Visual, Help System, dan Animasi 3D Bumi Nyata.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://noembed.com https://*.ytimg.com https://cdn.tailwindcss.com https://cdnjs.cloudflare.com;">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 if (window.tailwind) tailwind.config = {
@@ -579,21 +581,57 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
 }
 #siriPanel.on { display: block; animation: popIn .28s var(--ease); }
 
-/* Draggable Ambient Gamelan Music Player */
+/* ============ v2.2: BERKAH MUSIC PRO (GAMELAN + LOKAL + YOUTUBE) ============ */
 #mpPanel {
-  position: fixed; left: 16px; bottom: 16px; z-index: 1105; width: min(330px, calc(100vw - 32px));
-  border-radius: 16px; border: 1.5px solid rgba(168, 85, 247, .55);
-  background: linear-gradient(165deg, rgba(24, 10, 42, .97), rgba(6, 8, 22, .99));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .85); display: none; flex-direction: column; overflow: hidden;
+  position: fixed; left: 16px; bottom: 16px; z-index: 1105; width: min(370px, calc(100vw - 24px));
+  max-height: calc(100vh - 36px); display: none; flex-direction: column;
+  background: linear-gradient(165deg, rgba(20, 11, 40, .97), rgba(6, 10, 26, .98));
+  backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(168, 85, 247, .52); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .78), 0 0 26px rgba(139, 92, 246, .24);
+  overflow: hidden;
 }
 #mpPanel.on { display: flex; animation: popIn .28s var(--ease); }
-.mp-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; cursor: grab; background: linear-gradient(90deg, rgba(88, 28, 135, .65), rgba(30, 27, 75, .5)); border-bottom: 1px solid rgba(168, 85, 247, .35); color: #f5d0fe; touch-action: none; }
-.mp-eq { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+#mpPanel.min { width: min(290px, calc(100vw - 24px)); }
+#mpPanel.min .mp-body { display: none; }
+#mpPanel.drag-over { border-color: #34d399; box-shadow: 0 0 0 3px rgba(16, 185, 129, .38); }
+.mp-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; cursor: grab; background: linear-gradient(90deg, rgba(88, 28, 135, .78), rgba(15, 23, 42, .88)); border-bottom: 1px solid rgba(168, 85, 247, .38); color: #f5d0fe; touch-action: none; }
+.mp-body { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: calc(100vh - 86px); }
+.mp-now { background: linear-gradient(135deg, rgba(88, 28, 135, .32), rgba(15, 23, 42, .68)); border: 1px solid rgba(168, 85, 247, .35); border-radius: 11px; padding: 8px 10px; }
+.mp-eq { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
 .mp-eq i { width: 3px; border-radius: 2px; background: linear-gradient(180deg, #f0abfc, #22d3ee); height: 25%; transition: height .2s; }
 .mp-eq.playing i { animation: mpBar .8s ease-in-out infinite alternate; }
 .mp-eq.playing i:nth-child(2n) { animation-duration: .58s; }
 .mp-eq.playing i:nth-child(3n) { animation-duration: 1.02s; }
 @keyframes mpBar { from { height: 16%; } to { height: 100%; } }
+.mp-yt-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #020617; border: 1px solid rgba(56, 189, 248, .34); }
+.mp-yt-wrap.hidden-vid { aspect-ratio: auto; border: none; opacity: 0; pointer-events: none; position: absolute; left: -9999px; width: 200px; height: 120px; }
+.mp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.mp-tab { padding: 5px 6px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, .22); background: rgba(15, 23, 42, .65); color: #cbd5e1; font-size: .64rem; font-weight: 700; cursor: pointer; font-family: 'JetBrains Mono', monospace; transition: .16s; }
+.mp-tab.on { background: linear-gradient(135deg, rgba(126, 34, 206, .82), rgba(14, 116, 144, .72)); border-color: #c084fc; color: #fff; }
+.mp-ctrls { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.mp-mini-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, .26); background: rgba(15, 23, 42, .7); color: #cbd5e1; cursor: pointer; display: grid; place-items: center; font-size: .68rem; transition: .15s; }
+.mp-mini-btn:hover { border-color: #c084fc; color: #fff; }
+.mp-mini-btn.on { border-color: #22d3ee; color: #67e8f9; background: rgba(8, 145, 178, .3); }
+.mp-list { display: flex; flex-direction: column; gap: 4px; max-height: 185px; overflow-y: auto; padding-right: 2px; }
+.mp-item { display: flex; align-items: center; gap: 6px; padding: 6px 7px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, .16); background: rgba(15, 23, 42, .52); font-size: .68rem; color: #e2e8f0; cursor: pointer; transition: .14s; }
+.mp-item:hover { border-color: rgba(192, 132, 252, .55); }
+.mp-item.active { border-color: #a855f7; background: rgba(107, 33, 168, .36); }
+.mp-item-meta { flex: 1; min-width: 0; }
+.mp-item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.mp-item-sub { font-size: .58rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', monospace; }
+.mp-item-acts { display: flex; gap: 3px; flex-shrink: 0; }
+.mp-item-acts button { width: 20px; height: 20px; border-radius: 5px; border: none; background: rgba(30, 41, 59, .88); color: #cbd5e1; cursor: pointer; font-size: .58rem; display: grid; place-items: center; }
+.mp-item-acts button:hover { color: #fff; background: rgba(126, 34, 206, .75); }
+.mp-src-badge { font-size: .55rem; padding: 1px 5px; border-radius: 99px; font-weight: 800; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+.mp-src-yt { background: rgba(239, 68, 68, .26); color: #fca5a5; }
+.mp-src-loc { background: rgba(16, 185, 129, .24); color: #6ee7b7; }
+.mp-src-gam { background: rgba(168, 85, 247, .26); color: #d8b4fe; }
+.mp-inp { width: 100%; background: rgba(2, 6, 23, .78); border: 1px solid rgba(148, 163, 184, .3); border-radius: 8px; padding: 6px 8px; color: #f1f5f9; font-size: .7rem; outline: none; }
+.mp-inp:focus { border-color: #22d3ee; }
+.mp-row { display: flex; gap: 5px; align-items: center; }
+.mp-time { display: flex; justify-content: space-between; font-size: .58rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+.mp-err { font-size: .63rem; padding: 6px 8px; border-radius: 8px; background: rgba(244, 63, 94, .18); border: 1px solid rgba(244, 63, 94, .45); color: #fecdd3; display: none; line-height: 1.45; }
 
 /* ============ MODALS & SEARCH & TOASTS ============ */
 .modal-back {
@@ -732,6 +770,13 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
 }
 .creator-link-row:hover { border-color: var(--cy); transform: translateX(2px); }
 
+/* ============ v2.2: CYBER GUARD PRO OVERLAY & SELECTION LOCK ============ */
+#guardHudOv { z-index: 3200 !important; }
+body.bj-no-select, body.bj-no-select * { -webkit-user-select: none; user-select: none; }
+body.bj-no-select input, body.bj-no-select textarea, body.bj-no-select select, body.bj-no-select [contenteditable="true"] {
+  -webkit-user-select: text !important; user-select: text !important;
+}
+
 </style>
 </head>
 <body>
@@ -745,7 +790,7 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
   </div>
   <div>
     <div class="font-tech" style="font-size:clamp(1.15rem,3vw,1.65rem);font-weight:900;letter-spacing:.1em;background:linear-gradient(92deg,#34d399,#22d3ee,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent">BERKAH JAWA × ZODIAK PRO</div>
-    <div class="font-mono" style="font-size:.68rem;letter-spacing:.26em;color:#94a3b8;margin-top:4px">COMMAND CENTRE v2.1 · WETON · NEPTU · ZODIAK · HIJRIYAH</div>
+    <div class="font-mono" style="font-size:.68rem;letter-spacing:.26em;color:#94a3b8;margin-top:4px">COMMAND CENTRE v2.2 · WETON · NEPTU · ZODIAK · HIJRIYAH</div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 14px;border-radius:99px;background:rgba(2,6,23,.82);border:1px solid rgba(34,211,238,.42)">
     <span id="bootClock" class="font-mono" style="font-size:.74rem;font-weight:800;color:#6ee7b7">--:--:-- WIB</span>
@@ -808,7 +853,7 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
     </div>
   </div>
 
-  <a id="ssWalkerCorner" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener" title="Buka My Profil — Ir. Mohamad Hartadi" onclick="event.stopPropagation()">
+  <a id="ssWalkerCorner" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer" title="Buka My Profil — Ir. Mohamad Hartadi" onclick="event.stopPropagation()">
     <div class="walkerVid sm" aria-label="Animasi programmer berjalan">
       <div class="wf"><video id="wkSsVid" muted loop playsinline preload="none" disablepictureinpicture data-walker="1"></video></div>
       <div class="floorGlow"></div>
@@ -844,7 +889,7 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
         </svg>
         <div style="min-width:0">
           <div class="brand-title">BERKAH JAWA × ZODIAK PRO</div>
-          <div class="brand-sub">WETON · NEPTU · ZODIAK · HIJRIYAH · 3D EARTH v2.1</div>
+          <div class="brand-sub">WETON · NEPTU · ZODIAK · HIJRIYAH · 3D EARTH v2.2</div>
         </div>
       </div>
 
@@ -881,11 +926,11 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
 
   <footer id="pageFoot">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:5px;align-items:center">
-      <div><strong style="color:var(--em)">BERKAH JAWA × ZODIAK PRO v2.1</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
+      <div><strong style="color:var(--em)">BERKAH JAWA × ZODIAK PRO v2.2</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
-        <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> My Profil</a>
-        <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener"><i class="fa-solid fa-blog"></i> Blog Newbie Online</a>
-        <a href="https://www.facebook.com/hartadi.kds" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
+        <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> My Profil</a>
+        <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-blog"></i> Blog Newbie Online</a>
+        <a href="https://www.facebook.com/hartadi.kds" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a>
         <button onclick="openAppsModal()" style="color:var(--vi);font-weight:700"><i class="fa-solid fa-cubes-stacked"></i> 97 My Aplikasi</button>
         <button onclick="openCreatorModal()" style="color:var(--am);font-weight:700"><i class="fa-solid fa-id-card"></i> Profil Pengembang</button>
         <button onclick="openHelp('etika')" style="color:var(--cy);font-weight:700"><i class="fa-solid fa-scale-balanced"></i> Etika &amp; Penafian</button>
@@ -952,30 +997,101 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
   <div id="siriLog" style="margin-top:8px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"></div>
 </div>
 
-<!-- ==================== DRAGGABLE AMBIENT GAMELAN MUSIC PLAYER ==================== -->
-<div id="mpPanel" role="dialog" aria-label="Pemutar Musik Ambient Gamelan">
+<!-- ==================== BERKAH MUSIC PRO (GAMELAN + LOKAL + YOUTUBE) ==================== -->
+<div id="mpPanel" role="dialog" aria-label="Berkah Music Pro">
   <div class="mp-head" id="mpDragHandle">
-    <div style="display:flex;align-items:center;gap:8px">
-      <i class="fa-solid fa-grip-vertical" style="opacity:.7"></i>
+    <div style="display:flex;align-items:center;gap:7px;min-width:0">
+      <i class="fa-solid fa-grip-vertical" style="opacity:.65"></i>
       <div class="mp-eq" id="mpEq"><i></i><i></i><i></i><i></i><i></i></div>
-      <span class="font-tech" style="font-size:.68rem;font-weight:800">GAMELAN &amp; AMBIENT</span>
+      <span class="font-tech" style="font-size:.66rem;font-weight:800;white-space:nowrap">BERKAH MUSIC PRO</span>
     </div>
-    <button class="tool-btn icon-only" style="width:24px;height:24px;background:rgba(2,6,23,.5)" onclick="toggleMusic()"><i class="fa-solid fa-xmark" style="font-size:.7rem"></i></button>
+    <div style="display:flex;gap:4px">
+      <button class="tool-btn icon-only" style="width:23px;height:23px;background:rgba(2,6,23,.5)" onclick="mpToggleMin()" title="Minimize / Perluas"><i id="mpMinIco" class="fa-solid fa-minus" style="font-size:.64rem"></i></button>
+      <button class="tool-btn icon-only" style="width:23px;height:23px;background:rgba(2,6,23,.5)" onclick="toggleMusic()" title="Tutup"><i class="fa-solid fa-xmark" style="font-size:.68rem"></i></button>
+    </div>
   </div>
-  <div style="padding:11px;display:flex;flex-direction:column;gap:9px">
-    <div style="background:rgba(88,28,135,.28);border:1px solid rgba(168,85,247,.38);border-radius:10px;padding:8px 10px">
-      <div id="mpTrackName" class="font-mono" style="font-size:.74rem;font-weight:800;color:#f5d0fe">Slendro Mistis Malam</div>
-      <div id="mpTrackSub" class="font-mono" style="font-size:.6rem;color:#c4b5fd">Sintesis Web Audio Offline · 100% Bebas File</div>
+  <div class="mp-body">
+    <div class="mp-now">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        <div id="mpTrackName" class="font-mono" style="font-size:.73rem;font-weight:800;color:#f5d0fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Lagu Santai Akustik</div>
+        <span id="mpSrcBadge" class="mp-src-badge mp-src-yt">YT</span>
+      </div>
+      <div id="mpTrackSub" class="font-mono" style="font-size:.59rem;color:#c4b5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Tune Santai · YouTube Stream</div>
+      <div style="margin-top:6px">
+        <input type="range" id="mpSeek" min="0" max="100" value="0" style="width:100%" oninput="mpSeekInput(this.value)" onchange="mpSeekCommit(this.value)">
+        <div class="mp-time"><span id="mpCurTime">00:00</span><span id="mpSleepLbl"></span><span id="mpDurTime">00:00</span></div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px">
-      <button class="tool-btn icon-only vi" onclick="mpPrev()"><i class="fa-solid fa-backward-step"></i></button>
-      <button class="btn btn-vi" id="mpPlayBtn" style="border-radius:999px;width:44px;height:44px;padding:0" onclick="mpTogglePlay()"><i class="fa-solid fa-play"></i></button>
-      <button class="tool-btn icon-only vi" onclick="mpNext()"><i class="fa-solid fa-forward-step"></i></button>
+
+    <div id="mpYtErr" class="mp-err"></div>
+    <div id="mpYtWrap" class="mp-yt-wrap hidden-vid"><div id="mpYtFrame"></div></div>
+
+    <div class="mp-ctrls">
+      <button class="mp-mini-btn" id="mpShufBtn" onclick="mpToggleShuffle()" title="Acak"><i class="fa-solid fa-shuffle"></i></button>
+      <button class="tool-btn icon-only vi" style="width:32px;height:32px" onclick="mpPrev()" title="Sebelumnya"><i class="fa-solid fa-backward-step"></i></button>
+      <button class="btn btn-vi" id="mpPlayBtn" style="border-radius:999px;width:42px;height:42px;padding:0" onclick="mpTogglePlay()" title="Putar / Jeda"><i class="fa-solid fa-play"></i></button>
+      <button class="tool-btn icon-only vi" style="width:32px;height:32px" onclick="mpNext()" title="Berikutnya"><i class="fa-solid fa-forward-step"></i></button>
+      <button class="mp-mini-btn" id="mpRepBtn" onclick="mpCycleRepeat()" title="Ulang: Semua"><i class="fa-solid fa-repeat"></i></button>
+      <button class="mp-mini-btn" id="mpVidBtn" onclick="mpToggleVideo()" title="Tampilkan / Sembunyikan Video YouTube"><i class="fa-solid fa-video"></i></button>
     </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <i class="fa-solid fa-volume-low" style="color:#c4b5fd;font-size:.75rem"></i>
-      <input type="range" id="mpVol" min="0" max="100" value="35" style="flex:1" oninput="mpSetVol(this.value)">
-      <span id="mpVolLbl" class="font-mono" style="font-size:.64rem;color:#e9d5ff;width:30px">35%</span>
+
+    <div class="mp-row">
+      <i class="fa-solid fa-volume-low" style="color:#c4b5fd;font-size:.72rem"></i>
+      <input type="range" id="mpVol" min="0" max="100" value="40" style="flex:1" oninput="mpSetVol(this.value)">
+      <span id="mpVolLbl" class="font-mono" style="font-size:.62rem;color:#e9d5ff;width:30px">40%</span>
+      <select id="mpSleepSel" class="mp-inp" style="width:74px;padding:3px 4px;font-size:.6rem" onchange="mpSetSleep(this.value)" title="Sleep Timer">
+        <option value="0">Timer</option>
+        <option value="15">15 mnt</option>
+        <option value="30">30 mnt</option>
+        <option value="60">60 mnt</option>
+      </select>
+    </div>
+
+    <div class="mp-tabs">
+      <button class="mp-tab on" data-mptab="list" onclick="mpSetTab('list')"><i class="fa-solid fa-list"></i> Playlist</button>
+      <button class="mp-tab" data-mptab="add" onclick="mpSetTab('add')"><i class="fa-solid fa-plus"></i> Tambah</button>
+      <button class="mp-tab" data-mptab="mgr" onclick="mpSetTab('mgr')"><i class="fa-solid fa-folder-open"></i> Kelola</button>
+    </div>
+
+    <div id="mpPaneList">
+      <div class="mp-row" style="margin-bottom:5px">
+        <select id="mpPlSelect" class="mp-inp" style="flex:1;padding:4px 6px" onchange="mpSelectPlaylist(this.value)"></select>
+        <button class="mp-mini-btn" id="mpFavFilter" onclick="mpToggleFavFilter()" title="Hanya Favorit"><i class="fa-solid fa-heart"></i></button>
+      </div>
+      <input id="mpFilter" class="mp-inp" style="margin-bottom:5px" placeholder="Filter judul / artis / sumber…" oninput="mpRenderList()">
+      <div id="mpList" class="mp-list"></div>
+    </div>
+
+    <div id="mpPaneAdd" style="display:none;flex-direction:column;gap:6px">
+      <div class="mp-now" style="padding:7px">
+        <div class="font-mono" style="font-size:.62rem;font-weight:800;color:#fca5a5;margin-bottom:4px"><i class="fa-brands fa-youtube"></i> Tambah Link / ID YouTube</div>
+        <input id="mpYtInput" class="mp-inp" placeholder="URL / ID video atau playlist YouTube…">
+        <input id="mpYtTitle" class="mp-inp" style="margin-top:4px" placeholder="Judul opsional (otomatis via oEmbed jika kosong)">
+        <button class="btn btn-sm btn-vi" style="width:100%;margin-top:5px" onclick="mpAddYouTube()"><i class="fa-solid fa-plus"></i> Tambahkan ke Playlist</button>
+      </div>
+      <div class="mp-now" style="padding:7px">
+        <div class="font-mono" style="font-size:.62rem;font-weight:800;color:#6ee7b7;margin-bottom:4px"><i class="fa-solid fa-file-audio"></i> Audio Lokal (.mp3 .wav .ogg .m4a .flac .aac .webm)</div>
+        <input id="mpFileInput" type="file" accept="audio/*" multiple class="mp-inp" onchange="mpAddFiles(this.files);this.value=''">
+        <div class="font-mono" style="font-size:.57rem;color:#94a3b8;margin-top:4px">Tips: Bisa drag &amp; drop file audio langsung ke panel pemutar. File disimpan di IndexedDB browser.</div>
+      </div>
+      <button class="btn btn-sm btn-s" onclick="mpRestoreGamelan()"><i class="fa-solid fa-music"></i> Tambah Ulang 3 Gamelan Offline</button>
+    </div>
+
+    <div id="mpPaneMgr" style="display:none;flex-direction:column;gap:6px">
+      <div class="mp-row">
+        <input id="mpNewPlName" class="mp-inp" placeholder="Nama playlist baru…">
+        <button class="btn btn-sm btn-cy" onclick="mpCreatePlaylist()"><i class="fa-solid fa-plus"></i></button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+        <button class="btn btn-sm btn-s" onclick="mpRenamePlaylist()"><i class="fa-solid fa-pen"></i> Rename</button>
+        <button class="btn btn-sm btn-s" onclick="mpDuplicatePlaylist()"><i class="fa-solid fa-copy"></i> Duplikat</button>
+        <button class="btn btn-sm" style="border-color:rgba(244,63,94,.5);color:#fda4af" onclick="mpDeletePlaylist()"><i class="fa-solid fa-trash"></i> Hapus</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+        <button class="btn btn-sm btn-em" onclick="mpExportJSON()"><i class="fa-solid fa-download"></i> Export JSON</button>
+        <label class="btn btn-sm btn-s" style="cursor:pointer;justify-content:center"><i class="fa-solid fa-upload"></i> Import JSON<input type="file" accept=".json,application/json" style="display:none" onchange="mpImportJSON(this.files[0]);this.value=''"></label>
+      </div>
+      <div class="font-mono" style="font-size:.58rem;color:#94a3b8;line-height:1.45">Playlist tersimpan otomatis di <b>localStorage</b>; file audio lokal disimpan di <b>IndexedDB</b> (tidak ikut Export JSON demi ukuran file).</div>
     </div>
   </div>
 </div>
@@ -1024,7 +1140,7 @@ html:not(.dark) .chat-inp-row { background: #f8fafc; }
 <script>
 "use strict";
 /* =====================================================================
-   BERKAH JAWA × ZODIAK PRO v2.1
+   BERKAH JAWA × ZODIAK PRO v2.2
    Single-File Cultural, Calendric, Zodiac, 3D Earth & 97 My Aplikasi Command Centre
    Creator: Ir. Mohamad Hartadi (Adi) · Kudus, Central Java
    ===================================================================== */
@@ -1063,7 +1179,11 @@ const state = {
   hist: Store.get("bj_hist", []),
   chatHist: Store.get("bj_chat", []),
   ssIdleMin: Store.get("bj_ss_idle", 0),
-  guard: Store.get("bj_guard", { ctx: false, copy: false, dev: false }),
+  guard: Object.assign({
+    ctx: false, copy: false, dev: false, save: false, print: false,
+    drag: false, detect: false, frame: true, pinHash: ""
+  }, Store.get("bj_guard", {})),
+  guardLogs: Store.get("bj_guard_logs", []),
   guardCount: 0,
   calY: null, calM: null, calSel: null,
   lastCalc: null, lastPair: null
@@ -1110,6 +1230,12 @@ function validDateParts(y, m, d){
   if (y < 1600 || y > 2200 || m < 0 || m > 11 || d < 1 || d > 31) return false;
   const dt = new Date(Date.UTC(y, m, d));
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m && dt.getUTCDate() === d;
+}
+function safeHttpUrl(u){
+  try {
+    const parsed = new URL(String(u || ""), location.href);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
+  } catch(e) { return "#"; }
 }
 
 /* ---------- 2. CALENDRIC, WETON, WUKU, HIJRIYAH, ZODIAK & SHIO ENGINES ---------- */
@@ -2273,7 +2399,7 @@ function renderCalc(){
       <button class="btn btn-p" onclick="doCalc()"><i class="fa-solid fa-wand-magic-sparkles"></i> Hitung &amp; Analisis Lengkap</button>
       <button class="btn btn-cy" onclick="const n=new Date();$('#cD').value=n.getDate();$('#cM').value=n.getMonth();$('#cY').value=n.getFullYear();doCalc()"><i class="fa-solid fa-clock"></i> Pakai Hari Ini</button>
       <button class="btn btn-s" onclick="exportWordSingle()"><i class="fa-solid fa-file-word" style="color:#38bdf8"></i> Export Word (.doc)</button>
-      <button class="btn btn-s" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
+      <button class="btn btn-s" onclick="bjPrint()"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
     </div>
   </div>
   <div id="calcResult" class="mt-4"></div>`;
@@ -2361,8 +2487,8 @@ function doCalc(silent){
       <h3 class="font-tech" style="font-size:.92rem;color:var(--am)"><i class="fa-solid fa-yin-yang"></i> SINERGI WETON × ZODIAK &amp; TINDAKAN LANJUT</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn btn-sm btn-cy" onclick="askPreset('Analisis mendalam weton ${w.weton} dan zodiak ${zd.name} untuk tanggal ${d} ${MONTHS[m]} ${y}')"><i class="fa-solid fa-robot"></i> Bedah Visual AI</button>
-        <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(zd.name+' zodiak')}" target="_blank" rel="noopener"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
-        <a class="btn btn-sm btn-s" href="https://www.google.com/search?q=${encodeURIComponent('weton '+w.weton+' zodiak '+zd.name)}" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Google</a>
+        <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(zd.name+' zodiak')}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
+        <a class="btn btn-sm btn-s" href="https://www.google.com/search?q=${encodeURIComponent('weton '+w.weton+' zodiak '+zd.name)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google"></i> Google</a>
       </div>
     </div>
     <p style="font-size:.82rem;color:var(--txt);line-height:1.7">${synergyNote}</p>
@@ -2441,8 +2567,8 @@ function openZodiacModal(id){
     <div class="disclaimer">Saran: ${esc(z.tip)} — Astrologi populer digunakan sebagai hiburan &amp; refleksi ringan.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn btn-cy btn-sm" onclick="closeModal();toggleChat(true);askPreset('Jelaskan detail zodiak ${z.name}')"><i class="fa-solid fa-robot"></i> Tanya AI Visual</button>
-      <a class="btn btn-s btn-sm" href="https://id.wikipedia.org/wiki/${encodeURIComponent(z.name)}" target="_blank" rel="noopener"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
-      <a class="btn btn-s btn-sm" href="https://www.google.com/search?q=${encodeURIComponent('zodiak '+z.name)}" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Google</a>
+      <a class="btn btn-s btn-sm" href="https://id.wikipedia.org/wiki/${encodeURIComponent(z.name)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
+      <a class="btn btn-s btn-sm" href="https://www.google.com/search?q=${encodeURIComponent('zodiak '+z.name)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google"></i> Google</a>
     </div>`);
 }
 
@@ -2471,7 +2597,7 @@ function renderJodoh(){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button class="btn btn-p" onclick="doJodoh()"><i class="fa-solid fa-heart-pulse"></i> Hitung Kecocokan</button>
       <button class="btn btn-s" onclick="exportWordPair()"><i class="fa-solid fa-file-word" style="color:#38bdf8"></i> Export Word (.doc)</button>
-      <button class="btn btn-s" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
+      <button class="btn btn-s" onclick="bjPrint()"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
     </div>
   </div>
   <div id="jodohOut" class="mt-4"></div>
@@ -2741,7 +2867,7 @@ function renderArsip(){
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-p" onclick="exportWordSingle()"><i class="fa-solid fa-download"></i> Laporan Weton &amp; Zodiak</button>
           <button class="btn btn-cy" onclick="exportWordPair()"><i class="fa-solid fa-download"></i> Laporan Kecocokan</button>
-          <button class="btn btn-s" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
+          <button class="btn btn-s" onclick="bjPrint()"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
         </div>
       </div>
       <div class="card">
@@ -2802,9 +2928,9 @@ function renderArsip(){
       <div class="faq-item"><button class="faq-q" onclick="this.nextElementSibling.style.maxHeight=this.nextElementSibling.style.maxHeight?'':'360px'"><span>${i+1}. ${esc(q)}</span><i class="fa-solid fa-plus" style="color:var(--cy)"></i></button><div class="faq-a"><p>${esc(a)}</p></div></div>`).join("")}</div>`;
   } else {
     body = `<div class="card" style="line-height:1.75;font-size:.84rem;color:var(--txt2)">
-      <h3 class="font-tech" style="font-size:1.05rem;color:var(--em);margin-bottom:8px">Tentang BERKAH JAWA × ZODIAK PRO v2.0</h3>
+      <h3 class="font-tech" style="font-size:1.05rem;color:var(--em);margin-bottom:8px">Tentang BERKAH JAWA × ZODIAK PRO v2.2</h3>
       <p>Aplikasi edukasi dan eksplorasi budaya berbasis <b>Single-File HTML5</b> yang menggabungkan sistem paweton, neptu, wuku, primbon, ensiklopedia budaya Jawa, kalender Hijriyah, Zodiak Barat, Shio, Chatbot AI Visual, Help System, Pemutar Musik Gamelan Web Audio, dan visualisasi 3D Bumi Nyata.</p>
-      <p class="mt-2">Dikembangkan oleh <b style="color:var(--txt)">Ir. Mohamad Hartadi (Adi)</b> — Kudus, Jawa Tengah. Referensi arsitektur &amp; kredit konsultan: <b style="color:var(--txt)">Newbie AI</b>.</p>
+      <p class="mt-2">Dikembangkan oleh <b style="color:var(--txt)">Ir. Mohamad Hartadi (Adi)</b> — Kudus, Jawa Tengah. Referensi arsitektur &amp; kredit konsultan: <b style="color:var(--txt)">PT. Agrinas Palma Nusantara</b>.</p>
       <div class="disclaimer">Seluruh hitungan weton, primbon, shio, dan zodiak ditujukan untuk pelestarian budaya dan refleksi hiburan — bukan sains prediksi atau pengganti ikhtiar, akal sehat, doa, maupun saran profesional medis/hukum/finansial.</div>
     </div>`;
   }
@@ -2836,10 +2962,10 @@ function wrapWordDoc(title, bodyHtml){
     .sig{margin-top:28px;text-align:right;font-size:10pt}
   </style></head><body>
     <h1>${esc(title)}</h1>
-    <p><b>BERKAH JAWA × ZODIAK PRO v2.0</b> | Dicetak: ${esc(c.masehiStr)} ${esc(c.timeStr)} WIB | ${esc(c.hijriText)}</p>
+    <p><b>BERKAH JAWA × ZODIAK PRO v2.2</b> | Dicetak: ${esc(c.masehiStr)} ${esc(c.timeStr)} WIB | ${esc(c.hijriText)}</p>
     ${bodyHtml}
     <div class="note"><b>Penafian:</b> Laporan ini menyajikan informasi tradisi budaya Jawa (weton, neptu, wuku, primbon), kalender Hijriyah, Zodiak Barat, dan Shio untuk tujuan edukasi &amp; pelestarian budaya — bukan ramalan ilmiah mutlak.</div>
-    <div class="sig">Dokumen otomatis oleh<br><br><b>BERKAH JAWA × ZODIAK PRO v2.0</b><br>Ir. Mohamad Hartadi (Adi) · Kudus, Jawa Tengah</div>
+    <div class="sig">Dokumen otomatis oleh<br><br><b>BERKAH JAWA × ZODIAK PRO v2.2</b><br>Ir. Mohamad Hartadi (Adi) · Kudus, Jawa Tengah</div>
   </body></html>`;
 }
 function exportWordSingle(){
@@ -2885,7 +3011,7 @@ function exportWordPair(){
   toast("Laporan Kecocokan Word (.doc) diunduh", "ok");
 }
 function exportBackup(fmt){
-  const data = { app:"Berkah Jawa x Zodiak Pro v2.0", exported:new Date().toISOString(), favs:state.favs, hist:state.hist };
+  const data = { app:"Berkah Jawa x Zodiak Pro v2.2", exported:new Date().toISOString(), favs:state.favs, hist:state.hist };
   if (fmt==="json") downloadBlob(JSON.stringify(data,null,2), "berkah_jawa_backup.json", "application/json");
   else if (fmt==="csv") {
     const rows = [["Tipe","Label/Judul"]].concat(state.favs.map(f=>["Favorit",f.title]), state.hist.map(h=>["Riwayat",h.label]));
@@ -2923,7 +3049,7 @@ function sourceLinksHtml(query){
     ["Perplexity", `https://www.perplexity.ai/search?q=${q}`, "#c4b5fd", "rgba(139,92,246,.45)", "fa-solid fa-magnifying-glass-chart"],
     ["Claude", `https://claude.ai/new?q=${q}`, "#fde68a", "rgba(251,191,36,.45)", "fa-solid fa-feather-pointed"]
   ];
-  return `<div class="ai-src-grid">${links.map(([lbl,url,col,bd,ico])=>`<a class="link-src" href="${url}" target="_blank" rel="noopener" style="color:${col};border-color:${bd};background:rgba(15,23,42,.6)"><i class="${ico}"></i>${lbl}</a>`).join("")}</div>`;
+  return `<div class="ai-src-grid">${links.map(([lbl,url,col,bd,ico])=>`<a class="link-src" href="${url}" target="_blank" rel="noopener noreferrer" style="color:${col};border-color:${bd};background:rgba(15,23,42,.6)"><i class="${ico}"></i>${lbl}</a>`).join("")}</div>`;
 }
 function parseDatesFromText(txt){
   const found = [];
@@ -3338,11 +3464,45 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+let bjAllowPrintOnce = false;
+window.bjPrint = function(){
+  bjAllowPrintOnce = true;
+  try { window.print(); } finally { setTimeout(() => { bjAllowPrintOnce = false; }, 1200); }
+};
+window.addEventListener("afterprint", () => { bjAllowPrintOnce = false; });
+
+function bjSyncGuardBody(){
+  document.body.classList.toggle("bj-no-select", !!state.guard.copy);
+  const chip = $("#secChip");
+  if (chip) {
+    const n = ["ctx","copy","dev","save","print","drag","detect","frame"].filter(k => state.guard[k]).length;
+    chip.title = `Cyber Guard Pro (${n}/8 aktif)`;
+    const ico = chip.querySelector("i");
+    if (ico) ico.style.color = state.guardCount > 0 ? "#fb7185" : (n > 0 ? "#22d3ee" : "#34d399");
+  }
+}
+
+async function bjSha256(str){
+  if (window.crypto?.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "fnv_" + (h >>> 0).toString(16);
+}
+
 function triggerGuardHud(reason, isTest=false){
-  if (!isTest) state.guardCount++;
+  if (!isTest) {
+    state.guardCount++;
+    state.guardLogs.unshift({ t: new Date().toLocaleTimeString("id-ID"), r: reason });
+    state.guardLogs = state.guardLogs.slice(0, 25);
+    Store.set("bj_guard_logs", state.guardLogs);
+  }
   const dot = $("#devGuardDot"), stat = $("#devGuardStat");
   if (dot) dot.classList.toggle("warn", state.guardCount > 0);
   if (stat) stat.textContent = state.guardCount > 0 ? `${state.guardCount} peringatan tercatat sesi ini` : "Belum ada pelanggaran";
+  bjSyncGuardBody();
   const ov = $("#guardHudOv");
   if (ov) {
     $("#guardHudMsg").textContent = reason;
@@ -3361,11 +3521,36 @@ function triggerGuardHud(reason, isTest=false){
 }
 function closeGuardHud(){ $("#guardHudOv")?.classList.remove("on"); }
 
+function bjSetGuard(key, val, label){
+  state.guard[key] = !!val;
+  Store.set("bj_guard", state.guard);
+  bjSyncGuardBody();
+  toast(`${label}: ${val ? "Aktif" : "Nonaktif"}`, val ? "ok" : "info");
+}
+async function bjSavePin(){
+  const inp = $("#guardPinInput");
+  const raw = (inp?.value || "").trim();
+  if (!raw) { state.guard.pinHash = ""; Store.set("bj_guard", state.guard); toast("PIN pengaturan dihapus"); openGuardModal(true); return; }
+  if (raw.length < 4) { toast("PIN minimal 4 karakter", "warn"); return; }
+  state.guard.pinHash = await bjSha256("bj_salt_v22::" + raw);
+  Store.set("bj_guard", state.guard);
+  toast("PIN SHA-256 disimpan", "ok");
+  openGuardModal(true);
+}
+async function bjCheckPinPrompt(){
+  if (!state.guard.pinHash) return true;
+  const val = prompt("Masukkan PIN Cyber Guard untuk membuka pengaturan:");
+  if (val == null) return false;
+  const h = await bjSha256("bj_salt_v22::" + val.trim());
+  if (h !== state.guard.pinHash) { triggerGuardHud("Percobaan PIN pengaturan Cyber Guard salah."); return false; }
+  return true;
+}
+
 function openCreatorModal(){
-  const activeProt = [state.guard.ctx, state.guard.copy, state.guard.dev].filter(Boolean).length;
+  const activeProt = ["ctx","copy","dev","save","print","drag","detect","frame"].filter(k => state.guard[k]).length;
   openModal(`<i class="fa-solid fa-id-badge" style="color:var(--am)"></i> DATA PROGRAMMER &amp; PROFIL`, `
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
-      <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener" title="Buka My Profil — Ir. Mohamad Hartadi" style="text-decoration:none;flex-shrink:0">
+      <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer" title="Buka My Profil — Ir. Mohamad Hartadi" style="text-decoration:none;flex-shrink:0">
         <div class="walkerVid big" aria-label="Animasi orang berjalan">
           <div class="wf"><video id="wkProgVid" muted loop playsinline autoplay preload="auto" disablepictureinpicture data-walker="1"></video></div>
           <div class="floorGlow"></div>
@@ -3386,7 +3571,7 @@ function openCreatorModal(){
         <h3 class="font-tech" style="font-size:1.08rem;font-weight:900">IR. MOHAMAD HARTADI (ADI)</h3>
         <div class="font-mono" style="font-size:.72rem;color:var(--em);font-weight:700;margin-top:2px">Civil · Geotechnical · Dam Safety Engineer</div>
         <div class="font-mono" style="font-size:.69rem;color:var(--cy)">Single-File HTML5, 3D WebGL &amp; AI Application Developer</div>
-        <div style="font-size:.74rem;color:var(--txt2);margin-top:4px"><i class="fa-solid fa-location-dot" style="color:var(--em)"></i> Kudus, Jawa Tengah · Konsultan: <b>Newbie AI</b></div>
+        <div style="font-size:.74rem;color:var(--txt2);margin-top:4px"><i class="fa-solid fa-location-dot" style="color:var(--em)"></i> Kudus, Jawa Tengah · Konsultan: <b>PT. Agrinas Palma Nusantara</b></div>
         <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
           <span class="badge b-em">Geoteknik</span>
           <span class="badge b-cy">Bendungan</span>
@@ -3405,17 +3590,17 @@ function openCreatorModal(){
     </div>
 
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
-      <a class="creator-link-row" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener"><span><i class="fa-solid fa-globe" style="color:var(--cy);margin-right:7px"></i>My Profil: <b>adikds-byte.github.io/My-Profil/</b></span><span class="badge b-cy">Buka</span></a>
-      <a class="creator-link-row" href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener"><span><i class="fa-solid fa-blog" style="color:var(--am);margin-right:7px"></i>Blog: <b>newbieonline7.blogspot.com</b></span><span class="badge b-am">Buka</span></a>
-      <a class="creator-link-row" href="https://www.facebook.com/hartadi.kds" target="_blank" rel="noopener"><span><i class="fa-brands fa-facebook" style="color:#60a5fa;margin-right:7px"></i>Facebook: <b>hartadi.kds</b></span><span class="badge b-vi">Buka</span></a>
-      <a class="creator-link-row" href="https://wa.me/6282231036047" target="_blank" rel="noopener"><span><i class="fa-brands fa-whatsapp" style="color:#34d399;margin-right:7px"></i>WhatsApp: <b>0822-3103-6047</b></span><span class="badge b-em">Chat</span></a>
+      <a class="creator-link-row" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer"><span><i class="fa-solid fa-globe" style="color:var(--cy);margin-right:7px"></i>My Profil: <b>adikds-byte.github.io/My-Profil/</b></span><span class="badge b-cy">Buka</span></a>
+      <a class="creator-link-row" href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener noreferrer"><span><i class="fa-solid fa-blog" style="color:var(--am);margin-right:7px"></i>Blog: <b>newbieonline7.blogspot.com</b></span><span class="badge b-am">Buka</span></a>
+      <a class="creator-link-row" href="https://www.facebook.com/hartadi.kds" target="_blank" rel="noopener noreferrer"><span><i class="fa-brands fa-facebook" style="color:#60a5fa;margin-right:7px"></i>Facebook: <b>hartadi.kds</b></span><span class="badge b-vi">Buka</span></a>
+      <a class="creator-link-row" href="https://wa.me/6282231036047" target="_blank" rel="noopener noreferrer"><span><i class="fa-brands fa-whatsapp" style="color:#34d399;margin-right:7px"></i>WhatsApp: <b>0822-3103-6047</b></span><span class="badge b-em">Chat</span></a>
     </div>
 
     <div class="sub-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-color:rgba(244,63,94,.45);margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:9px;min-width:0">
         <span id="devGuardDot" class="guard-dot${state.guardCount>0?" warn":""}"></span>
         <div style="min-width:0">
-          <div class="font-tech" style="font-size:.72rem;font-weight:900;color:#fda4af">CYBER GUARD HUD · ${activeProt}/3 PROTEKSI</div>
+          <div class="font-tech" style="font-size:.72rem;font-weight:900;color:#fda4af">CYBER GUARD PRO · ${activeProt}/8 PROTEKSI</div>
           <div id="devGuardStat" class="font-mono" style="font-size:.63rem;color:var(--txt2)">${state.guardCount>0?state.guardCount+" peringatan tercatat sesi ini":"Belum ada pelanggaran"}</div>
         </div>
       </div>
@@ -3444,7 +3629,7 @@ function openAppsModal(){
       <div class="apps-chips" id="appsChips">${cats.map(c => `<button class="apps-chip${c==="SEMUA"?" on":""}" data-cat="${esc(c)}" onclick="setAppsCat('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join("")}</div>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:.68rem;color:var(--txt2)" class="font-mono">
         <span id="appsCount">${MY_APPS.length} aplikasi ditampilkan</span>
-        <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener" style="color:var(--cy);font-weight:700"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka My Profil</a>
+        <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer" style="color:var(--cy);font-weight:700"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka My Profil</a>
       </div>
     </div>
     <div class="apps-grid" id="appsGrid"></div>`;
@@ -3473,7 +3658,7 @@ function renderAppsGrid(){
     return;
   }
   box.innerHTML = filtered.map(a => `
-    <a class="apps-card" href="${esc(a.u)}" target="_blank" rel="noopener">
+    <a class="apps-card" href="${esc(safeHttpUrl(a.u))}" target="_blank" rel="noopener noreferrer">
       <div style="min-width:0;flex:1">
         <div class="a-num">#${a.num}</div>
         <div class="a-name" title="${esc(a.n)}">${esc(a.n)}</div>
@@ -3483,94 +3668,592 @@ function renderAppsGrid(){
     </a>`).join("");
 }
 
-function openGuardModal(){
-  openModal(`<i class="fa-solid fa-shield-halved" style="color:var(--em)"></i> CYBER GUARD HUD &amp; PRIVASI`, `
+async function openGuardModal(bypassPin=false){
+  if (!bypassPin && state.guard.pinHash && !(await bjCheckPinPrompt())) return;
+  const rows = [
+    ["ctx", "Proteksi Klik Kanan"],
+    ["copy", "Proteksi Seleksi & Salin Teks (kecuali input)"],
+    ["dev", "Kunci DevTools (F12, Ctrl+U, Ctrl+Shift+I/J/C/K/E)"],
+    ["save", "Blokir Simpan Halaman (Ctrl+S)"],
+    ["print", "Blokir Cetak Shortcut (Ctrl+P · tombol app tetap jalan)"],
+    ["drag", "Blokir Drag Gambar / Elemen Luar"],
+    ["detect", "Deteksi Pembukaan DevTools Otomatis"],
+    ["frame", "Peringatan Anti-Iframe / Clickjacking"]
+  ];
+  const logsHtml = state.guardLogs.length
+    ? state.guardLogs.slice(0, 8).map(l => `<div style="padding:3px 0;border-bottom:1px dashed var(--line)"><b>${esc(l.t)}</b> — ${esc(l.r)}</div>`).join("")
+    : `<div style="color:var(--txt3)">Belum ada kejadian tercatat.</div>`;
+  openModal(`<i class="fa-solid fa-shield-halved" style="color:var(--em)"></i> CYBER GUARD PRO v2.2 &amp; PRIVASI`, `
     <div class="sub-card mb-3" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-color:rgba(16,185,129,.45)">
       <div>
-        <b style="color:#34d399"><i class="fa-solid fa-lock"></i> 100% Client-Side &amp; Zero Tracking</b>
-        <p style="font-size:.76rem;color:var(--txt2);margin-top:3px">Tanggal lahir, riwayat chat, dan favorit tetap tersimpan lokal di peramban Anda.</p>
+        <b style="color:#34d399"><i class="fa-solid fa-lock"></i> 100% Client-Side &amp; CSP Aktif</b>
+        <p style="font-size:.74rem;color:var(--txt2);margin-top:3px">Catatan jujur: proteksi sisi klien hanya mencegah pengguna biasa, bukan keamanan mutlak jika kode dibuka di luar browser.</p>
       </div>
-      <button class="btn btn-sm" style="border-color:rgba(244,63,94,.6);color:#fda4af" onclick="triggerGuardHud('Simulasi peringatan Cyber Guard HUD berhasil dijalankan.',true)"><i class="fa-solid fa-bell"></i> Uji Alarm HUD</button>
+      <button class="btn btn-sm" style="border-color:rgba(244,63,94,.6);color:#fda4af" onclick="triggerGuardHud('Simulasi peringatan Cyber Guard Pro berhasil dijalankan.',true)"><i class="fa-solid fa-bell"></i> Uji HUD</button>
     </div>
-    <div class="sub-card mb-3 font-mono" style="font-size:.7rem;display:flex;justify-content:space-between;align-items:center">
-      <span><span class="guard-dot${state.guardCount>0?" warn":""}" style="margin-right:7px"></span>Status HUD: <b>${state.guardCount>0?"PERINGATAN ("+state.guardCount+")":"AMAN / SIAGA"}</b></span>
-      <button class="btn btn-sm" style="padding:3px 8px;font-size:.66rem" onclick="state.guardCount=0;openGuardModal();toast('Penghitung direset','ok')">Reset</button>
+    <div class="sub-card mb-3 font-mono" style="font-size:.7rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <span><span class="guard-dot${state.guardCount>0?" warn":""}" style="margin-right:7px"></span>Status: <b>${state.guardCount>0?"PERINGATAN ("+state.guardCount+")":"AMAN / SIAGA"}</b></span>
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-sm" style="padding:3px 8px;font-size:.65rem" onclick="state.guardCount=0;state.guardLogs=[];Store.set('bj_guard_logs',[]);bjSyncGuardBody();openGuardModal(true);toast('Log direset','ok')">Reset Log</button>
+      </div>
     </div>
-    <div class="flex-col gap-2 font-mono" style="font-size:.78rem">
-      <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
-        <span>Proteksi Klik Kanan</span><input type="checkbox" ${state.guard.ctx?"checked":""} onchange="state.guard.ctx=this.checked;Store.set('bj_guard',state.guard);toast('Proteksi klik kanan: '+(this.checked?'Aktif':'Nonaktif'))">
-      </label>
-      <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
-        <span>Proteksi Salin Teks</span><input type="checkbox" ${state.guard.copy?"checked":""} onchange="state.guard.copy=this.checked;Store.set('bj_guard',state.guard);toast('Proteksi salin: '+(this.checked?'Aktif':'Nonaktif'))">
-      </label>
-      <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
-        <span>Kunci Pintasan DevTools (F12 / Ctrl+U)</span><input type="checkbox" ${state.guard.dev?"checked":""} onchange="state.guard.dev=this.checked;Store.set('bj_guard',state.guard);toast('Kunci DevTools: '+(this.checked?'Aktif':'Nonaktif'))">
-      </label>
+    <div class="flex-col gap-2 font-mono" style="font-size:.74rem;margin-bottom:12px">
+      ${rows.map(([k,lbl]) => `
+        <label style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
+          <span>${esc(lbl)}</span>
+          <input type="checkbox" ${state.guard[k]?"checked":""} onchange="bjSetGuard('${k}',this.checked,'${esc(lbl).replace(/'/g,"\'")}')">
+        </label>`).join("")}
+    </div>
+    <div class="sub-card mb-3">
+      <div class="font-mono" style="font-size:.68rem;font-weight:800;color:var(--cy);margin-bottom:6px"><i class="fa-solid fa-key"></i> PIN Pengaturan (SHA-256 · ${state.guard.pinHash?"Aktif":"Opsional"})</div>
+      <div style="display:flex;gap:6px">
+        <input id="guardPinInput" type="password" class="inp" style="flex:1;padding:6px 10px;font-size:.76rem" placeholder="Kosongkan untuk menghapus PIN">
+        <button class="btn btn-cy btn-sm" onclick="bjSavePin()">Simpan</button>
+      </div>
+    </div>
+    <div class="sub-card font-mono" style="font-size:.66rem;max-height:140px;overflow-y:auto">
+      <div style="color:var(--am);font-weight:800;margin-bottom:4px">Log Aktivitas Terakhir</div>
+      ${logsHtml}
     </div>`);
 }
-document.addEventListener("contextmenu", e => { if (state.guard.ctx) { e.preventDefault(); triggerGuardHud("Klik kanan dibatasi oleh Proteksi Cyber Guard."); } });
-document.addEventListener("copy", e => { if (state.guard.copy && !["INPUT","TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); triggerGuardHud("Salin teks dibatasi oleh Proteksi Cyber Guard."); } });
 
-/* ---------- 15. AMBIENT GAMELAN WEB AUDIO PLAYER (OFFLINE!) ---------- */
-const MP_TRACKS = [
-  { name:"Slendro Mistis Malam", sub:"Skala Pentatonis Slendro (Sintesis Web Audio)", notes:[261.6, 293.7, 329.6, 392.0, 440.0, 523.3], tempo:680 },
-  { name:"Pelog Sembah Senja", sub:"Skala Pentatonis Pelog (Sintesis Web Audio)", notes:[277.2, 293.7, 349.2, 415.3, 440.0, 554.4], tempo:820 },
-  { name:"Cosmic Bumi Meditasi", sub:"Drone Harmoni Nusantara (432 Hz Warmth)", notes:[216.0, 288.0, 324.0, 384.0, 432.0], tempo:1100 }
+document.addEventListener("contextmenu", e => {
+  if (state.guard.ctx && !["INPUT","TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); triggerGuardHud("Klik kanan dibatasi oleh Cyber Guard Pro."); }
+});
+document.addEventListener("copy", e => {
+  if (state.guard.copy && !["INPUT","TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); triggerGuardHud("Salin teks dibatasi oleh Cyber Guard Pro."); }
+});
+document.addEventListener("dragstart", e => {
+  if (state.guard.drag && e.target.tagName === "IMG") { e.preventDefault(); triggerGuardHud("Drag elemen gambar dibatasi oleh Cyber Guard Pro."); }
+});
+document.addEventListener("beforeprint", () => {
+  if (state.guard.print && !bjAllowPrintOnce) { triggerGuardHud("Cetak melalui shortcut dibatasi; gunakan tombol Cetak/PDF di dalam aplikasi."); }
+});
+let bjDevWarned = false;
+setInterval(() => {
+  if (!state.guard.detect) { bjDevWarned = false; return; }
+  const open = (window.outerWidth - window.innerWidth > 170) || (window.outerHeight - window.innerHeight > 170);
+  if (open && !bjDevWarned) { bjDevWarned = true; triggerGuardHud("Terindikasi panel DevTools sedang terbuka."); }
+  else if (!open) bjDevWarned = false;
+}, 1800);
+if (state.guard.frame && window.top !== window.self) {
+  setTimeout(() => triggerGuardHud("Aplikasi terdeteksi dimuat di dalam iframe pihak ketiga."), 600);
+}
+
+/* ---------- 15. BERKAH MUSIC PRO (GAMELAN + LOKAL INDEXEDDB + YOUTUBE) ---------- */
+const MP_PRESET_GAMELAN = [
+  { id:"gam_slendro", source:"gamelan", title:"Slendro Mistis Malam", artist:"Sintesis Web Audio Offline", notes:[261.6,293.7,329.6,392.0,440.0,523.3], tempo:680, fav:false },
+  { id:"gam_pelog", source:"gamelan", title:"Pelog Sembah Senja", artist:"Sintesis Web Audio Offline", notes:[277.2,293.7,349.2,415.3,440.0,554.4], tempo:820, fav:false },
+  { id:"gam_cosmic", source:"gamelan", title:"Cosmic Bumi Meditasi", artist:"Harmoni Nusantara (432 Hz)", notes:[216.0,288.0,324.0,384.0,432.0], tempo:1100, fav:false }
 ];
-let mpIdx = 0, mpPlaying = false, mpTimer = null, mpCtx = null, mpGain = null, mpStep = 0;
-function toggleMusic(){ $("#mpPanel").classList.toggle("on"); }
-function mpSetVol(v){ $("#mpVolLbl").textContent = v+"%"; if (mpGain) mpGain.gain.value = (v/100)*0.16; }
-function mpInitCtx(){
+const MP_DEFAULT_YT = {
+  id: "yt_IUr1kbRuEQk", source: "youtube", ytId: "IUr1kbRuEQk",
+  title: "Lagu Santai Akustik — Teh Hijau, Amnesia, Terbelah Jadi Dua",
+  artist: "Tune Santai · YouTube", duration: 4740, fav: true
+};
+
+const MpDB = (() => {
+  let dbPromise = null;
+  function open(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((res, rej) => {
+      if (!window.indexedDB) return rej(new Error("IndexedDB tidak didukung"));
+      const req = indexedDB.open("berkah_music_db", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("audio");
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+    return dbPromise;
+  }
+  return {
+    async put(id, blob){ const db = await open(); return new Promise((res, rej) => { const tx = db.transaction("audio","readwrite"); tx.objectStore("audio").put(blob, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+    async get(id){ const db = await open(); return new Promise((res, rej) => { const tx = db.transaction("audio","readonly"); const r = tx.objectStore("audio").get(id); r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error); }); },
+    async del(id){ const db = await open(); return new Promise((res, rej) => { const tx = db.transaction("audio","readwrite"); tx.objectStore("audio").delete(id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+  };
+})();
+
+const mpState = Store.get("bj_music_v22", null) || {
+  activePl: "pl_default",
+  trackIdx: 0,
+  vol: 40,
+  shuffle: false,
+  repeat: "all",
+  showVideo: false,
+  playlists: [{
+    id: "pl_default",
+    name: "Santai & Gamelan Nusantara",
+    tracks: [MP_DEFAULT_YT, ...MP_PRESET_GAMELAN]
+  }]
+};
+function mpSave(){ Store.set("bj_music_v22", mpState); }
+function mpGetPl(){ return mpState.playlists.find(p => p.id === mpState.activePl) || mpState.playlists[0]; }
+function mpGetTrack(){ const pl = mpGetPl(); return pl && pl.tracks[mpState.trackIdx] || null; }
+function mpFmt(sec){ sec = Math.max(0, Math.floor(sec || 0)); const m = Math.floor(sec/60), s = sec%60; return `${pad2(m)}:${pad2(s)}`; }
+
+let mpPlaying = false, mpFavOnly = false, mpTab = "list", mpSeeking = false;
+let mpCtx = null, mpGain = null, mpGamTimer = null, mpGamStep = 0;
+let mpAudio = new Audio(), mpObjUrl = null;
+let mpYtPlayer = null, mpYtReady = false, mpYtLoading = false, mpProgTimer = null;
+let mpSleepTimer = null, mpSleepEnd = 0;
+
+mpAudio.addEventListener("ended", () => mpOnEnded());
+mpAudio.addEventListener("timeupdate", () => { if (!mpSeeking && mpGetTrack()?.source === "local") mpUpdateTime(mpAudio.currentTime, mpAudio.duration); });
+
+function mpUpdateTime(cur, dur){
+  $("#mpCurTime").textContent = mpFmt(cur);
+  $("#mpDurTime").textContent = mpFmt(dur);
+  $("#mpSeek").value = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+}
+function mpSetPlayingUI(on){
+  mpPlaying = on;
+  const btn = $("#mpPlayBtn"); if (btn) btn.innerHTML = on ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+  $("#mpEq")?.classList.toggle("playing", on);
+}
+function mpShowErr(msg){
+  const el = $("#mpYtErr"); if (!el) return;
+  if (!msg) { el.style.display = "none"; el.textContent = ""; }
+  else { el.style.display = "block"; el.textContent = msg; }
+}
+function mpStopAll(){
+  clearTimeout(mpGamTimer);
+  try { mpAudio.pause(); } catch(e) {}
+  try { if (mpYtPlayer?.pauseVideo) mpYtPlayer.pauseVideo(); } catch(e) {}
+}
+
+function mpInitGamCtx(){
   if (!mpCtx) {
     mpCtx = new (window.AudioContext || window.webkitAudioContext)();
     mpGain = mpCtx.createGain();
-    mpGain.gain.value = ($("#mpVol").value/100)*0.16;
+    mpGain.gain.value = (mpState.vol / 100) * 0.16;
     mpGain.connect(mpCtx.destination);
   }
   if (mpCtx.state === "suspended") mpCtx.resume();
 }
-function mpPlayNote(){
-  if (!mpPlaying || !mpCtx) return;
-  const tr = MP_TRACKS[mpIdx];
-  const f = tr.notes[(mpStep * 3 + Math.floor(Math.random()*2)) % tr.notes.length];
+function mpPlayGamNote(){
+  const tr = mpGetTrack();
+  if (!mpPlaying || !tr || tr.source !== "gamelan" || !mpCtx) return;
+  const notes = tr.notes || MP_PRESET_GAMELAN[0].notes;
+  const tempo = tr.tempo || 760;
+  const f = notes[(mpGamStep * 3 + Math.floor(Math.random()*2)) % notes.length];
   const osc = mpCtx.createOscillator(), sub = mpCtx.createOscillator(), g = mpCtx.createGain();
   osc.type = "triangle"; osc.frequency.value = f;
   sub.type = "sine"; sub.frequency.value = f * 0.5;
   g.gain.setValueAtTime(0.001, mpCtx.currentTime);
   g.gain.exponentialRampToValueAtTime(0.35, mpCtx.currentTime + 0.04);
-  g.gain.exponentialRampToValueAtTime(0.001, mpCtx.currentTime + tr.tempo/1000 * 2.2);
+  g.gain.exponentialRampToValueAtTime(0.001, mpCtx.currentTime + tempo/1000 * 2.2);
   osc.connect(g); sub.connect(g); g.connect(mpGain);
   osc.start(); sub.start();
-  osc.stop(mpCtx.currentTime + tr.tempo/1000 * 2.3);
-  sub.stop(mpCtx.currentTime + tr.tempo/1000 * 2.3);
-  // Occasional soft gong on step % 8 === 0
-  if (mpStep % 8 === 0) {
+  osc.stop(mpCtx.currentTime + tempo/1000 * 2.3);
+  sub.stop(mpCtx.currentTime + tempo/1000 * 2.3);
+  if (mpGamStep % 8 === 0) {
     const go = mpCtx.createOscillator(), gg = mpCtx.createGain();
-    go.type = "sine"; go.frequency.value = tr.notes[0] * 0.25;
+    go.type = "sine"; go.frequency.value = notes[0] * 0.25;
     gg.gain.setValueAtTime(0.001, mpCtx.currentTime);
     gg.gain.exponentialRampToValueAtTime(0.55, mpCtx.currentTime + 0.08);
     gg.gain.exponentialRampToValueAtTime(0.001, mpCtx.currentTime + 3.4);
     go.connect(gg); gg.connect(mpGain); go.start(); go.stop(mpCtx.currentTime + 3.5);
   }
-  mpStep++;
-  mpTimer = setTimeout(mpPlayNote, tr.tempo);
+  mpGamStep++;
+  mpGamTimer = setTimeout(mpPlayGamNote, tempo);
+}
+
+function mpEnsureYtApi(){
+  return new Promise(res => {
+    if (window.YT?.Player) { mpYtReady = true; return res(true); }
+    if (mpYtLoading) {
+      const wait = setInterval(() => { if (window.YT?.Player) { clearInterval(wait); mpYtReady = true; res(true); } }, 200);
+      setTimeout(() => { clearInterval(wait); res(!!window.YT?.Player); }, 8000);
+      return;
+    }
+    mpYtLoading = true;
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); mpYtReady = true; res(true); };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => res(false);
+    document.head.appendChild(s);
+    setTimeout(() => res(!!window.YT?.Player), 8000);
+  });
+}
+
+async function mpPlayYouTube(tr){
+  mpShowErr("");
+  const ok = await mpEnsureYtApi();
+  if (!ok) {
+    mpShowErr("YouTube IFrame API tidak bisa dimuat (cek koneksi/CSP). Anda bisa memutar Gamelan offline.");
+    mpSetPlayingUI(false); return;
+  }
+  const hostVars = { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 };
+  if (location.protocol.startsWith("http")) hostVars.origin = location.origin;
+  const loadTarget = () => {
+    if (!mpYtPlayer) return;
+    mpYtPlayer.setVolume(mpState.vol);
+    if (tr.ytListId) mpYtPlayer.loadPlaylist({ listType:"playlist", list: tr.ytListId });
+    else mpYtPlayer.loadVideoById(tr.ytId);
+    mpYtPlayer.playVideo();
+  };
+  if (mpYtPlayer) { loadTarget(); return; }
+  const cfg = {
+    width: "100%", height: "100%",
+    host: "https://www.youtube-nocookie.com",
+    playerVars: hostVars,
+    events: {
+      onReady: () => loadTarget(),
+      onStateChange: e => {
+        if (e.data === 1) { mpSetPlayingUI(true); mpShowErr(""); }
+        else if (e.data === 2) mpSetPlayingUI(false);
+        else if (e.data === 0) mpOnEnded();
+      },
+      onError: e => {
+        const c = e.data;
+        if (c === 153 || c === 150 || c === 101) {
+          mpShowErr(`Error ${c}: Pemilik video atau lingkungan file:// membatasi embed. Jalankan via http(s):// (mis. GitHub Pages) atau buka langsung di YouTube.`);
+        } else mpShowErr(`YouTube error kode ${c}. Periksa ID video atau koneksi internet.`);
+        mpSetPlayingUI(false);
+      }
+    }
+  };
+  if (tr.ytListId) cfg.playerVars.list = tr.ytListId;
+  else cfg.videoId = tr.ytId;
+  mpYtPlayer = new YT.Player("mpYtFrame", cfg);
+}
+
+async function mpLoadAndPlay(autoPlay=true){
+  const tr = mpGetTrack();
+  mpStopAll(); mpShowErr("");
+  if (!tr) { $("#mpTrackName").textContent = "Playlist kosong"; $("#mpTrackSub").textContent = "Tambahkan track di tab Tambah"; mpSetPlayingUI(false); return; }
+  $("#mpTrackName").textContent = tr.title;
+  $("#mpTrackSub").textContent = tr.artist || tr.source;
+  const b = $("#mpSrcBadge");
+  b.className = "mp-src-badge " + (tr.source==="youtube" ? "mp-src-yt" : tr.source==="local" ? "mp-src-loc" : "mp-src-gam");
+  b.textContent = tr.source==="youtube" ? "YT" : tr.source==="local" ? "LOC" : "GAM";
+  $("#mpYtWrap")?.classList.toggle("hidden-vid", !(mpState.showVideo && tr.source === "youtube"));
+  mpUpdateTime(0, tr.duration || 0);
+  mpRenderList(); mpSave();
+  if (!autoPlay) { mpSetPlayingUI(false); return; }
+
+  if (tr.source === "gamelan") {
+    mpSetPlayingUI(true); mpGamStep = 0; mpInitGamCtx(); mpPlayGamNote();
+  } else if (tr.source === "local") {
+    const blob = await MpDB.get(tr.id).catch(() => null);
+    if (!blob) { mpShowErr("File audio lokal tidak ditemukan di IndexedDB browser ini."); mpSetPlayingUI(false); return; }
+    if (mpObjUrl) URL.revokeObjectURL(mpObjUrl);
+    mpObjUrl = URL.createObjectURL(blob);
+    mpAudio.src = mpObjUrl; mpAudio.volume = mpState.vol / 100;
+    try { await mpAudio.play(); mpSetPlayingUI(true); } catch(e) { mpShowErr("Gagal memutar audio lokal."); mpSetPlayingUI(false); }
+  } else if (tr.source === "youtube") {
+    mpSetPlayingUI(true); mpPlayYouTube(tr);
+  }
+}
+
+function mpOnEnded(){
+  const pl = mpGetPl(); if (!pl || !pl.tracks.length) return;
+  if (mpState.repeat === "one") return mpLoadAndPlay(true);
+  if (mpState.shuffle && pl.tracks.length > 1) {
+    let n = mpState.trackIdx;
+    while (n === mpState.trackIdx) n = Math.floor(Math.random() * pl.tracks.length);
+    mpState.trackIdx = n; return mpLoadAndPlay(true);
+  }
+  if (mpState.trackIdx + 1 < pl.tracks.length) { mpState.trackIdx++; mpLoadAndPlay(true); }
+  else if (mpState.repeat === "all") { mpState.trackIdx = 0; mpLoadAndPlay(true); }
+  else mpSetPlayingUI(false);
+}
+
+function toggleMusic(){ $("#mpPanel").classList.toggle("on"); mpRenderPlaylists(); mpRenderList(); }
+function mpToggleMin(){
+  const p = $("#mpPanel"); p.classList.toggle("min");
+  $("#mpMinIco").className = p.classList.contains("min") ? "fa-solid fa-plus" : "fa-solid fa-minus";
 }
 function mpTogglePlay(){
-  mpPlaying = !mpPlaying;
-  $("#mpPlayBtn").innerHTML = mpPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
-  $("#mpEq").classList.toggle("playing", mpPlaying);
-  if (mpPlaying) { mpInitCtx(); mpPlayNote(); } else clearTimeout(mpTimer);
+  const tr = mpGetTrack(); if (!tr) return;
+  if (mpPlaying) {
+    mpSetPlayingUI(false); mpStopAll();
+  } else {
+    if (tr.source === "local" && mpAudio.src && mpAudio.currentTime > 0 && !mpAudio.ended) {
+      mpAudio.play().then(() => mpSetPlayingUI(true)).catch(() => mpLoadAndPlay(true));
+    } else if (tr.source === "youtube" && mpYtPlayer?.playVideo && mpYtReady) {
+      mpYtPlayer.playVideo(); mpSetPlayingUI(true);
+    } else mpLoadAndPlay(true);
+  }
 }
-function mpLoadTrack(){
-  const tr = MP_TRACKS[mpIdx];
-  $("#mpTrackName").textContent = tr.name;
-  $("#mpTrackSub").textContent = tr.sub;
-  mpStep = 0;
+function mpPrev(){ const pl = mpGetPl(); if (!pl?.tracks.length) return; mpState.trackIdx = (mpState.trackIdx - 1 + pl.tracks.length) % pl.tracks.length; mpLoadAndPlay(true); }
+function mpNext(){
+  const pl = mpGetPl(); if (!pl?.tracks.length) return;
+  if (mpState.shuffle && pl.tracks.length > 1) {
+    let n = mpState.trackIdx;
+    while (n === mpState.trackIdx) n = Math.floor(Math.random() * pl.tracks.length);
+    mpState.trackIdx = n;
+  } else mpState.trackIdx = (mpState.trackIdx + 1) % pl.tracks.length;
+  mpLoadAndPlay(true);
 }
-function mpPrev(){ mpIdx = (mpIdx - 1 + MP_TRACKS.length) % MP_TRACKS.length; mpLoadTrack(); }
-function mpNext(){ mpIdx = (mpIdx + 1) % MP_TRACKS.length; mpLoadTrack(); }
+function mpSetVol(v){
+  mpState.vol = +v; $("#mpVolLbl").textContent = v + "%";
+  if (mpGain) mpGain.gain.value = (v/100) * 0.16;
+  mpAudio.volume = v / 100;
+  try { mpYtPlayer?.setVolume?.(+v); } catch(e) {}
+  mpSave();
+}
+function mpSeekInput(v){ mpSeeking = true; const tr = mpGetTrack(); const dur = tr?.source === "local" ? mpAudio.duration : (mpYtPlayer?.getDuration?.() || tr?.duration || 0); if (dur > 0) $("#mpCurTime").textContent = mpFmt((v/100)*dur); }
+function mpSeekCommit(v){
+  mpSeeking = false; const tr = mpGetTrack();
+  if (tr?.source === "local" && mpAudio.duration) mpAudio.currentTime = (v/100) * mpAudio.duration;
+  else if (tr?.source === "youtube" && mpYtPlayer?.getDuration) mpYtPlayer.seekTo((v/100) * mpYtPlayer.getDuration(), true);
+}
+function mpToggleShuffle(){ mpState.shuffle = !mpState.shuffle; $("#mpShufBtn").classList.toggle("on", mpState.shuffle); mpSave(); }
+function mpSyncRepeatUI(){
+  const b = $("#mpRepBtn"); if (!b) return;
+  b.classList.toggle("on", mpState.repeat !== "off");
+  b.title = "Ulang: " + (mpState.repeat === "one" ? "1 Track" : mpState.repeat === "all" ? "Semua" : "Mati");
+  b.innerHTML = mpState.repeat === "one" ? '<span style="font-size:.58rem;font-weight:900">1</span>' : '<i class="fa-solid fa-repeat"></i>';
+}
+function mpCycleRepeat(){
+  mpState.repeat = mpState.repeat === "all" ? "one" : mpState.repeat === "one" ? "off" : "all";
+  mpSyncRepeatUI(); mpSave();
+}
+function mpToggleVideo(){
+  mpState.showVideo = !mpState.showVideo;
+  const tr = mpGetTrack();
+  $("#mpVidBtn").classList.toggle("on", mpState.showVideo);
+  $("#mpYtWrap")?.classList.toggle("hidden-vid", !(mpState.showVideo && tr?.source === "youtube"));
+  mpSave();
+}
+function mpSetSleep(mins){
+  clearInterval(mpSleepTimer); mpSleepEnd = 0; $("#mpSleepLbl").textContent = "";
+  const m = +mins; if (!m) return;
+  mpSleepEnd = Date.now() + m * 60000;
+  toast(`Sleep timer aktif: ${m} menit`, "ok");
+  mpSleepTimer = setInterval(() => {
+    const rem = mpSleepEnd - Date.now();
+    if (rem <= 0) { clearInterval(mpSleepTimer); $("#mpSleepLbl").textContent = ""; $("#mpSleepSel").value = "0"; mpStopAll(); mpSetPlayingUI(false); toast("Sleep timer selesai, musik dihentikan"); }
+    else $("#mpSleepLbl").textContent = "⏱ " + mpFmt(rem/1000);
+  }, 1000);
+}
 
-// Draggable music player
+function mpSetTab(t){
+  mpTab = t;
+  $$(".mp-tab").forEach(b => b.classList.toggle("on", b.dataset.mptab === t));
+  $("#mpPaneList").style.display = t === "list" ? "block" : "none";
+  $("#mpPaneAdd").style.display = t === "add" ? "flex" : "none";
+  $("#mpPaneMgr").style.display = t === "mgr" ? "flex" : "none";
+}
+function mpRenderPlaylists(){
+  const sel = $("#mpPlSelect"); if (!sel) return;
+  sel.innerHTML = mpState.playlists.map(p => `<option value="${esc(p.id)}"${p.id===mpState.activePl?" selected":""}>${esc(p.name)} (${p.tracks.length})</option>`).join("");
+}
+function mpSelectPlaylist(id){ mpState.activePl = id; mpState.trackIdx = 0; mpSave(); mpRenderList(); }
+function mpToggleFavFilter(){ mpFavOnly = !mpFavOnly; $("#mpFavFilter").classList.toggle("on", mpFavOnly); mpRenderList(); }
+
+function mpRenderList(){
+  const box = $("#mpList"); if (!box) return;
+  const pl = mpGetPl(); if (!pl) { box.innerHTML = ""; return; }
+  const q = ($("#mpFilter")?.value || "").toLowerCase().trim();
+  const rows = pl.tracks.map((tr, i) => ({ tr, i })).filter(({ tr }) => {
+    if (mpFavOnly && !tr.fav) return false;
+    if (!q) return true;
+    return (tr.title||"").toLowerCase().includes(q) || (tr.artist||"").toLowerCase().includes(q) || (tr.source||"").toLowerCase().includes(q);
+  });
+  if (!rows.length) { box.innerHTML = `<div class="font-mono" style="font-size:.63rem;color:#94a3b8;text-align:center;padding:12px">Tidak ada track yang cocok.</div>`; return; }
+  box.innerHTML = rows.map(({ tr, i }) => {
+    const bc = tr.source==="youtube" ? "mp-src-yt" : tr.source==="local" ? "mp-src-loc" : "mp-src-gam";
+    const bt = tr.source==="youtube" ? "YT" : tr.source==="local" ? "LOC" : "GAM";
+    return `<div class="mp-item${i===mpState.trackIdx?" active":""}" onclick="mpPlayAt(${i})">
+      <span class="mp-src-badge ${bc}">${bt}</span>
+      <div class="mp-item-meta">
+        <div class="mp-item-title">${esc(tr.title)}</div>
+        <div class="mp-item-sub">${esc(tr.artist || tr.source)}</div>
+      </div>
+      <div class="mp-item-acts" onclick="event.stopPropagation()">
+        <button onclick="mpToggleFav(${i})" title="Favorit" style="color:${tr.fav?"#fb7185":"#94a3b8"}"><i class="fa-solid fa-heart"></i></button>
+        <button onclick="mpMove(${i},-1)" title="Naik"><i class="fa-solid fa-chevron-up"></i></button>
+        <button onclick="mpMove(${i},1)" title="Turun"><i class="fa-solid fa-chevron-down"></i></button>
+        <button onclick="mpRenameTrack(${i})" title="Edit Judul"><i class="fa-solid fa-pen"></i></button>
+        <button onclick="mpDelTrack(${i})" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join("");
+  mpRenderPlaylists();
+}
+
+function mpPlayAt(i){ mpState.trackIdx = i; mpLoadAndPlay(true); }
+function mpToggleFav(i){ const t = mpGetPl().tracks[i]; if (!t) return; t.fav = !t.fav; mpSave(); mpRenderList(); }
+function mpMove(i, d){
+  const arr = mpGetPl().tracks, j = i + d; if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  if (mpState.trackIdx === i) mpState.trackIdx = j;
+  else if (mpState.trackIdx === j) mpState.trackIdx = i;
+  mpSave(); mpRenderList();
+}
+function mpRenameTrack(i){
+  const t = mpGetPl().tracks[i]; if (!t) return;
+  const nv = prompt("Ubah judul track:", t.title);
+  if (nv && nv.trim()) { t.title = nv.trim(); mpSave(); mpRenderList(); if (i===mpState.trackIdx) $("#mpTrackName").textContent = t.title; }
+}
+async function mpDelTrack(i){
+  const pl = mpGetPl(), t = pl.tracks[i]; if (!t) return;
+  if (t.source === "local") await MpDB.del(t.id).catch(() => {});
+  pl.tracks.splice(i, 1);
+  if (mpState.trackIdx >= pl.tracks.length) mpState.trackIdx = Math.max(0, pl.tracks.length - 1);
+  mpSave(); mpRenderList(); toast("Track dihapus");
+}
+
+function mpParseYouTube(raw){
+  const s = String(raw || "").trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return { ytId: s };
+  try {
+    const u = new URL(s.startsWith("http") ? s : "https://" + s);
+    const list = u.searchParams.get("list");
+    const v = u.searchParams.get("v");
+    if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return { ytId: v, ytListId: list && /^[A-Za-z0-9_-]+$/.test(list) ? list : undefined };
+    if (u.hostname.includes("youtu.be")) { const p = u.pathname.replace(/^\//,"").split("/")[0]; if (/^[A-Za-z0-9_-]{11}$/.test(p)) return { ytId: p }; }
+    const m = u.pathname.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/);
+    if (m) return { ytId: m[1] };
+    if (list && /^[A-Za-z0-9_-]+$/.test(list)) return { ytListId: list };
+  } catch(e) {}
+  return null;
+}
+async function mpAddYouTube(){
+  const raw = $("#mpYtInput")?.value || "", custom = ($("#mpYtTitle")?.value || "").trim();
+  const parsed = mpParseYouTube(raw);
+  if (!parsed) { toast("Link atau ID YouTube tidak valid", "err"); return; }
+  let title = custom || (parsed.ytListId ? "Playlist YouTube" : "Video YouTube " + parsed.ytId);
+  let artist = "YouTube Stream";
+  if (!custom && parsed.ytId) {
+    const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(parsed.ytId)}`;
+    const endpoints = [
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`,
+      `https://noembed.com/embed?url=${encodeURIComponent(watchUrl)}`
+    ];
+    for (const ep of endpoints) {
+      try {
+        const r = await fetch(ep);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.title) title = j.title;
+          if (j.author_name) artist = j.author_name + " · YouTube";
+          if (j.title) break;
+        }
+      } catch(e) {}
+    }
+  }
+  mpGetPl().tracks.push({ id: "yt_" + Date.now(), source: "youtube", ...parsed, title, artist, fav: false });
+  $("#mpYtInput").value = ""; $("#mpYtTitle").value = "";
+  mpSave(); mpSetTab("list"); mpRenderList(); toast("Track YouTube ditambahkan", "ok");
+}
+async function mpAddFiles(fileList){
+  const files = Array.from(fileList || []).filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|flac|aac|webm)$/i.test(f.name));
+  if (!files.length) { toast("Pilih file audio yang valid", "warn"); return; }
+  for (const f of files) {
+    const id = "loc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    try {
+      await MpDB.put(id, f);
+      mpGetPl().tracks.push({ id, source: "local", title: f.name.replace(/\.[^.]+$/, ""), artist: `File Lokal · ${(f.size/1048576).toFixed(1)} MB`, fav: false });
+    } catch(e) { toast("Gagal menyimpan " + f.name + " ke IndexedDB", "err"); }
+  }
+  mpSave(); mpSetTab("list"); mpRenderList(); toast(`${files.length} file audio ditambahkan`, "ok");
+}
+function mpRestoreGamelan(){
+  const pl = mpGetPl();
+  MP_PRESET_GAMELAN.forEach(g => { if (!pl.tracks.some(t => t.id === g.id)) pl.tracks.push({ ...g }); });
+  mpSave(); mpSetTab("list"); mpRenderList(); toast("3 Gamelan offline tersedia di playlist", "ok");
+}
+
+function mpCreatePlaylist(){
+  const name = ($("#mpNewPlName")?.value || "").trim();
+  if (!name) { toast("Isi nama playlist dulu", "warn"); return; }
+  const id = "pl_" + Date.now();
+  mpState.playlists.push({ id, name, tracks: [] });
+  mpState.activePl = id; mpState.trackIdx = 0; $("#mpNewPlName").value = "";
+  mpSave(); mpRenderPlaylists(); mpRenderList(); toast("Playlist dibuat: " + name, "ok");
+}
+function mpRenamePlaylist(){
+  const pl = mpGetPl(); if (!pl) return;
+  const nv = prompt("Nama baru playlist:", pl.name);
+  if (nv && nv.trim()) { pl.name = nv.trim(); mpSave(); mpRenderPlaylists(); }
+}
+function mpDuplicatePlaylist(){
+  const pl = mpGetPl(); if (!pl) return;
+  const copy = JSON.parse(JSON.stringify(pl));
+  copy.id = "pl_" + Date.now(); copy.name = pl.name + " (Salinan)";
+  mpState.playlists.push(copy); mpState.activePl = copy.id; mpState.trackIdx = 0;
+  mpSave(); mpRenderPlaylists(); mpRenderList(); toast("Playlist diduplikasi", "ok");
+}
+function mpDeletePlaylist(){
+  if (mpState.playlists.length <= 1) { toast("Minimal harus ada 1 playlist", "warn"); return; }
+  const pl = mpGetPl(); if (!confirm(`Hapus playlist "${pl.name}"?`)) return;
+  mpState.playlists = mpState.playlists.filter(p => p.id !== pl.id);
+  mpState.activePl = mpState.playlists[0].id; mpState.trackIdx = 0;
+  mpSave(); mpRenderPlaylists(); mpRenderList(); toast("Playlist dihapus");
+}
+function mpExportJSON(){
+  const clean = {
+    app: "Berkah Music Pro v2.2", exported: new Date().toISOString(),
+    playlists: mpState.playlists.map(p => ({ ...p, tracks: p.tracks.filter(t => t.source !== "local") }))
+  };
+  downloadBlob(JSON.stringify(clean, null, 2), "berkah_music_playlists.json", "application/json");
+  toast("Playlist JSON diexport", "ok");
+}
+function mpSanitizeTrack(t){
+  if (!t || typeof t !== "object") return null;
+  if (t.source === "youtube") {
+    const ytId = typeof t.ytId === "string" && /^[A-Za-z0-9_-]{11}$/.test(t.ytId) ? t.ytId : undefined;
+    const ytListId = typeof t.ytListId === "string" && /^[A-Za-z0-9_-]+$/.test(t.ytListId) ? t.ytListId : undefined;
+    if (!ytId && !ytListId) return null;
+    return {
+      id: "yt_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      source: "youtube", ytId, ytListId,
+      title: String(t.title || "Video YouTube").slice(0, 140),
+      artist: String(t.artist || "YouTube Stream").slice(0, 100),
+      duration: Number.isFinite(+t.duration) && +t.duration >= 0 ? +t.duration : 0,
+      fav: !!t.fav
+    };
+  }
+  if (t.source === "gamelan") {
+    const notes = Array.isArray(t.notes) && t.notes.every(n => typeof n === "number" && n >= 60 && n <= 2000) ? t.notes.slice(0, 16) : MP_PRESET_GAMELAN[0].notes;
+    return {
+      id: "gam_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      source: "gamelan",
+      title: String(t.title || "Gamelan Nusantara").slice(0, 140),
+      artist: String(t.artist || "Sintesis Web Audio Offline").slice(0, 100),
+      notes,
+      tempo: Math.max(200, Math.min(4000, +t.tempo || 760)),
+      fav: !!t.fav
+    };
+  }
+  return null;
+}
+function mpImportJSON(file){
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const j = JSON.parse(fr.result);
+      if (!Array.isArray(j.playlists)) throw new Error("Format tidak valid");
+      let imported = 0;
+      j.playlists.forEach(p => {
+        if (!p || typeof p !== "object") return;
+        const tracks = Array.isArray(p.tracks) ? p.tracks.map(mpSanitizeTrack).filter(Boolean) : [];
+        mpState.playlists.push({
+          id: "pl_" + Date.now() + "_" + Math.random().toString(36).slice(2,5),
+          name: String(p.name || "Impor").slice(0, 80),
+          tracks
+        });
+        imported++;
+      });
+      if (!imported) throw new Error("Tidak ada playlist valid");
+      mpSave(); mpRenderPlaylists(); mpRenderList(); toast(`${imported} playlist JSON diimpor`, "ok");
+    } catch(e) { toast("Gagal membaca JSON playlist", "err"); }
+  };
+  fr.readAsText(file);
+}
+
+mpProgTimer = setInterval(() => {
+  const tr = mpGetTrack();
+  if (!mpSeeking && mpPlaying && tr?.source === "youtube" && mpYtPlayer?.getCurrentTime) {
+    mpUpdateTime(mpYtPlayer.getCurrentTime(), mpYtPlayer.getDuration() || tr.duration || 0);
+  }
+}, 800);
+
+// Draggable & Drag-and-Drop panel
 (() => {
   const handle = $("#mpDragHandle"), panel = $("#mpPanel");
   if (!handle || !panel) return;
@@ -3585,10 +4268,20 @@ function mpNext(){ mpIdx = (mpIdx + 1) % MP_TRACKS.length; mpLoadTrack(); }
   });
   window.addEventListener("pointermove", e => {
     if (!dragging) return;
-    panel.style.left = Math.max(4, Math.min(window.innerWidth-120, e.clientX - ox)) + "px";
-    panel.style.top = Math.max(4, Math.min(window.innerHeight-80, e.clientY - oy)) + "px";
+    panel.style.left = Math.max(4, Math.min(window.innerWidth - 120, e.clientX - ox)) + "px";
+    panel.style.top = Math.max(4, Math.min(window.innerHeight - 60, e.clientY - oy)) + "px";
   });
   window.addEventListener("pointerup", () => dragging = false);
+  ["dragenter","dragover"].forEach(ev => panel.addEventListener(ev, e => { e.preventDefault(); panel.classList.add("drag-over"); }));
+  ["dragleave","drop"].forEach(ev => panel.addEventListener(ev, e => { e.preventDefault(); panel.classList.remove("drag-over"); }));
+  panel.addEventListener("drop", e => { if (e.dataTransfer?.files?.length) mpAddFiles(e.dataTransfer.files); });
+  // Sync UI awal
+  $("#mpVol").value = mpState.vol; $("#mpVolLbl").textContent = mpState.vol + "%";
+  $("#mpShufBtn").classList.toggle("on", mpState.shuffle);
+  $("#mpVidBtn").classList.toggle("on", mpState.showVideo);
+  mpSyncRepeatUI();
+  if (mpGetTrack()) mpLoadAndPlay(false);
+  mpRenderPlaylists(); mpRenderList();
 })();
 
 /* ---------- 16. GLOBAL SEARCH ---------- */
@@ -3709,7 +4402,7 @@ function runBootSequence(){
     [22, "Memuat Ephemeris Jawa & Jangkar 1900-01-01…"],
     [48, "Membangun Bola Bumi 3D Satelit & Lapisan Awan…"],
     [74, "Menyelaraskan Kalender Hijriyah, Wuku & 12 Zodiak…"],
-    [100, "BERKAH JAWA × ZODIAK PRO v2.1 Siap Digunakan!"]
+    [100, "BERKAH JAWA × ZODIAK PRO v2.2 Siap Digunakan!"]
   ];
   let i = 0;
   const iv = setInterval(() => {
@@ -3729,8 +4422,15 @@ function runBootSequence(){
 /* ---------- 20. KEYBOARD SHORTCUTS ---------- */
 document.addEventListener("keydown", e => {
   const typing = ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
-  if (state.guard.dev && (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toLowerCase()==="u"))) {
-    e.preventDefault(); triggerGuardHud("Pintasan DevTools (" + e.key + ") dikunci oleh Proteksi Cyber Guard."); return;
+  const k = e.key.toUpperCase(), mod = e.ctrlKey || e.metaKey;
+  if (state.guard.dev && (e.key === "F12" || (mod && e.shiftKey && ["I","J","C","K","E"].includes(k)) || (mod && k === "U"))) {
+    e.preventDefault(); triggerGuardHud("Pintasan DevTools (" + e.key + ") dikunci oleh Cyber Guard Pro."); return;
+  }
+  if (state.guard.save && mod && k === "S") {
+    e.preventDefault(); triggerGuardHud("Simpan halaman (Ctrl+S) dikunci oleh Cyber Guard Pro."); return;
+  }
+  if (state.guard.print && mod && k === "P" && !bjAllowPrintOnce) {
+    e.preventDefault(); triggerGuardHud("Cetak (Ctrl+P) dikunci; gunakan tombol Cetak/PDF resmi di dalam tab."); return;
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
   if (e.key === "Escape") { closeGuardHud(); closeSearch(); closeModal(); closeScreensaver(); $("#chatPanel")?.classList.remove("on"); $("#siriPanel")?.classList.remove("on"); return; }
@@ -3752,6 +4452,7 @@ document.addEventListener("keydown", e => {
   renderActiveTab();
   updateClocks();
   setInterval(updateClocks, 1000);
+  bjSyncGuardBody();
   EarthEngine.mount($("#bgEarthCanvas"), { camZ: 2.9, radius: 1.05, speed: 0.0014, bg: true, starCount: 700 });
   runBootSequence();
 })();
