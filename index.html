@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE — Weton, Peta Budaya, Radar Windy &amp; Universal AI</title>
+<title>BERKAH JAWA × ZODIAK PRO v3.3 NUSANTARA — Peta Budaya 38 Provinsi, Galeri SVG &amp; Universal AI</title>
 <meta name="description" content="Aplikasi profesional v3.2 Ultimate (Bebas Watermark Peta, Radar Windy & Universal AI): Ramal Weton, Hitung Neptu, Zodiak & Shio, Kalender Jawa & Hijriyah, Kecocokan Pegat-Pesthi, Peta Budaya Esri/OSM Bebas Watermark, Radar Cuaca Windy Live x Pranata Mangsa, Chatbot Hybrid Universal AI + Foto Wikipedia, 3D Bumi Nyata, Anti-Hacker HUD, 102 My Aplikasi, dan Play Musik Hybrid.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com https://*.facebook.com https://web.facebook.com https://fb.watch https://embed.windy.com https://www.windy.com; connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://noembed.com https://*.ytimg.com https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://unpkg.com https://www.facebook.com https://api.open-meteo.com https://id.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org;">
@@ -984,6 +984,79 @@ html:not(.dark) .windy-synth {
 .ai-src-grid { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 440px) { .ai-src-grid { grid-template-columns: repeat(2, 1fr); } }
 
+
+/* ============ v3.3: PETA BUDAYA NUSANTARA & GALERI SVG ENRICHED ============ */
+.gm-kpi-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px;
+}
+@media (max-width: 760px) { .gm-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gm-kpi-mini {
+  background: var(--bg-sub); border: 1px solid var(--line); border-radius: 12px;
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 2px;
+}
+.gm-kpi-mini span { font-family: 'JetBrains Mono', monospace; font-size: .58rem; color: var(--txt3); text-transform: uppercase; letter-spacing: .08em; }
+.gm-kpi-mini b { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--em2); }
+.gm-kpi-mini small { font-size: .64rem; color: var(--txt2); }
+.gm-region-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.gm-reg-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: .63rem; font-weight: 800;
+  padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--bg-sub); color: var(--txt2); transition: .18s;
+}
+.gm-reg-pill:hover { border-color: var(--cy); color: var(--txt); }
+.gm-reg-pill.on { background: linear-gradient(135deg, #059669, #0891b2); border-color: #34d399; color: #fff; }
+.gm-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 900px) { .gm-guide-grid { grid-template-columns: 1fr; } }
+.gm-guide-card {
+  background: var(--bg-sub); border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 13px; font-size: .74rem; line-height: 1.62; color: var(--txt2);
+}
+.gm-guide-card h4 { font-family: 'Orbitron', sans-serif; font-size: .76rem; color: var(--txt); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.gm-legend-row { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: .62rem; color: var(--txt2); padding: 7px 11px; background: var(--bg-header); border-top: 1px solid var(--line); }
+.gm-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+.gm-legend-line { width: 18px; height: 0; border-top: 2.5px dashed #22d3ee; display: inline-block; margin-right: 4px; vertical-align: middle; }
+.gm-city-list { max-height: 410px !important; }
+.gm-nav-pair { display: flex; gap: 6px; align-items: center; }
+
+/* Galeri SVG v3.3 */
+.svg-gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .svg-gal-grid { grid-template-columns: 1fr; } }
+.svg-gal-card {
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 18px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+  transition: transform .22s var(--ease), border-color .22s;
+}
+.svg-gal-card:hover { transform: translateY(-2px); border-color: rgba(52, 211, 153, .65); }
+.svg-gal-stage {
+  border-radius: 14px; background: linear-gradient(155deg, rgba(4, 13, 29, .95), rgba(8, 22, 42, .92));
+  border: 1px solid rgba(34, 211, 238, .28); padding: 12px; display: flex; align-items: center; justify-content: center;
+  min-height: 196px; overflow: hidden;
+}
+html:not(.dark) .svg-gal-stage { background: linear-gradient(155deg, #0f172a, #1e293b); }
+.svg-gal-stage svg { max-width: 100%; height: auto; }
+.svg-elem-list { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 2px; }
+.svg-elem-item {
+  font-size: .74rem; line-height: 1.52; color: var(--txt2);
+  padding: 6px 9px; border-radius: 9px; background: var(--bg-sub); border: 1px solid var(--line);
+}
+.svg-elem-item b { color: var(--txt); }
+.svg-phil-box {
+  padding: 8px 11px; border-radius: 10px; font-size: .74rem; line-height: 1.55;
+  background: rgba(6, 78, 59, .24); border: 1px solid rgba(52, 211, 153, .38); color: var(--txt);
+}
+html:not(.dark) .svg-phil-box { background: rgba(209, 250, 229, .62); }
+.svg-gal-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.svg-modal-stage {
+  background: linear-gradient(155deg, #040d1d, #0a1f3a); border: 1px solid rgba(34, 211, 238, .38);
+  border-radius: 14px; padding: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+}
+.svg-modal-stage svg { max-width: 440px; width: 100%; height: auto; }
+.svg-gal-intro {
+  background: linear-gradient(135deg, rgba(6, 78, 59, .24), rgba(8, 51, 68, .28));
+  border: 1.5px solid rgba(34, 211, 238, .38); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+}
+html:not(.dark) .svg-gal-intro { background: linear-gradient(135deg, rgba(209, 250, 229, .65), rgba(207, 250, 254, .75)); }
+
 </style>
 </head>
 <body>
@@ -997,7 +1070,7 @@ html:not(.dark) .windy-synth {
   </div>
   <div>
     <div class="font-tech" style="font-size:clamp(1.15rem,3vw,1.65rem);font-weight:900;letter-spacing:.1em;background:linear-gradient(92deg,#34d399,#22d3ee,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent">BERKAH JAWA × ZODIAK PRO</div>
-    <div class="font-mono" style="font-size:.66rem;letter-spacing:.22em;color:#94a3b8;margin-top:4px">ULTIMATE v3.2 · PETA BUDAYA · RADAR WINDY · UNIVERSAL AI</div>
+    <div class="font-mono" style="font-size:.66rem;letter-spacing:.22em;color:#94a3b8;margin-top:4px">v3.3 NUSANTARA · 38 PROVINSI · GALERI SVG · RADAR WINDY</div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 14px;border-radius:99px;background:rgba(2,6,23,.82);border:1px solid rgba(34,211,238,.42)">
     <span id="bootClock" class="font-mono" style="font-size:.74rem;font-weight:800;color:#6ee7b7">--:--:-- WIB</span>
@@ -1100,7 +1173,7 @@ html:not(.dark) .windy-synth {
         </svg>
         <div style="min-width:0">
           <div class="brand-title">BERKAH JAWA × ZODIAK PRO</div>
-          <div class="brand-sub">ULTIMATE v3.2 · PETA BUDAYA · RADAR WINDY · UNIVERSAL AI</div>
+          <div class="brand-sub">v3.3 NUSANTARA · 38 PROVINSI · GALERI SVG · RADAR WINDY</div>
         </div>
       </div>
 
@@ -1448,6 +1521,7 @@ const state = {
   subZodiak: "semua",
   subNeptu: "tabel",
   subBudaya: "filosofi",
+  subGaleri: "SEMUA",
   subArsip: "laporan",
   theme: Store.get("bj_theme", "dark"),
   ts: Store.get("bj_ts", 1.05),
@@ -1870,15 +1944,51 @@ const ARTIKEL = [
   {t:"Ngoko, Krama & Etika Relasi",c:"Bahasa",m:"4 mnt",body:["Bahasa Jawa memiliki tingkatan tutur ngoko (akrab), madya (menengah), krama (halus), dan krama inggil (penghormatan).","Memilih tingkat bahasa bukan sekadar tata kata, melainkan wujud kepekaan menghargai usia, posisi, dan hubungan antarmanusia."]}
 ];
 const PETA_BUDAYA = [
-  {id:"cirebon",name:"Cirebon",prov:"Jawa Barat",lat:-6.7320,lon:108.5523,pasaran:"Legi",neptu:12,arah:"Timur Laut",tokoh:"Sunan Gunung Jati",seni:"Batik Mega Mendung, Tarling, Topeng Cirebon",kuliner:"Empal Gentong, Nasi Jamblang",bud:"Pusat akulturasi Sunda, Jawa, Islam, dan Tionghoa di pesisir utara; terkenal dengan Batik Mega Mendung, Keraton Kasepuhan, dan Tari Topeng."},
-  {id:"semarang",name:"Semarang",prov:"Jawa Tengah",lat:-6.9666,lon:110.4196,pasaran:"Pahing",neptu:13,arah:"Tengah Pesisir",tokoh:"Ki Ageng Pandanaran",seni:"Semarangan, Gambang Semarang, Dugderan",kuliner:"Lumpia Semarang, Tahu Gimbal",bud:"Kota pelabuhan bersejarah dengan Lawang Sewu, Kota Lama, Kelenteng Sam Poo Kong, serta tradisi Dugderan menjelang Ramadan."},
-  {id:"kudus",name:"Kudus",prov:"Jawa Tengah",lat:-6.8048,lon:110.8405,pasaran:"Kliwon",neptu:16,arah:"Utara Muria",tokoh:"Sunan Kudus & Sunan Muria",seni:"Ukir Gebyok, Tari Kretek, Dandangan",kuliner:"Soto Kudus, Lentog Tanjung",bud:"Kota santri & kretek di lereng Muria; Menara Kudus (Masjid Al-Aqsha) memadukan arsitektur Hindu-Jawa dan Islam, serta tradisi buka luwur."},
-  {id:"banyumas",name:"Banyumas",prov:"Jawa Tengah",lat:-7.5150,lon:109.2940,pasaran:"Wage",neptu:11,arah:"Barat Daya",tokoh:"Raden Joko Kahiman",seni:"Calung, Ebeg / Kuda Lumping, Lengger",kuliner:"Soto Sokaraja, Mendoan",bud:"Wilayah budaya Banyumasan (Ngapak) yang egaliter dan hangat; terkenal dengan Ebeg, Calung, dan filosofi cablaka."},
-  {id:"surakarta",name:"Surakarta (Solo)",prov:"Jawa Tengah",lat:-7.5755,lon:110.8243,pasaran:"Pon",neptu:12,arah:"Tengah",tokoh:"Pakubuwono & Mangkunegara I",seni:"Wayang Kulit Purwa, Tari Bedhaya, Karawitan",kuliner:"Nasi Liwet, Tengkleng, Serabi Solo",bud:"Pusat Kasunanan Surakarta & Praja Mangkunegaran; kiblat karawitan halus, batik sidomukti, dan tata upacara adat Mataram."},
-  {id:"yogyakarta",name:"Yogyakarta",prov:"DI Yogyakarta",lat:-7.7956,lon:110.3695,pasaran:"Kliwon",neptu:14,arah:"Selatan",tokoh:"Sultan Hamengkubuwono I & IX",seni:"Wayang Wong, Sekaten, Batik Kawung",kuliner:"Gudeg, Bakpia Pathok",bud:"Kasultanan & Pakualaman dengan sumbu filosofis Laut Selatan–Kraton–Tugu–Merapi, Grebeg Garebeg, dan pelestarian aksara Jawa."},
-  {id:"surabaya",name:"Surabaya",prov:"Jawa Timur",lat:-7.2575,lon:112.7521,pasaran:"Pahing",neptu:14,arah:"Timur",tokoh:"Raden Wijaya & Bung Tomo",seni:"Ludruk, Tari Remo, Kidungan",kuliner:"Rujak Cingur, Lontong Balap",bud:"Kota Pahlawan berkarakter Arek yang lugas, terbuka, dan dinamis; dikenal dengan Ludruk, Tari Remo, dan tradisi maritim Selat Madura."},
-  {id:"malang",name:"Malang",prov:"Jawa Timur",lat:-7.9666,lon:112.6326,pasaran:"Pon",neptu:13,arah:"Selatan Jatim",tokoh:"Ken Arok & Mpu Sindok",seni:"Wayang Topeng Malangan, Bantengan",kuliner:"Bakso Malang, Orem-Orem",bud:"Pewaris jejak Singhasari dan dataran tinggi Malang; terkenal dengan Wayang Topeng Malangan, Bantengan, dan kesenian rakyat."},
-  {id:"banyuwangi",name:"Banyuwangi",prov:"Jawa Timur",lat:-8.2192,lon:114.3691,pasaran:"Legi",neptu:13,arah:"Ujung Timur",tokoh:"Prabu Tawangalun & Sayu Wiwit",seni:"Tari Gandrung, Seblang, Barong Kemiren",kuliner:"Sego Tempong, Rujak Soto",bud:"Jantung budaya Osing di ujung timur Pulau Jawa; terkenal dengan Tari Gandrung Sewu, ritual Seblang, Batik Gajah Oling, dan lanskap Ijen."}
+  {"id": "aceh", "name": "Banda Aceh", "prov": "Aceh", "pulau": "Sumatera", "waktu": "WIB", "lat": 5.5483, "lon": 95.3238, "pasaran": "Wage", "neptu": 13, "arah": "Ujung Barat Laut", "hub": true, "suku": "Aceh, Gayo, Alas, Tamiang", "bahasa": "Aceh, Gayo, Alas, Indonesia", "rumah": "Rumoh Aceh (panggung kayu bertiang 16–24, ukiran awan & kaligrafi)", "pakaian": "Ulee Balang (Meukasah & Daro Baro) dengan songket Aceh", "tokoh": "Sultan Iskandar Muda, Cut Nyak Dhien, Teuku Umar, Hamzah Fansuri", "seni": "Tari Saman (UNESCO), Seudati, Ratoh Jaroe, Rapai Geleng, Didong Gayo", "kuliner": "Mie Aceh, Kuah Pliek U, Ayam Tangkap, Kopi Gayo, Timphan", "filosofi": "Peumulia Jamee (memuliakan tamu) & Hukom ngon Adat lagee zat ngon sifeut.", "unesco": "Tari Saman (Warisan Budaya Takbenda UNESCO 2011)", "bud": "Serambi Mekkah di ujung barat Nusantara yang menjadi gerbang awal penyebaran Islam, perdagangan lada, dan kesusastraan Melayu klasik (Hamzah Fansuri & Nuruddin ar-Raniri). Masyarakatnya mengenal sistem musim lokal Keuneunong serta tradisi musyawarah gampong."},
+  {"id": "medan", "name": "Medan & Danau Toba", "prov": "Sumatera Utara", "pulau": "Sumatera", "waktu": "WIB", "lat": 3.5952, "lon": 98.6722, "pasaran": "Pahing", "neptu": 14, "arah": "Barat Laut", "hub": true, "suku": "Batak (Toba, Karo, Simalungun, Mandailing, Pakpak, Angkola), Melayu Deli, Nias", "bahasa": "Batak, Melayu Deli, Nias", "rumah": "Rumah Bolon (Batak), Siwaluh Jabu (Karo), Omo Sebua (Nias tahan gempa)", "pakaian": "Kain Ulos (simbol ikatan kasih & doa) serta busana Melayu Deli", "tokoh": "Sisingamangaraja XII, Amir Hamzah, T.B. Simatupang, D.I. Panjaitan", "seni": "Tor-Tor, Gondang Sabangunan, Gordang Sambilan, Lompat Batu Fahombo (Nias)", "kuliner": "Arsik Ikan Mas, Saksang/Soto Medan, Bika Ambon, Dali ni Horbo, Lontong Medan", "filosofi": "Dalihan Na Tolu (Somba Marhula-hula, Manat Mardongan Tubu, Elek Marboru) & Horas.", "unesco": "Kaldera Toba (UNESCO Global Geopark 2020)", "bud": "Titik temu kemegahan adat Batak pedalaman, kesultanan Melayu pesisir (Istana Maimun), budaya megalitikum Nias, serta akulturasi India-Tionghoa di kota Medan. Masyarakat Batak tradisional mengenal kalender ramalan musim Parhalaan."},
+  {"id": "padang", "name": "Padang & Minangkabau", "prov": "Sumatera Barat", "pulau": "Sumatera", "waktu": "WIB", "lat": -0.9471, "lon": 100.4172, "pasaran": "Pon", "neptu": 13, "arah": "Barat", "hub": true, "suku": "Minangkabau, Mentawai", "bahasa": "Minangkabau, Mentawai", "rumah": "Rumah Gadang (atap gonjong tanduk kerbau) & Uma (Mentawai)", "pakaian": "Bundo Kanduang (Tangkuluak Tanduk) & Penghulu, Songket Pandai Sikek/Silungkang", "tokoh": "Mohammad Hatta, Tuanku Imam Bonjol, Tan Malaka, Buya Hamka, Rohana Kudus", "seni": "Tari Piring, Randai, Silek Minang, Saluang, Talempong, Indang", "kuliner": "Rendang, Sate Padang, Dendeng Balado, Soto Padang, Lamang Tapai", "filosofi": "Adat basandi syarak, syarak basandi Kitabullah & Alam takambang jadi guru.", "unesco": "Pencak Silat (UNESCO 2019) & Tambang Batubara Ombilin Sawahlunto (UNESCO 2019)", "bud": "Salah satu masyarakat matrilineal terbesar di dunia dengan sistem nagari yang demokratis. Tradisi merantau membentuk etos niaga dan intelektual yang melahirkan banyak pendiri bangsa serta warisan kuliner Rendang yang mendunia."},
+  {"id": "pekanbaru", "name": "Pekanbaru & Siak", "prov": "Riau", "pulau": "Sumatera", "waktu": "WIB", "lat": 0.5071, "lon": 101.4478, "pasaran": "Legi", "neptu": 11, "arah": "Barat", "hub": false, "suku": "Melayu Riau, Sakai, Talang Mamak, Akit", "bahasa": "Melayu Riau", "rumah": "Rumah Melayu Selaso Jatuh Kembar & Lontiok", "pakaian": "Baju Kurung Cekak Musang / Teluk Belanga & Tenun Songket Siak", "tokoh": "Sultan Syarif Kasim II, Tuanku Tambusai, Hang Tuah (legenda Melayu)", "seni": "Tari Zapin, Tari Persembahan, Joged Melayu, Syair, Koba, Pacu Jalur", "kuliner": "Gulai Belacan, Ikan Salai Patin, Asam Pedas Baung, Bolu Kemojo", "filosofi": "Adat bersendikan syarak, syarak bersendikan Kitabullah; takkan Melayu hilang di bumi.", "unesco": "", "bud": "Jantung peradaban Sungai Siak dan Indragiri dengan jejak Kesultanan Siak Sri Indrapura serta Candi Muara Takus (peninggalan Buddha kuno). Tradisi Pacu Jalur di Kuantan Singingi menjadi festival dayung kolosal kebanggaan rakyat Riau."},
+  {"id": "tanjungpinang", "name": "Tanjungpinang & Penyengat", "prov": "Kepulauan Riau", "pulau": "Sumatera", "waktu": "WIB", "lat": 0.9186, "lon": 104.4666, "pasaran": "Wage", "neptu": 12, "arah": "Barat Laut", "hub": false, "suku": "Melayu Kepri, Orang Laut, Tionghoa", "bahasa": "Melayu Riau-Lingga (akar Bahasa Indonesia)", "rumah": "Rumah Belah Bubung (Rumah Rabung / Bubung Panjang)", "pakaian": "Baju Kurung Melayu Teluk Belanga & Kebaya Labuh", "tokoh": "Raja Ali Haji, Raja Haji Fisabilillah, Engku Puteri Raja Hamidah", "seni": "Gurindam Dua Belas, Mak Yong, Zapin Penyengat, Joget Dangkung, Teater Bangsawan", "kuliner": "Siput Gonggong, Mie Lendir, Luti Gendang, Otak-Otak, Lakse", "filosofi": "Gurindam Dua Belas: Jika hendak mengenal orang berbangsa, lihat kepada budi dan bahasa.", "unesco": "", "bud": "Pulau Penyengat di Kepri merupakan cikal bakal pembakuan Bahasa Indonesia modern melalui karya monumental Raja Ali Haji. Sebagai kepulauan maritim di Selat Malaka, budaya bahari dan toleransi lintas etnisnya sangat kental."},
+  {"id": "jambi", "name": "Jambi & Muaro Jambi", "prov": "Jambi", "pulau": "Sumatera", "waktu": "WIB", "lat": -1.6101, "lon": 103.6131, "pasaran": "Pon", "neptu": 11, "arah": "Barat", "hub": false, "suku": "Melayu Jambi, Kerinci, Suku Anak Dalam (Orang Rimba)", "bahasa": "Melayu Jambi, Kerinci (aksara Incung)", "rumah": "Rumah Kajang Leko (Marga Batin)", "pakaian": "Baju Kurung Tanggung dengan Batik Jambi & Tengkuluk", "tokoh": "Sultan Thaha Syaifuddin, Depati Parbo, Raden Mattaher", "seni": "Tari Sekapur Sirih, Krinok, Seloko Adat, Musik Kelintang Kayu, Kenduri Sko", "kuliner": "Tempoyak Ikan Patin, Gulai Tepek Ikan, Nasi Gemuk, Kue Padamaran", "filosofi": "Sepucuk Jambi Sembilan Lurah & Di mana bumi dipijak, di situ langit dijunjung.", "unesco": "", "bud": "Menyimpan Kompleks Percandian Muaro Jambi yang merupakan salah satu pusat pendidikan Buddha terbesar di Asia Tenggara masa kuno (Melayu–Sriwijaya), serta aksara kuno Incung dari tanah Kerinci."},
+  {"id": "palembang", "name": "Palembang", "prov": "Sumatera Selatan", "pulau": "Sumatera", "waktu": "WIB", "lat": -2.9761, "lon": 104.7754, "pasaran": "Kliwon", "neptu": 15, "arah": "Barat Daya", "hub": true, "suku": "Melayu Palembang, Komering, Ogan, Musi, Besemah", "bahasa": "Melayu Palembang, Komering, Besemah", "rumah": "Rumah Limas (berundak 5 tingkat simbol kasta adat & keramahan) & Rumah Rakit", "pakaian": "Aesan Gede & Aesan Paksangko dengan Songket Palembang berlapis benang emas", "tokoh": "Sultan Mahmud Badaruddin II, Dapunta Hyang Sri Jayanasa, Dr. A.K. Gani", "seni": "Tari Gending Sriwijaya, Tanggai, Teater Dulmuluk, Pantun, Ukiran Lak Palembang", "kuliner": "Pempek, Tekwan, Model, Pindang Patin, Martabak Har, Maksuba", "filosofi": "Wong Kito Galo — persaudaraan inklusif di tepian Sungai Musi sejak era Sriwijaya.", "unesco": "", "bud": "Pusat kemaharajaan maritim Sriwijaya abad ke-7–13 yang menghubungkan India, Tiongkok, dan Nusantara. Arsitektur Sungai Musi, tenun Songket berlapis emas, dan tradisi kuliner berbahan ikan sungai menjadi identitas abadi Palembang."},
+  {"id": "bengkulu", "name": "Bengkulu", "prov": "Bengkulu", "pulau": "Sumatera", "waktu": "WIB", "lat": -3.7928, "lon": 102.2608, "pasaran": "Wage", "neptu": 11, "arah": "Barat Daya", "hub": false, "suku": "Rejang, Serawai, Lembak, Melayu Bengkulu, Enggano", "bahasa": "Rejang (aksara Kaganga), Serawai, Melayu Bengkulu", "rumah": "Rumah Bubungan Lima (tahan gempa dengan tiang penyangga tinggi)", "pakaian": "Baju Betabur & Kain Besurek (perpaduan motif kaligrafi Arab & bunga Rafflesia)", "tokoh": "Fatmawati Soekarno (penjahit Sang Saka Merah Putih), Sentot Alibasyah", "seni": "Festival Tabot (1–10 Muharram), Tari Andun, Tari Kejai, Musik Dhol", "kuliner": "Pendap, Bagar Hiu, Gulai Kemba'ang, Lempuk Durian, Tempoyak", "filosofi": "Bumi Rafflesia — semangat gotong royong dan kebersamaan adat Sekundang Setungguan.", "unesco": "", "bud": "Bumi pesisir barat Sumatera yang kaya sejarah kolonial (Benteng Marlborough), tempat pengasingan Bung Karno sekaligus tanah kelahiran Ibu Fatmawati. Tradisi Tabot setiap awal Muharram menjadi atraksi budaya akulturatif unik di Indonesia."},
+  {"id": "lampung", "name": "Bandar Lampung", "prov": "Lampung", "pulau": "Sumatera", "waktu": "WIB", "lat": -5.45, "lon": 105.2667, "pasaran": "Pahing", "neptu": 12, "arah": "Barat Daya", "hub": false, "suku": "Lampung (Saibatin & Pepadun), Jawa, Semendo", "bahasa": "Lampung (aksara Had Lampung / Kaganga)", "rumah": "Rumah Nuwo Sesat (balai pertemuan adat berpanggung kayu)", "pakaian": "Kain Tapis (tenun benang emas) & Mahkota Siger berlapis emas", "tokoh": "Radin Inten II, Pangeran Dipokusumo", "seni": "Tari Melinting, Tari Sigeh Penguten, Begawi Cakak Pepadun, Sekura, Sastra Warahan", "kuliner": "Seruit, Gulai Taboh, Tempoyak, Keripik Pisang, Gabing", "filosofi": "Piil Pesenggiri (harga diri, Juluk Adek, Nemui Nyimah, Nengah Nyappur, Sakai Sambayan).", "unesco": "", "bud": "Gerbang selatan Sumatera yang menghubungkan Jawa melalui Selat Sunda. Masyarakat Lampung memiliki aksara Had Lampung dan filosofi Piil Pesenggiri yang menekankan kehormatan, keramahan pada tamu, serta gotong royong."},
+  {"id": "babel", "name": "Pangkal Pinang", "prov": "Kepulauan Bangka Belitung", "pulau": "Sumatera", "waktu": "WIB", "lat": -2.1291, "lon": 106.1138, "pasaran": "Legi", "neptu": 11, "arah": "Barat", "hub": false, "suku": "Melayu Bangka-Belitung, Tionghoa Hakka, Lom", "bahasa": "Melayu Bangka, Melayu Belitung, Hakka", "rumah": "Rumah Rakit & Rumah Limas/Panggung Melayu Bangka", "pakaian": "Baju Seting & Kain Cual (tenun ikat-songket motif flora-fauna khas Bangka)", "tokoh": "Depati Amir, Depati Barin, H.A.S. Hanandjoeddin, Andrea Hirata", "seni": "Tari Campak, Tari Sepen, Dambus, Dul Muluk, Tradisi Nganggung (Sepintu Sedulang)", "kuliner": "Lempah Kuning, Mie Bangka, Rusip, Otak-Otak, Lakso, Kopi Manggar", "filosofi": "Sepintu Sedulang (kebersamaan berbagi makanan & harmonisasi Melayu–Tionghoa).", "unesco": "Belitong UNESCO Global Geopark (2021)", "bud": "Kepulauan lada putih dan timah yang terkenal dengan toleransi budaya tinggi ('Thong Ngin Fan Ngin Jit Jong' — Melayu dan Tionghoa bersaudara). Tradisi makan bersama Nganggung mencerminkan solidaritas sosial yang erat."},
+  {"id": "banten", "name": "Serang (Banten)", "prov": "Banten", "pulau": "Jawa", "waktu": "WIB", "lat": -6.1149, "lon": 106.1502, "pasaran": "Pon", "neptu": 12, "arah": "Barat Laut Jawa", "hub": false, "suku": "Banten, Sunda (termasuk Kanekes/Baduy), Jawa Serang", "bahasa": "Sunda Banten, Jawa Serang, Indonesia", "rumah": "Rumah Sulah Nyanda (Baduy tanpa paku logam & menghadap utara-selatan)", "pakaian": "Baju Pangsi & Kebaya Banten, Tenun Baduy, Batik Banten (motif reruntuhan Surosowan)", "tokoh": "Sultan Maulana Hasanuddin, Sultan Ageng Tirtayasa, Syaikh Nawawi al-Bantani", "seni": "Debus, Rampak Bedug, Patingtung, Angklung Buhun Baduy, Seba Baduy", "kuliner": "Sate Bandeng, Rabeg, Pecak Bandeng, Angeun Lada, Ketan Bintul", "filosofi": "Pikukuh Baduy: Gunung teu meunang dilebur, lebak teu meunang dirusak (selaras alam).", "unesco": "", "bud": "Bekas bandar lada internasional Kesultanan Banten di ujung barat Pulau Jawa. Perpaduan tradisi maritim Islam (Masjid Agung Banten Lama) dan kearifan ekologis masyarakat adat Kanekes (Baduy) yang menjaga hutan tanpa listrik."},
+  {"id": "jakarta", "name": "Jakarta (Betawi)", "prov": "DKI Jakarta", "pulau": "Jawa", "waktu": "WIB", "lat": -6.2088, "lon": 106.8456, "pasaran": "Wage", "neptu": 13, "arah": "Barat Jawa", "hub": true, "suku": "Betawi (akulturasi Sunda, Jawa, Melayu, Arab, Tionghoa, Portugis)", "bahasa": "Melayu Betawi, Indonesia", "rumah": "Rumah Kebaya (dengan ornamen gigi balang segitiga & teras luas)", "pakaian": "Baju Sadariah (pria) & Kebaya Encim (wanita)", "tokoh": "Pangeran Jayakarta, Si Pitung (legenda), M.H. Thamrin, Benyamin Sueb, Ismail Marzuki", "seni": "Ondel-Ondel, Lenong, Gambang Kromong, Tanjidor, Palang Pintu, Tari Topeng Betawi", "kuliner": "Kerak Telor, Soto Betawi, Ketoprak, Nasi Uduk, Bir Pletok, Dodol Betawi", "filosofi": "Silat & tradisi Palang Pintu: kecakapan fisik, kecerdasan pantun, dan kematangan agama.", "unesco": "", "bud": "Berawal dari pelabuhan Sunda Kelapa hingga Batavia dan ibu kota modern, Jakarta adalah kuali peleburan budaya Nusantara. Masyarakat Betawi menjaga identitas terbuka, jenaka, religius, dan ramah melalui kesenian rakyat."},
+  {"id": "bandung", "name": "Bandung (Priangan)", "prov": "Jawa Barat", "pulau": "Jawa", "waktu": "WIB", "lat": -6.9175, "lon": 107.6191, "pasaran": "Legi", "neptu": 12, "arah": "Barat Priangan", "hub": true, "suku": "Sunda", "bahasa": "Sunda (Undak-usuk lemes/loma)", "rumah": "Rumah Julang Ngapak, Badak Heuay & Jolopong (atap bambu & ijuk)", "pakaian": "Kebaya Sunda, Pangsi, Baju Bedahan, Batik Priangan & Mega Mendung", "tokoh": "Prabu Siliwangi, Dewi Sartika, Oto Iskandar di Nata, Ir. H. Djuanda", "seni": "Angklung (UNESCO), Wayang Golek, Jaipongan, Degung, Kecapi Suling, Sisingaan", "kuliner": "Nasi Timbel, Peuyeum, Surabi, Batagor, Lotek, Karedok, Bandrek", "filosofi": "Silih Asah, Silih Asih, Silih Asuh & Someah Hade ka Semah (ramah pada tamu).", "unesco": "Angklung Indonesia (Warisan Budaya Takbenda UNESCO 2010)", "bud": "Jantung tanah Pasundan di cekungan dataran tinggi Parahyangan. Terkenal dengan kehalusan musik bambu kecapi-suling, seni panggung wayang golek kayu, falsafah persaudaraan Sunda, dan kreativitas desain modern."},
+  {"id": "cirebon", "name": "Cirebon", "prov": "Jawa Barat", "pulau": "Jawa", "waktu": "WIB", "lat": -6.732, "lon": 108.5523, "pasaran": "Legi", "neptu": 12, "arah": "Timur Laut Jabar", "hub": false, "suku": "Cirebon, Jawa, Sunda, Tionghoa, Arab", "bahasa": "Cirebon (Dereng/Bagongan), Sunda, Indonesia", "rumah": "Arsitektur Keraton Kasepuhan (perpaduan Jawa, Islam, Tionghoa & Eropa)", "pakaian": "Batik Mega Mendung, Pesisiran & Busana Keraton Cirebon", "tokoh": "Sunan Gunung Jati, Pangeran Cakrabuana", "seni": "Batik Mega Mendung, Tarling, Topeng Cirebon, Sintren, Panjang Jimat", "kuliner": "Empal Gentong, Nasi Jamblang, Tahu Gejrot, Docang, Nasi Lengko", "filosofi": "Ingsun titip tajug lan fakir miskin (wasiat Sunan Gunung Jati menjaga ibadah & sosial).", "unesco": "Batik Indonesia (UNESCO 2009)", "bud": "Pusat akulturasi Sunda, Jawa, Islam, dan Tionghoa di pesisir utara; terkenal dengan Batik Mega Mendung, Keraton Kasepuhan–Kanoman, tradisi Panjang Jimat, dan Tari Topeng Cirebon."},
+  {"id": "semarang", "name": "Semarang", "prov": "Jawa Tengah", "pulau": "Jawa", "waktu": "WIB", "lat": -6.9666, "lon": 110.4196, "pasaran": "Pahing", "neptu": 13, "arah": "Tengah Pesisir", "hub": false, "suku": "Jawa Pesisir (Semarangan), Tionghoa, Arab", "bahasa": "Jawa Semarangan, Indonesia", "rumah": "Omah Semarangan (akulturasi Jawa, Indis Belanda & Pecinan)", "pakaian": "Batik Semarangan (motif Tugu Muda, Warak Ngendog) & Kebaya Encim Pesisir", "tokoh": "Ki Ageng Pandanaran, Laksamana Cheng Ho (jejak Sam Poo Kong)", "seni": "Semarangan, Gambang Semarang, Warak Ngendog, Tradisi Dugderan", "kuliner": "Lumpia Semarang, Tahu Gimbal, Bandeng Presto, Wingko Babat, Soto Bangkong", "filosofi": "Warak Ngendog: akulturasi harmonis etnis Jawa, Arab, dan Tionghoa dalam satu simbol.", "unesco": "Batik Indonesia (UNESCO 2009)", "bud": "Kota pelabuhan bersejarah dengan Lawang Sewu, Kota Lama, Kelenteng Sam Poo Kong, serta tradisi Dugderan menjelang Ramadan yang diramaikan ikon Warak Ngendog."},
+  {"id": "kudus", "name": "Kudus", "prov": "Jawa Tengah", "pulau": "Jawa", "waktu": "WIB", "lat": -6.8048, "lon": 110.8405, "pasaran": "Kliwon", "neptu": 16, "arah": "Utara Muria", "hub": true, "suku": "Jawa Muria / Pesisir (Kudus Kulon & Wetan)", "bahasa": "Jawa Kudusan (Krama & Ngoko khas)", "rumah": "Rumah Adat Kudus (Joglo Pencu dengan ukiran Gebyok kayu jati halus)", "pakaian": "Kebaya & Batik Kudusan (motif Beras Kecer, Kapal Kandas, Parijoto)", "tokoh": "Sunan Kudus (Ja'far Shadiq) & Sunan Muria (Raden Umar Said)", "seni": "Ukir Gebyok, Tari Kretek, Dandangan, Buka Luwur Menara Kudus", "kuliner": "Soto Kudus (daging kerbau), Lentog Tanjung, Sate Kerbau, Garang Asem, Jenang Kudus", "filosofi": "Gusjigang (Bagus akhlaknya, Ngaji ilmunya, Dagang etos usahanya) & toleransi tinggi.", "unesco": "", "bud": "Kota santri & kretek di lereng Muria; Menara Kudus (Masjid Al-Aqsha) memadukan arsitektur candi Hindu-Jawa dan Islam dengan penuh toleransi (tradisi tanpa menyembelih sapi), serta upacara tahunan Buka Luwur."},
+  {"id": "banyumas", "name": "Banyumas", "prov": "Jawa Tengah", "pulau": "Jawa", "waktu": "WIB", "lat": -7.515, "lon": 109.294, "pasaran": "Wage", "neptu": 11, "arah": "Barat Daya Jateng", "hub": false, "suku": "Jawa Banyumasan (Penginyongan)", "bahasa": "Jawa Banyumasan (Ngapak)", "rumah": "Rumah Joglo Limasan Banyumasan (sederhana & lapang)", "pakaian": "Batik Banyumasan (warna sogan gelap motif Jonasan/Ayam Puger) & Baju Bawor", "tokoh": "Raden Joko Kahiman, Jenderal Soedirman (Purbalingga-Banyumas), Ahmad Tohari", "seni": "Calung, Ebeg / Kuda Lumping, Lengger Banyumasan, Wayang Gagrag Banyumasan", "kuliner": "Soto Sokaraja, Mendoan, Getuk Goreng, Kripik Tempe, Sroto", "filosofi": "Cablaka (jujur, apa adanya, egaliter) & ikon Punakawan Bawor sebagai simbol rakyat.", "unesco": "", "bud": "Wilayah budaya Banyumasan (Ngapak) yang egaliter dan hangat; terkenal dengan dialek tegas, Ebeg, musik bambu Calung, dan filosofi cablaka."},
+  {"id": "surakarta", "name": "Surakarta (Solo)", "prov": "Jawa Tengah", "pulau": "Jawa", "waktu": "WIB", "lat": -7.5755, "lon": 110.8243, "pasaran": "Pon", "neptu": 12, "arah": "Tengah Mataram", "hub": false, "suku": "Jawa Mataraman", "bahasa": "Jawa Krama Alus (Solonan / Bagongan)", "rumah": "Joglo Kasunanan & Pendopo Agung Pura Mangkunegaran", "pakaian": "Beskap, Kebaya Kartini/Kutu Baru, Batik Sidomukti, Parang & Sogan Solo", "tokoh": "Pakubuwono II–XII, Mangkunagara I (Pangeran Sambernyawa), Ranggawarsita", "seni": "Wayang Kulit Purwa (UNESCO), Tari Bedhaya Ketawang, Karawitan (UNESCO), Kirab 1 Sura", "kuliner": "Nasi Liwet, Tengkleng, Serabi Solo, Selat Solo, Timlo, Cabuk Rambak", "filosofi": "Adiluhung, alon-alon waton kelakon, & Memayu Hayuning Bawana.", "unesco": "Wayang Kulit (2003), Batik (2009), Gamelan (2021)", "bud": "Pusat Kasunanan Surakarta & Praja Mangkunegaran; kiblat karawitan halus, batik sidomukti, sastra pujangga Ranggawarsita, dan tata upacara adat Mataram."},
+  {"id": "yogyakarta", "name": "Yogyakarta", "prov": "DI Yogyakarta", "pulau": "Jawa", "waktu": "WIB", "lat": -7.7956, "lon": 110.3695, "pasaran": "Kliwon", "neptu": 14, "arah": "Selatan Mataram", "hub": true, "suku": "Jawa Mataraman", "bahasa": "Jawa Yogyakarta (Krama & Bagongan Keraton)", "rumah": "Joglo Yogyakarta & Kompleks Sumbu Filosofis Keraton–Tugu–Merapi", "pakaian": "Surjan Lurik, Blangkon Mataraman, Batik Kawung & Parang Rusak", "tokoh": "Sultan Hamengkubuwono I & IX, Pangeran Diponegoro, Ki Hajar Dewantara", "seni": "Wayang Wong, Sekaten, Grebeg, Tari Beksan, Gamelan, Ketoprak", "kuliner": "Gudeg, Bakpia Pathok, Brongkos, Sate Klathak, Angkringan (Kopi Joss)", "filosofi": "Hamemayu Hayuning Bawana, Sangkan Paraning Dumadi, & Tut Wuri Handayani.", "unesco": "Sumbu Filosofis Yogyakarta (Warisan Dunia UNESCO 2023)", "bud": "Kasultanan & Pakualaman dengan sumbu filosofis Laut Selatan–Panggung Krapyak–Kraton–Tugu–Gunung Merapi, perayaan Grebeg/Sekaten, dan pusat pelestarian aksara Jawa serta pendidikan nasional."},
+  {"id": "surabaya", "name": "Surabaya", "prov": "Jawa Timur", "pulau": "Jawa", "waktu": "WIB", "lat": -7.2575, "lon": 112.7521, "pasaran": "Pahing", "neptu": 14, "arah": "Timur Laut Jatim", "hub": true, "suku": "Jawa Arek, Madura, Tionghoa, Arab", "bahasa": "Jawa Suroboyoan (Arekan)", "rumah": "Joglo Sinom & Arsitektur Kolonial-Pesisir Surabaya", "pakaian": "Baju Cak & Ning (Pesa'an / Kebaya Rancongan modifikasi Arek)", "tokoh": "Raden Wijaya, Sunan Ampel, Bung Tomo, H.O.S. Tjokroaminoto, W.R. Supratman", "seni": "Ludruk, Tari Remo, Kidungan, Jula-Juli, Gambus Misri", "kuliner": "Rujak Cingur, Lontong Balap, Rawon, Semanggi, Tahu Tek, Sate Klopo", "filosofi": "Wani (berani membela kebenaran), egaliter, lugas, dan gotong royong Arek Suroboyo.", "unesco": "", "bud": "Kota Pahlawan berkarakter Arek yang lugas, terbuka, dan dinamis; dikenal dengan sejarah 10 November 1945, kawasan religi Sunan Ampel, Ludruk, Tari Remo, dan tradisi maritim Selat Madura."},
+  {"id": "malang", "name": "Malang & Singhasari", "prov": "Jawa Timur", "pulau": "Jawa", "waktu": "WIB", "lat": -7.9666, "lon": 112.6326, "pasaran": "Pon", "neptu": 13, "arah": "Selatan Jatim", "hub": false, "suku": "Jawa Arek Malang, Tengger", "bahasa": "Jawa Malangan (Boso Walikan)", "rumah": "Rumah Joglo Tengger & Rumah Indis Dataran Tinggi", "pakaian": "Malangan & Batik Malangan (motif Topeng, Teratai Candi, Tugu)", "tokoh": "Ken Arok, Kertanegara, Mpu Sindok, Untung Suropati", "seni": "Wayang Topeng Malangan, Bantengan, Tari Beskalan, Kasada Tengger", "kuliner": "Bakso Malang, Orem-Orem, Cwie Mie, Rawon Setan/Brintik, Mendol", "filosofi": "Kuthara Manawa & solidaritas Boso Walikan (Osob Kiwalan) khas Arema.", "unesco": "", "bud": "Pewaris jejak Kerajaan Kanjuruhan dan Singhasari di dataran tinggi berhawa sejuk; terkenal dengan Wayang Topeng Malangan, kesenian rakyat Bantengan, candi-candi kuno, serta budaya Tengger di Bromo."},
+  {"id": "madura", "name": "Sumenep (Madura)", "prov": "Jawa Timur", "pulau": "Jawa", "waktu": "WIB", "lat": -7.0079, "lon": 113.8617, "pasaran": "Pahing", "neptu": 14, "arah": "Utara Selat Madura", "hub": false, "suku": "Madura", "bahasa": "Madura (Enja'-Iya, Enggi-Enten, Enggi-Bunten)", "rumah": "Tanean Lanjhang (kompleks keluarga tradisional memanjang menghadap selatan)", "pakaian": "Baju Pesa'an (kaos lorek merah-putih, celana hitam & odheng) dan Kebaya Rancongan", "tokoh": "Arya Wiraraja, Trunojoyo, K.H.M. Kholil Bangkalan", "seni": "Karapan Sapi, Sapi Sono', Topeng Getak, Musik Saronen, Batik Gentongan", "kuliner": "Sate Madura, Soto Madura, Bebek Sinjay/Songkem, Nasi Serpang, Tajin Sobih", "filosofi": "Abhantal omba' asapo' angen (berbantal ombak berselimut angin — jiwa pelaut tangguh).", "unesco": "", "bud": "Pulau garam berbudaya religius dan pekerja keras dengan tatanan permukiman khas Tanean Lanjhang. Keraton Sumenep dan Masjid Jamik Sumenep menampilkan akulturasi arsitektur Jawa, Islam, Tionghoa, dan Eropa yang memukau."},
+  {"id": "banyuwangi", "name": "Banyuwangi (Osing)", "prov": "Jawa Timur", "pulau": "Jawa", "waktu": "WIB", "lat": -8.2192, "lon": 114.3691, "pasaran": "Legi", "neptu": 13, "arah": "Ujung Timur Jawa", "hub": true, "suku": "Osing, Jawa, Madura, Bali", "bahasa": "Osing (turunan Jawa Kuno/Pertengahan)", "rumah": "Rumah Adat Osing (Tikel Balung, Baresan, Cerocogan)", "pakaian": "Batik Gajah Oling (tertua di Banyuwangi), Udeng Osing & Kebaya Hitam", "tokoh": "Prabu Tawangalun, Sayu Wiwit, Wong Agung Wilis", "seni": "Tari Gandrung, Seblang, Barong Kemiren, Kebo-Keboan, Tumpeng Sewu", "kuliner": "Sego Tempong, Rujak Soto, Pindang Koyong, Ayam Pedas, Bagiak", "filosofi": "Sun-siro / gotong royong Desa Kemiren & harmoni manusia dengan alam Ijen.", "unesco": "Ijen UNESCO Global Geopark (2023)", "bud": "Jantung budaya Osing di ujung timur Pulau Jawa (Blambangan); terkenal dengan Tari Gandrung Sewu, ritual Seblang Olehsari/Bakungan, Batik Gajah Oling, dan lanskap kawah api biru Ijen."},
+  {"id": "bali", "name": "Denpasar & Ubud", "prov": "Bali", "pulau": "Bali & Nusa Tenggara", "waktu": "WITA", "lat": -8.6705, "lon": 115.2126, "pasaran": "Kliwon", "neptu": 16, "arah": "Tenggara", "hub": true, "suku": "Bali, Bali Aga", "bahasa": "Bali (aksara Bali) & Indonesia", "rumah": "Bale Bali dengan konsep Asta Kosala Kosali & Gapura Candi Bentar", "pakaian": "Payas Agung, Kebaya Bali, Udeng, Kain Endek & Songket Bali", "tokoh": "I Gusti Ngurah Rai, Empu Kuturan, Ida Anak Agung Gde Agung, Walter Spies (seniman)", "seni": "Tari Kecak, Barong, Legong, Pendet, Gamelan Gong Kebyar, Ogoh-Ogoh, Melasti", "kuliner": "Ayam Betutu, Lawar, Sate Lilit, Nasi Campur Bali, Serombotan", "filosofi": "Tri Hita Karana (Parahyangan, Pawongan, Palemahan) — harmoni Tuhan, manusia, alam.", "unesco": "Sistem Subak (Warisan Dunia UNESCO 2012) & Tiga Genre Tari Tradisi Bali (2015)", "bud": "Pulau Dewata yang memadukan spiritualitas Hindu-Dharma, seni tari-gamelan, ukiran, dan sistem irigasi persawahan Subak. Kalender Saka & Pawukon Bali berakar sekerabat dengan siklus wuku & pasaran Jawa."},
+  {"id": "ntb", "name": "Mataram (Lombok–Sumbawa)", "prov": "Nusa Tenggara Barat", "pulau": "Bali & Nusa Tenggara", "waktu": "WITA", "lat": -8.5833, "lon": 116.1165, "pasaran": "Legi", "neptu": 12, "arah": "Tenggara", "hub": true, "suku": "Sasak (Lombok), Samawa & Mbojo (Sumbawa)", "bahasa": "Sasak, Samawa, Mbojo (Bima)", "rumah": "Bale Lumbung Sasak (Desa Sade) & Uma Lengge (Bima)", "pakaian": "Lambung & Pegon dengan Tenun Songket Sasak / Tenun Mbojo", "tokoh": "TGKH M. Zainuddin Abdul Madjid, Sultan Muhammad Kaharuddin III", "seni": "Gendang Beleq, Peresean, Bau Nyale (Legenda Putri Mandalika), Tari Rudat", "kuliner": "Ayam Taliwang, Plecing Kangkung, Sate Rembiga, Beberuk Terung, Sepat Sumbawa", "filosofi": "Tindih, Maliq, Merang (Sasak) & Maja Labo Dahu (malu berbuat salah & takut pada Tuhan).", "unesco": "Geopark Rinjani-Lombok (UNESCO 2018)", "bud": "Dua pulau utama (Lombok & Sumbawa) dengan tradisi agrikultur-bahari kuat. Peresean dan festival Bau Nyale (berdasarkan perhitungan Wariga/bulan Sasak) memperlihatkan kearifan kalender astronomi tradisional."},
+  {"id": "ntt", "name": "Kupang & Flores–Sumba", "prov": "Nusa Tenggara Timur", "pulau": "Bali & Nusa Tenggara", "waktu": "WITA", "lat": -10.1772, "lon": 123.607, "pasaran": "Pahing", "neptu": 13, "arah": "Tenggara Jauh", "hub": true, "suku": "Timor (Atoni), Flores (Manggarai, Ende, Ngada), Sumba, Rote, Sabu, Alor", "bahasa": "Rote, Dawan, Manggarai, Kambera, Melayu Kupang", "rumah": "Mbaru Niang (Wae Rebo), Uma Mbatangu (Sumba), Musalaki (Ende)", "pakaian": "Tenun Ikat NTT (motif kuda Sumba, biawak, geometris) & Topi Ti'i Langga (Rote)", "tokoh": "I.H. Doko, Frans Seda, Herman Johannes", "seni": "Musik Sasando (daun lontar), Tari Caci, Likurai, Pasola Sumba, Lego-Lego Alor", "kuliner": "Se'i Sapi/Ayam, Jagung Bose, Catemak Jagung, Ikan Kuah Asam, Jawada", "filosofi": "Flobamora — kerukunan ratusan pulau & penghormatan tinggi pada leluhur (Marapu).", "unesco": "Taman Nasional Komodo (Warisan Dunia UNESCO 1991)", "bud": "Gugusan kepulauan eksotis dari Flores, Sumba, Alor hingga Timor & Rote. Terkenal dengan alat musik dawai lontar Sasando, ritual berkuda Pasola, desa adat kerucut Wae Rebo, dan tenun ikat pewarna alami bernilai seni tinggi."},
+  {"id": "kalbar", "name": "Pontianak", "prov": "Kalimantan Barat", "pulau": "Kalimantan", "waktu": "WIB", "lat": -0.0263, "lon": 109.3425, "pasaran": "Pon", "neptu": 11, "arah": "Utara Jawa", "hub": true, "suku": "Dayak (Kanayatn, Iban, dll.), Melayu Pontianak, Tionghoa", "bahasa": "Melayu Pontianak, Dayak, Hakka/Tiociu", "rumah": "Rumah Radakng (Rumah Panjang Dayak terbesar di Indonesia) & Istana Kadriah", "pakaian": "King Baba & King Bibinge (kulit kayu/manik Dayak) serta Telok Belanga", "tokoh": "Sultan Syarif Abdurrahman Alkadrie, Oevaang Oeray", "seni": "Tari Monong, Tari Jonggan, Musik Sape', Cap Go Meh Singkawang, Robo-Robo, Gawai Dayak", "kuliner": "Bubur Pedas, Chai Kwe, Pengkang, Sotong Pangkong, Kwetiau Pontianak", "filosofi": "Adil Ka' Talino, Bacuramin Ka' Saruga, Basengat Ka' Jubata (adil pada sesama & Tuhan).", "unesco": "", "bud": "Kota Khatulistiwa di tepi Sungai Kapuas dan Landak. Titik pertemuan budaya Dayak pedalaman (Gawai Dayak), Kesultanan Melayu Kadriah (Robo-Robo), serta perayaan Cap Go Meh Singkawang yang mendunia."},
+  {"id": "kalteng", "name": "Palangka Raya", "prov": "Kalimantan Tengah", "pulau": "Kalimantan", "waktu": "WIB", "lat": -2.2136, "lon": 113.9108, "pasaran": "Wage", "neptu": 12, "arah": "Utara", "hub": false, "suku": "Dayak Ngaju, Ot Danum, Ma'anyan, Bakumpai, Banjar", "bahasa": "Dayak Ngaju, Ma'anyan, Indonesia", "rumah": "Rumah Betang (panjang bertiang tinggi dihuni puluhan keluarga bersama)", "pakaian": "Sangkarut (rompi serat kulit kayu/tenun manik) & Lawung", "tokoh": "Tjilik Riwut (pahlawan & perintis Palangka Raya), Tambun Bungai", "seni": "Tari Tambun Bungai, Manasai, Upacara Tiwah, Karungut, Musik Kecapi Dayak", "kuliner": "Juhu Singkah (umbut rotan), Wadi Ikan, Kalumpe, Paing, Hintalu Karuang", "filosofi": "Falsafah Huma Betang: Isen Mulang (pantang mundur) & Belum Bahadat (hidup beradat).", "unesco": "", "bud": "Jantung rimba Kalimantan dengan falsafah Huma Betang yang menekankan kesetaraan, toleransi lintas keyakinan, dan keputusan musyawarah. Upacara adat Tiwah dan tradisi sastra lisan Karungut menjadi warisan penting suku Dayak Ngaju."},
+  {"id": "kalsel", "name": "Banjarmasin", "prov": "Kalimantan Selatan", "pulau": "Kalimantan", "waktu": "WITA", "lat": -3.3186, "lon": 114.5944, "pasaran": "Legi", "neptu": 13, "arah": "Utara–Timur Laut", "hub": true, "suku": "Banjar (Pahuluan, Batang Banyu, Kuala), Dayak Meratus", "bahasa": "Banjar", "rumah": "Rumah Bubungan Tinggi (ikon arsitektur Banjar berbentuk lancip megah)", "pakaian": "Bagajah Gamuling Baular Lulut & Kain Sasirangan (celup rintang warna cerah)", "tokoh": "Pangeran Antasari, Syekh Muhammad Arsyad al-Banjari, Sultan Suriansyah", "seni": "Tari Baksa Kambang, Radap Rahayu, Madihin, Wayang Kulit Banjar, Pasar Terapung", "kuliner": "Soto Banjar, Ketupat Kandangan, Lontong Orari, Mandai, Amparan Tatak", "filosofi": "Waja Sampai Kaputing (tekad kuat hingga akhir) & Kayuh Baimbai (mendayung bersama).", "unesco": "", "bud": "Kota Seribu Sungai dengan tradisi maritim pasar terapung Lok Baintan & Muara Kuin sejak abad ke-16. Budaya Banjar memadukan keislaman mendalam, sastra lisan Madihin, serta keahlian mengolah kain Sasirangan."},
+  {"id": "kaltim", "name": "Samarinda & Kutai", "prov": "Kalimantan Timur", "pulau": "Kalimantan", "waktu": "WITA", "lat": -0.5022, "lon": 117.1536, "pasaran": "Pahing", "neptu": 14, "arah": "Timur Laut", "hub": true, "suku": "Kutai, Dayak (Kenyah, Bahau, Benuaq, Tunjung), Bugis, Banjar", "bahasa": "Kutai, Dayak Kenyah/Benuaq, Indonesia", "rumah": "Rumah Lamin (panjang kayu ulin berukir motif naga & burung enggang)", "pakaian": "Ta'a & Sapei Sapaq (Dayak), Sarung Samarinda (sutera tenun tangan)", "tokoh": "Raja Mulawarman (Kerajaan Kutai Martadipura abad ke-4 M), Sultan Aji Muhammad Idris", "seni": "Tari Gong, Hudoq (topeng penyambutan panen), Erau Adat Kutai, Musik Sampe", "kuliner": "Amplang, Nasi Bekepor, Ayam Cincane, Gence Ruan, Sate Payau, Sambal Raja", "filosofi": "Harmoni alam sungai Mahakam & hutan tropis (Buhut/enggang simbol keluhuran).", "unesco": "", "bud": "Bumi kerajaan Hindu tertua di Indonesia (Kutai Martadipura, Prasasti Yupa abad ke-4 M). Menyimpan kekayaan Sungai Mahakam, Festival Erau Kutai Kartanegara, kerajinan Sarung Samarinda, dan tari topeng mistis Hudoq."},
+  {"id": "kaltara", "name": "Tanjung Selor & Tarakan", "prov": "Kalimantan Utara", "pulau": "Kalimantan", "waktu": "WITA", "lat": 2.8453, "lon": 117.3728, "pasaran": "Kliwon", "neptu": 15, "arah": "Utara Jauh", "hub": false, "suku": "Tidung, Bulungan, Dayak (Kayan, Kenyah, Lundayeh)", "bahasa": "Tidung, Bulungan, Dayak Lundayeh", "rumah": "Rumah Baloy Mayo (suku Tidung menghadap utara sebagai simbol keteguhan)", "pakaian": "Ta'a, Sapei Sapaq & Pakaian Adat Tidung (Sina Beranti)", "tokoh": "Sultan Kasimuddin (Kesultanan Bulungan), Datoe Adil", "seni": "Tari Magunatip (Lalatip), Iraw Tengkayu (larung perahu Padaw Tuju Dulung), Jepen", "kuliner": "Kepiting Soka, Lawa (rumput laut), Tudai (kerang dara), Nasi Subut", "filosofi": "Benuanta (tanah kita bersama) — semangat penjaga beranda terdepan Nusantara.", "unesco": "", "bud": "Provinsi termuda di Kalimantan yang berbatasan langsung dengan Malaysia di utara. Budaya bahari suku Tidung (festival Iraw Tengkayu) bersanding indah dengan tradisi pedalaman Dayak Lundayeh dan Kesultanan Bulungan."},
+  {"id": "sulut", "name": "Manado (Minahasa)", "prov": "Sulawesi Utara", "pulau": "Sulawesi", "waktu": "WITA", "lat": 1.4748, "lon": 124.8421, "pasaran": "Legi", "neptu": 12, "arah": "Timur Laut Jauh", "hub": true, "suku": "Minahasa, Sangihe, Talaud, Bolaang Mongondow", "bahasa": "Melayu Manado, Tombulu, Tontemboan, Sangihe", "rumah": "Rumah Walewangko (panggung kayu bertangga kembar kiri–kanan)", "pakaian": "Laku Tepu (Sangihe) & Baju Karai / Baniang Minahasa", "tokoh": "Dr. Sam Ratulangi, Maria Walanda Maramis, Pierre Tendean", "seni": "Musik Kolintang (UNESCO), Tari Kabasaran (cakalele Minahasa), Maengket, Masamper", "kuliner": "Tinutuan (Bubur Manado), Cakalang Fufu, Ayam Rica-Rica, Woku, Klappertaart", "filosofi": "Sitou Timou Tumou Tou (manusia hidup untuk memanusiakan sesama) & Mapalus.", "unesco": "Kolintang (Warisan Budaya Takbenda UNESCO 2024)", "bud": "Bumi Nyiur Melambai di bibir Pasifik dengan tradisi gotong royong Mapalus dan toleransi antarumat beragama yang tinggi. Keindahan instrumen kayu Kolintang dan semangat Si Tou Timou Tumou Tou menjadi ikon Sulut."},
+  {"id": "gorontalo", "name": "Gorontalo", "prov": "Gorontalo", "pulau": "Sulawesi", "waktu": "WITA", "lat": 0.5435, "lon": 123.0595, "pasaran": "Wage", "neptu": 11, "arah": "Timur Laut", "hub": false, "suku": "Gorontalo (Hulontalo), Suwawa, Atinggola", "bahasa": "Gorontalo, Suwawa, Melayu Manado", "rumah": "Rumah Dulohupa (musyawarah adat) & Bantayo Poboide", "pakaian": "Bili'u & Mukuta dengan sulaman tangan Karawo (kerawang)", "tokoh": "Nani Wartabone (proklamator lokal 1942), H.B. Jassin", "seni": "Tari Saronde, Tari Dana-Dana, Sastra Tanggomo, Festival Walima, Tumbilotohe", "kuliner": "Binte Biluhuta (Milu Siram), Ilabulo, Ayam Iloni, Kue Sabongi, Bilenthango", "filosofi": "Adati Hula-hula'a to Syara'a, Syara'a Hula-hula'a to Kitabullah.", "unesco": "", "bud": "Serambi Madinah di utara Sulawesi yang terkenal dengan tradisi malam lampu minyak Tumbilotohe menjelang Idulfitri serta kain sulam halus Karawo. Adat dan nilai keagamaan berjalan selaras dalam setiap prosesi."},
+  {"id": "sulteng", "name": "Palu & Lembah Bada", "prov": "Sulawesi Tengah", "pulau": "Sulawesi", "waktu": "WITA", "lat": -0.8917, "lon": 119.8707, "pasaran": "Pon", "neptu": 12, "arah": "Timur Laut", "hub": false, "suku": "Kaili, Pamona, Lore, Mori, Saluan, Tolitoli, Bajo", "bahasa": "Kaili, Pamona, Banggai, Indonesia", "rumah": "Rumah Tambi (atap limas ijuk curam) & Souraja (istana Kaili)", "pakaian": "Baju Nggembe & Koje dengan Kain Tenun Donggala (Buya Sabe)", "tokoh": "Tombolotutu, Guru Tua (Habib Idrus bin Salim al-Jufri)", "seni": "Tari Dero (Modero), Tari Pamonte, Patung Megalitikum Lembah Bada/Lore Lindu", "kuliner": "Kaledo (kaki lembu Donggala), Uta Dada, Duo Sale, Labia Dange, Palumara", "filosofi": "Nosarara Nosabatutu (bersaudara, kita bersatu) — perekat solidaritas pascabencana.", "unesco": "Cagar Biosfer Lore Lindu (UNESCO)", "bud": "Tengah Pulau Sulawesi yang menyimpan misteri ratusan arca megalitikum berusia ribuan tahun di Lembah Bada/Napu (TN Lore Lindu), tradisi tenun sutera Donggala, serta tarian persaudaraan melingkar Modero."},
+  {"id": "sulbar", "name": "Mamuju & Mandar", "prov": "Sulawesi Barat", "pulau": "Sulawesi", "waktu": "WITA", "lat": -2.6748, "lon": 118.8885, "pasaran": "Pahing", "neptu": 12, "arah": "Timur", "hub": false, "suku": "Mandar, Pattae, Mamasa (Toraja Barat)", "bahasa": "Mandar, Mamasa, Indonesia", "rumah": "Rumah Boyang (panggung kayu bertangga ganjil khas Mandar)", "pakaian": "Pattuqduq Towaine & Lipa' Saqbe Mandar (sarung sutera ikat)", "tokoh": "Andi Depu, Baharuddin Lopa", "seni": "Perahu Layar Sandeq, Tari Pattuddu, Sayyang Pattuddu (kuda menari), Tenun Sekomandi", "kuliner": "Jepa (sagu kelapa), Bau Peapi, Golla Kambu, Tetu, Kui-Kui", "filosofi": "Malaqbiq (keagungan budi, kejujuran & kesantunan) & semangat pelaut Sandeq.", "unesco": "", "bud": "Tanah para pelaut ulung pencipta Sandeq — perahu layar tradisional tercepat di dunia dengan cadik seimbang. Tradisi Sayyang Pattuddu digelar meriah sebagai penghargaan atas ketekunan anak-anak khatam Al-Qur'an."},
+  {"id": "sulsel", "name": "Makassar & Tana Toraja", "prov": "Sulawesi Selatan", "pulau": "Sulawesi", "waktu": "WITA", "lat": -5.1477, "lon": 119.4327, "pasaran": "Kliwon", "neptu": 16, "arah": "Timur", "hub": true, "suku": "Makassar, Bugis, Toraja, Luwu, Konjo", "bahasa": "Makassar, Bugis (aksara Lontara), Toraja", "rumah": "Rumah Tongkonan (Toraja, atap perahu melengkung) & Balla Lompoa (Gowa)", "pakaian": "Baju Bodo (tertua di dunia) & Jas Tutu, Sarung Sutera Sengkang", "tokoh": "Sultan Hasanuddin, Syekh Yusuf al-Makassari, R.W. Mongisidi, Pong Tiku", "seni": "Pembuatan Kapal Pinisi (UNESCO), Tari Pakarena, Ma'gellu, Sinriliq, Rambu Solo'", "kuliner": "Coto Makassar, Konro, Sop Saudara, Pallubasa, Kapurung, Pisang Epe, Barongko", "filosofi": "Siri' na Pacce (harga diri dan empati pedih sesama) & Kualleangi Tallanga na Toalia.", "unesco": "Seni Pembuatan Perahu Pinisi (Warisan Budaya Takbenda UNESCO 2017)", "bud": "Epik maritim Bugis-Makassar pemilik aksara Lontara, kitab sastra La Galigo, serta tradisi penanggalan Kutika/Lontara Pananrang untuk melaut dan bertani. Di utara, Tana Toraja menjaga arsitektur megah Tongkonan dan upacara adat Rambu Solo'."},
+  {"id": "sultra", "name": "Kendari & Buton", "prov": "Sulawesi Tenggara", "pulau": "Sulawesi", "waktu": "WITA", "lat": -3.9985, "lon": 122.513, "pasaran": "Legi", "neptu": 12, "arah": "Timur", "hub": false, "suku": "Tolaki, Buton, Muna, Moronene, Bajo (Wakatobi)", "bahasa": "Tolaki, Wolio (Buton), Muna, Bajo", "rumah": "Rumah Banua Tada & Istana Malige Buton (4 lantai tanpa paku)", "pakaian": "Baju Babu Nggawi (Tolaki) & Kombo/Bawu Buton", "tokoh": "Sultan Himayatuddin (Oputa Yi Koo), Halu Oleo", "seni": "Tari Lulo (Molulo), Tari Lumense, Modinggu, Benteng Keraton Buton, Tenun Buton", "kuliner": "Sinonggi (sagu kuah ikan), Kabuto, Sate Gogos, Lapa-Lapa, Kasuami", "filosofi": "Kalosara (simbol hukum adat & perdamaian Tolaki) & Sara Pataanguna (Buton).", "unesco": "Cagar Biosfer Wakatobi (UNESCO 2012)", "bud": "Menyimpan Benteng Keraton Buton yang tercatat sebagai benteng terluas di dunia dengan filosofi konstitusi Martabat Tujuh. Suku Tolaki menjunjung Kalosara dan masyarakat Bajo hidup harmonis di gugusan karang Wakatobi."},
+  {"id": "ambon", "name": "Ambon & Banda", "prov": "Maluku", "pulau": "Maluku", "waktu": "WIT", "lat": -3.6954, "lon": 128.1814, "pasaran": "Pon", "neptu": 14, "arah": "Timur Jauh", "hub": true, "suku": "Ambon, Seram (Alifuru), Kei, Banda, Tanimbar", "bahasa": "Melayu Ambon, Bahasa Tanah Maluku", "rumah": "Rumah Baileo (balai adat tanpa dinding simbol keterbukaan & mufakat)", "pakaian": "Baju Cele (kotak merah-putih/garis) & Kain Tenun Ikat Tanimbar/Kisar", "tokoh": "Kapitan Pattimura, Martha Christina Tiahahu, Johannes Leimena, J. Latuharhary", "seni": "Tari Cakalele, Musik Tifa & Toto Buang, Cuci Negeri, Sasi Laut, Panas Pela", "kuliner": "Papeda Ikan Kuah Kuning, Rujak Natsepa, Kohu-Kohu, Sambal Colo-Colo, Asida", "filosofi": "Pela Gandong (ikatan persaudaraan abadi lintas negeri & lintas agama) — Ale Rasa Beta Rasa.", "unesco": "Ambon UNESCO City of Music (2019)", "bud": "Kepulauan Rempah legendaris (cengkih & pala Banda Neira) yang pernah mengubah peta perdagangan dunia. Ambon menyandang predikat Kota Musik Dunia UNESCO dengan kekayaan vokal, tifa, serta kearifan konservasi Sasi dan Pela Gandong."},
+  {"id": "malut", "name": "Ternate & Tidore (Sofifi)", "prov": "Maluku Utara", "pulau": "Maluku", "waktu": "WIT", "lat": 0.7893, "lon": 127.377, "pasaran": "Kliwon", "neptu": 15, "arah": "Timur Laut Jauh", "hub": true, "suku": "Ternate, Tidore, Makian, Tobelo, Galela, Sahu", "bahasa": "Ternate, Tidore, Melayu Maluku Utara", "rumah": "Rumah Sasadu (Sahu, Halmahera) & Kedaton Kesultanan Ternate/Tidore", "pakaian": "Manteren Lamo & Kimun Gia (busana bangsawan & adat Moloku Kie Raha)", "tokoh": "Sultan Baabullah, Sultan Nuku, Sultan Khairun", "seni": "Tari Soya-Soya, Tari Tide-Tide, Bambu Gila, Cakalele, Kololi Kie, Legu Gam", "kuliner": "Gohu Ikan (tuna segar rempah), Popeda, Kopi Rempah (Kopi Sibu-Sibu), Halua Kenari", "filosofi": "Moloku Kie Raha (4 gunung kembar: Ternate, Tidore, Jailolo, Bacan) & Jou Se Ngofangare.", "unesco": "", "bud": "Pusat sejarah Jalur Rempah dunia tempat empat kesultanan besar (Moloku Kie Raha) berjaya dari perdagangan cengkih dan pala sejak abad ke-13. Warisan kearifan laut, gunung api Gamalama, dan diplomatika maritim masih lestari."},
+  {"id": "papua", "name": "Jayapura & Sentani", "prov": "Papua", "pulau": "Papua", "waktu": "WIT", "lat": -2.5337, "lon": 140.7181, "pasaran": "Pahing", "neptu": 14, "arah": "Ujung Timur", "hub": true, "suku": "Sentani, Tobati-Enggros, Skouw, Biak, Serui", "bahasa": "Sentani, Tobati, Biak, Melayu Papua", "rumah": "Rumah Kariwari (atap piramida segi delapan, rumah adat laki-laki Tobati/Skouw)", "pakaian": "Rok Rumbai Sagu, Mahkota Cenderawasih, Lukisan Kulit Kayu Khombow (Sentani)", "tokoh": "Frans Kaisiepo, Silas Papare, Marthen Indey, Johanes Abraham Dimara", "seni": "Tari Yosim Pancar (Yospan), Festival Danau Sentani, Tifa, Lukisan Kulit Kayu", "kuliner": "Papeda, Ikan Bakar Sentani, Ulat Sagu Panggang, Pinang Sirih, Keladi", "filosofi": "Isosolo (menari di atas perahu di Danau Sentani) & satu tungku tiga batu persaudaraan.", "unesco": "Noken Papua (Warisan Budaya Takbenda UNESCO 2012)", "bud": "Gerbang timur Nusantara di pesisir Teluk Yos Sudarso dan Danau Sentani. Budaya ukir perahu, lukisan kulit kayu Khombow, dan tarian pergaulan Yospan memancarkan kegembiraan dan kebersamaan masyarakat pesisir Papua."},
+  {"id": "papbar", "name": "Manokwari & Arfak", "prov": "Papua Barat", "pulau": "Papua", "waktu": "WIT", "lat": -0.8615, "lon": 134.062, "pasaran": "Legi", "neptu": 12, "arah": "Timur Jauh", "hub": false, "suku": "Arfak (Hatam, Meyah, Sough, Moile), Doreri, Wondama", "bahasa": "Hatam, Meyah, Biak-Doreri, Melayu Papua", "rumah": "Rumah Kaki Seribu (Mod Aki Aksa — rumah panggung kayu bertiang banyak Arfak)", "pakaian": "Kain Timor, Mahkota Kasuari/Cenderawasih, Noken kulit kayu", "tokoh": "Macha Indouw, Lodwijk Mandatjan", "seni": "Tari Tumbu Tanah (Dansa Tumbu Tanah), Tari Magasa, Noken (UNESCO), Mansinam", "kuliner": "Ikan Kuah Kuning, Keladi Tumbuk, Sagu Sep, Abon Gulung Manokwari", "filosofi": "Igya Ser Hanjop (bersama menjaga hutan & tanah adat Pegunungan Arfak).", "unesco": "Noken Papua (UNESCO 2012)", "bud": "Kota Bersejarah Pulau Mansinam di Teluk Doreri dengan latar Pegunungan Arfak yang sejuk. Rumah Kaki Seribu (Mod Aki Aksa) dan tradisi Tari Tumbu Tanah mencerminkan ketangguhan serta kehangatan masyarakat Arfak."},
+  {"id": "papbd", "name": "Sorong & Raja Ampat", "prov": "Papua Barat Daya", "pulau": "Papua", "waktu": "WIT", "lat": -0.8762, "lon": 131.2558, "pasaran": "Wage", "neptu": 11, "arah": "Timur Kepala Burung", "hub": false, "suku": "Moi, Maybrat, Tehit, Maya (Raja Ampat), Biak", "bahasa": "Moi, Maya, Biak, Melayu Papua", "rumah": "Rumah Adat Kaki Seribu / Rumah Panggung Pesisir Raja Ampat", "pakaian": "Kain Tenun/Timor, Aksesori Kerang Laut, Rumbai Daun Sagu", "tokoh": "Marcus Kaisiepo, Tokoh Adat Suku Moi & Raja Ampat (Four Kings)", "seni": "Tari Wor, Tari Aluyen, Tifa, Ukiran Kayu Moi, Tradisi Sasi Laut Raja Ampat", "kuliner": "Sagu Lempeng, Ikan Kuah Pala, Papeda, Kerang & Udang Segar Raja Ampat", "filosofi": "Sasi Laut — larangan adat menangkap hasil laut pada waktu tertentu demi kelestarian.", "unesco": "Raja Ampat UNESCO Global Geopark (2023)", "bud": "Provinsi termuda Indonesia (ke-38) yang memeluk keajaiban biodiversitas laut tertinggi di planet ini: Raja Ampat. Kearifan lokal Sasi Laut menjaga terumbu karang dan ikan selama ratusan tahun secara berkelanjutan."},
+  {"id": "papteng", "name": "Nabire & Mimika (Kamoro)", "prov": "Papua Tengah", "pulau": "Papua", "waktu": "WIT", "lat": -3.3636, "lon": 135.4961, "pasaran": "Pon", "neptu": 13, "arah": "Timur Tengah Papua", "hub": false, "suku": "Mee, Moni, Amungme, Kamoro, Wate", "bahasa": "Mee, Kamoro, Amungme, Melayu Papua", "rumah": "Rumah Honai Pesisir/Pegunungan & Rumah Adat Karapao (Kamoro)", "pakaian": "Koteka/Mogee, Rok Rumbai, Anyaman Noken Anggrek & Kulit Kayu", "tokoh": "Tokoh Adat Mee & Kamoro, Seniman Ukir Karapao", "seni": "Ukiran Mbitoro (Kamoro), Tari Waita, Festival Pesisir Teluk Cenderawasih, Tifa", "kuliner": "Sagu Bakar, Ubi Jalar (Hipere), Ikan Kakap Kuah Kuning, Tambelo", "filosofi": "Ema Kamo (keseimbangan tanah, gunung bersalju Carstensz, dan laut Cenderawasih).", "unesco": "Noken Papua (UNESCO 2012)", "bud": "Menyambungkan Puncak Jaya/Carstensz Pyramid (gletser tropis) dengan perairan Teluk Cenderawasih (habitat hiu paus). Tradisi ukiran Mbitoro Kamoro dan anyaman Noken serat anggrek bernilai artistik sangat tinggi."},
+  {"id": "pappeg", "name": "Wamena (Lembah Baliem)", "prov": "Papua Pegunungan", "pulau": "Papua", "waktu": "WIT", "lat": -4.0942, "lon": 138.943, "pasaran": "Kliwon", "neptu": 17, "arah": "Timur Pegunungan", "hub": true, "suku": "Dani (Hubula), Lani, Yali, Nduga", "bahasa": "Dani, Lani, Yali, Melayu Papua", "rumah": "Rumah Honai (bundar beratap jerami hangat penangkal dingin pegunungan)", "pakaian": "Koteka (Holim), Yokal (rok rumput), Sali & Noken anyam", "tokoh": "Ukumhearik Mabel, Para Tetua Adat Lembah Baliem", "seni": "Festival Lembah Baliem, Tradisi Bakar Batu (Barapen), Tari Perang Dani, Pikon", "kuliner": "Hipere (ubi jalar bakar batu), Sayur Pakis & Labu, Kopi Arabika Wamena", "filosofi": "Ninom & tradisi Bakar Batu — lambang perdamaian, syukur, dan persatuan antarsuku.", "unesco": "Noken Papua (UNESCO 2012)", "bud": "Satu-satunya provinsi tanpa garis pantai di Indonesia, terbentang indah di Lembah Baliem (Jayawijaya). Tradisi memasak bersama Bakar Batu (Barapen) dan kehangatan arsitektur bundar Honai menjadi simbol persaudaraan sejati."},
+  {"id": "papsel", "name": "Merauke & Asmat", "prov": "Papua Selatan", "pulau": "Papua", "waktu": "WIT", "lat": -8.4932, "lon": 140.4018, "pasaran": "Pahing", "neptu": 15, "arah": "Ujung Tenggara", "hub": true, "suku": "Marind-Anim, Asmat, Korowai, Mappi, Boven Digoel", "bahasa": "Marind, Asmat, Melayu Papua", "rumah": "Rumah Jew (Asmat — balai bujang sepanjang 30–60 m), Gotad (Marind), Rumah Pohon Korowai", "pakaian": "Rok Rumbai, Perhiasan Bulu Burung & Gigi, Lukisan Tanah Merah-Putih", "tokoh": "Tetua Adat Marind-Anim, Maestro Ukir Asmat, Perintis Perjuangan Merauke", "seni": "Seni Ukir Kayu Asmat (Tiang Mbis mendunia), Tari Gatzi, Tari Tobe, Perahu Dayung", "kuliner": "Sagu Sep (panggang kelapa & daging), Dendeng Rusa, Ikan Mujair/Gabus Rawa", "filosofi": "Izakod Bekai Izakod Kai (Satu Hati Satu Tujuan — semboyan Merauke di ujung timur RI).", "unesco": "Taman Nasional Lorentz (Warisan Dunia UNESCO 1999, menjangkau pegunungan–selatan)", "bud": "Ujung paling timur tanah air (Sabang sampai Merauke) yang terkenal dengan kejeniusan seni ukir kayu suku Asmat (diakui museum-museum besar dunia), rumah pohon suku Korowai, serta semboyan persatuan Izakod Bekai Izakod Kai."}
 ];
 const FAQ_DATA = [
   ["Apa itu weton dan bagaimana cara menghitungnya?","Weton adalah gabungan hari pekan (Minggu–Sabtu) dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon). Aplikasi ini menggunakan jangkar terverifikasi 1 Januari 1900 = Senin Pahing (uji silang: 17 Agustus 1945 = Jumat Legi, 24 Desember 2026 = Kamis Kliwon)."],
@@ -2183,25 +2293,35 @@ function svgNeptuBar(w, compact){
 }
 function svgKiblatCompass(activePas){
   const nodes = [
-    { name:"Wage", lbl:"UTARA", x:130, y:30, col:"#38bdf8" },
-    { name:"Legi", lbl:"TIMUR", x:230, y:120, col:"#34d399" },
-    { name:"Pahing", lbl:"SELATAN", x:130, y:210, col:"#fb923c" },
-    { name:"Pon", lbl:"BARAT", x:30, y:120, col:"#f472b6" },
-    { name:"Kliwon", lbl:"TENGAH", x:130, y:120, col:"#c4b5fd" }
+    { name:"Wage", lbl:"UTARA", colName:"Ireng", x:130, y:32, col:"#38bdf8" },
+    { name:"Legi", lbl:"TIMUR", colName:"Putih", x:228, y:122, col:"#34d399" },
+    { name:"Pahing", lbl:"SELATAN", colName:"Abang", x:130, y:212, col:"#fb923c" },
+    { name:"Pon", lbl:"BARAT", colName:"Kuning", x:32, y:122, col:"#f472b6" },
+    { name:"Kliwon", lbl:"TENGAH", colName:"Mancawarna", x:130, y:122, col:"#c4b5fd" }
   ];
-  return `<svg viewBox="0 0 260 240" style="width:100%;max-width:290px;margin:0 auto;height:auto">
-    <circle cx="130" cy="120" r="90" fill="none" stroke="rgba(34,211,238,0.22)" stroke-dasharray="4 5"/>
-    <line x1="130" y1="30" x2="130" y2="210" stroke="rgba(148,163,184,0.28)"/>
-    <line x1="30" y1="120" x2="230" y2="120" stroke="rgba(148,163,184,0.28)"/>
+  return `<svg viewBox="0 0 260 250" style="width:100%;max-width:290px;margin:0 auto;height:auto">
+    <defs>
+      <radialGradient id="kibGlow" cx="50%" cy="49%" r="48%">
+        <stop offset="0%" stop-color="#a78bfa" stop-opacity=".24"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="130" cy="122" r="98" fill="url(#kibGlow)" stroke="rgba(34,211,238,0.22)" stroke-dasharray="4 5"/>
+    <circle cx="130" cy="122" r="64" fill="none" stroke="rgba(251,191,36,0.18)" stroke-dasharray="2 4"/>
+    <polygon points="130,38 139,122 130,206 121,122" fill="rgba(56,189,248,0.08)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+    <polygon points="46,122 130,113 214,122 130,131" fill="rgba(52,211,153,0.08)" stroke="rgba(148,163,184,0.22)" stroke-width="0.9"/>
+    <line x1="130" y1="32" x2="130" y2="212" stroke="rgba(148,163,184,0.34)"/>
+    <line x1="32" y1="122" x2="228" y2="122" stroke="rgba(148,163,184,0.34)"/>
     ${nodes.map(n => {
       const act = activePas && n.name.toLowerCase() === activePas.toLowerCase();
       return `<g>
-        ${act ? `<circle cx="${n.x}" cy="${n.y}" r="24" fill="${n.col}" opacity="0.22"><animate attributeName="r" values="20;28;20" dur="2.2s" repeatCount="indefinite"/></circle>` : ""}
-        <circle cx="${n.x}" cy="${n.y}" r="${act?16:12}" fill="#0b142a" stroke="${n.col}" stroke-width="${act?3:1.5}"/>
-        <text x="${n.x}" y="${n.y+3}" text-anchor="middle" fill="${n.col}" font-size="${act?9.5:8}" font-weight="bold" font-family="JetBrains Mono,monospace">${n.name}</text>
-        <text x="${n.x}" y="${n.y+(n.name==='Kliwon'?24:n.y<100?-18:n.y>150?26:22)}" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="JetBrains Mono,monospace">${n.lbl}</text>
+        ${act ? `<circle cx="${n.x}" cy="${n.y}" r="24" fill="${n.col}" opacity="0.22"><animate attributeName="r" values="19;28;19" dur="2.3s" repeatCount="indefinite"/></circle>` : ""}
+        <circle cx="${n.x}" cy="${n.y}" r="${act?16:12.5}" fill="#0b142a" stroke="${n.col}" stroke-width="${act?2.8:1.6}"/>
+        <text x="${n.x}" y="${n.y+3}" text-anchor="middle" fill="${n.col}" font-size="${act?8.8:7.6}" font-weight="bold" font-family="JetBrains Mono,monospace">${n.name}</text>
+        <text x="${n.x}" y="${n.y+(n.name==='Kliwon'?24:n.y<100?-17:n.y>150?23:21)}" text-anchor="middle" fill="#cbd5e1" font-size="6.8" font-weight="700" font-family="JetBrains Mono,monospace">${n.lbl} · ${n.colName}</text>
       </g>`;
     }).join("")}
+    <text x="130" y="245" text-anchor="middle" fill="#94a3b8" font-size="6.8" font-family="JetBrains Mono,monospace">SEDULUR PAPAT LIMA PANCER · 4 ARAH &amp; PUSAT</text>
   </svg>`;
 }
 function svgZodiacRadar(z){
@@ -2246,32 +2366,446 @@ function svgCompatRing(res){
   </svg>`;
 }
 function svgGunungan(){
-  return `<svg viewBox="0 0 260 155" style="width:100%;max-width:290px;margin:0 auto">
-    <defs><linearGradient id="gGun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-    <path d="M130 12 Q185 75 198 134 L62 134 Q75 75 130 12 Z" fill="rgba(16,185,129,0.16)" stroke="url(#gGun)" stroke-width="2.5"/>
-    <path d="M130 28 L130 132" stroke="#fbbf24" stroke-width="1.5"/>
-    <path d="M130 56 Q102 68 88 94 M130 56 Q158 68 172 94 M130 82 Q108 92 98 118 M130 82 Q152 92 162 118" fill="none" stroke="#34d399" stroke-width="1.4"/>
-    <circle cx="130" cy="40" r="7" fill="none" stroke="#22d3ee" stroke-width="1.8"/>
-    <rect x="116" y="114" width="28" height="20" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.4"/>
-    <text x="130" y="149" text-anchor="middle" fill="#a5f3fc" font-size="9" font-family="JetBrains Mono,monospace">SIMBOL KOSMOS &amp; KEHIDUPAN JAWA (KAYON)</text>
+  return `<svg viewBox="0 0 280 185" style="width:100%;max-width:310px;margin:0 auto;height:auto">
+    <defs>
+      <linearGradient id="gGun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fde047"/>
+        <stop offset=".48" stop-color="#10b981"/>
+        <stop offset="1" stop-color="#0e7490"/>
+      </linearGradient>
+      <radialGradient id="gGunAura" cx="50%" cy="48%" r="45%">
+        <stop offset="0%" stop-color="#fbbf24" stop-opacity=".24"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="140" cy="86" r="76" fill="url(#gGunAura)"/>
+    <!-- Siluet Gunungan / Kayon -->
+    <path d="M140 12 Q186 58 206 112 Q212 134 218 152 L62 152 Q68 134 74 112 Q94 58 140 12 Z" fill="rgba(16,185,129,0.16)" stroke="url(#gGun)" stroke-width="2.5"/>
+    <path d="M140 22 Q178 64 194 112 Q200 132 204 146 L76 146 Q80 132 86 112 Q102 64 140 22 Z" fill="none" stroke="rgba(251,191,36,0.38)" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Puncak Mustaka / Sinar -->
+    <circle cx="140" cy="34" r="6.5" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.6"/>
+    <circle cx="140" cy="34" r="2.5" fill="#fde047"/>
+    <!-- Pohon Kalpataru & Cabang -->
+    <path d="M140 42 L140 126" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M140 58 Q114 66 100 90 M140 58 Q166 66 180 90" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M140 80 Q112 90 96 116 M140 80 Q168 90 184 116" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M140 102 Q122 108 110 126 M140 102 Q158 108 170 126" fill="none" stroke="#6ee7b7" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="100" cy="90" r="3.2" fill="#22d3ee"/><circle cx="180" cy="90" r="3.2" fill="#22d3ee"/>
+    <circle cx="96" cy="116" r="3" fill="#fde047"/><circle cx="184" cy="116" r="3" fill="#fde047"/>
+    <!-- Gerbang Gapura & Penjaga -->
+    <rect x="122" y="124" width="36" height="24" rx="2" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="1.5"/>
+    <line x1="140" y1="124" x2="140" y2="148" stroke="#fbbf24" stroke-width="1.3"/>
+    <circle cx="109" cy="137" r="5" fill="rgba(244,114,182,0.3)" stroke="#f472b6" stroke-width="1.3"/>
+    <circle cx="171" cy="137" r="5" fill="rgba(244,114,182,0.3)" stroke="#f472b6" stroke-width="1.3"/>
+    <!-- Ombak / Kolam Bawah -->
+    <path d="M62 152 Q84 147 106 152 T150 152 T194 152 T218 152" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+    <!-- Label Penunjuk -->
+    <g font-family="JetBrains Mono,monospace" font-size="6.4" fill="#cbd5e1">
+      <line x1="148" y1="34" x2="210" y2="30" stroke="rgba(253,224,71,0.55)" stroke-dasharray="2 2"/>
+      <text x="213" y="32" fill="#fde047">1. Puncak Esa</text>
+      <line x1="184" y1="88" x2="214" y2="82" stroke="rgba(52,211,153,0.55)" stroke-dasharray="2 2"/>
+      <text x="216" y="84" fill="#6ee7b7">2. Kalpataru</text>
+      <line x1="177" y1="137" x2="214" y2="128" stroke="rgba(244,114,182,0.55)" stroke-dasharray="2 2"/>
+      <text x="216" y="130" fill="#f9a8d4">3. Penjaga</text>
+      <line x1="122" y1="138" x2="62" y2="126" stroke="rgba(251,191,36,0.55)" stroke-dasharray="2 2"/>
+      <text x="58" y="128" text-anchor="end" fill="#fde68a">4. Gapura</text>
+      <line x1="68" y1="152" x2="54" y2="160" stroke="rgba(34,211,238,0.55)" stroke-dasharray="2 2"/>
+      <text x="52" y="162" text-anchor="end" fill="#67e8f9">5. Tirta</text>
+    </g>
+    <text x="140" y="177" text-anchor="middle" fill="#a5f3fc" font-size="7.5" font-weight="bold" font-family="JetBrains Mono,monospace">GUNUNGAN (KAYON) · SIMBOL KOSMOS &amp; KEHIDUPAN</text>
   </svg>`;
 }
 function svgCalendarCycle(){
-  return `<svg viewBox="0 0 280 155" style="width:100%;max-width:300px;margin:0 auto">
-    <g transform="translate(82,78)">
-      <circle r="64" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="10 6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/></circle>
-      <circle r="44" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="7 5"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="22s" repeatCount="indefinite"/></circle>
-      <circle r="24" fill="none" stroke="#fbbf24" stroke-width="2"/>
-      <text y="4" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold" font-family="JetBrains Mono,monospace">35H</text>
+  return `<svg viewBox="0 0 300 175" style="width:100%;max-width:320px;margin:0 auto;height:auto">
+    <g transform="translate(88,88)">
+      <circle r="72" fill="none" stroke="rgba(167,139,250,0.45)" stroke-width="2" stroke-dasharray="6 4"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="55s" repeatCount="indefinite"/></circle>
+      <circle r="58" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="10 6"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="36s" repeatCount="indefinite"/></circle>
+      <circle r="42" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="7 5"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/></circle>
+      <circle r="24" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2"/>
+      <text y="2" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="900" font-family="Orbitron,sans-serif">35H</text>
+      <text y="12" text-anchor="middle" fill="#cbd5e1" font-size="5.8" font-family="JetBrains Mono,monospace">SELAPAN</text>
     </g>
-    <g font-family="JetBrains Mono,monospace" font-size="9">
-      <circle cx="172" cy="42" r="5" fill="#22d3ee"/><text x="182" y="45" fill="#e2e8f0">Saptawara (7 Hari)</text>
-      <circle cx="172" cy="64" r="5" fill="#10b981"/><text x="182" y="67" fill="#e2e8f0">Pancawara (5 Pasaran)</text>
-      <circle cx="172" cy="86" r="5" fill="#fbbf24"/><text x="182" y="89" fill="#e2e8f0">Selapan (7 × 5 = 35)</text>
-      <circle cx="172" cy="108" r="5" fill="#f472b6"/><text x="182" y="111" fill="#e2e8f0">Wuku (30 × 7 = 210)</text>
-      <circle cx="172" cy="130" r="5" fill="#a78bfa"/><text x="182" y="133" fill="#e2e8f0">Windu (8 Thn Jawa)</text>
+    <g font-family="JetBrains Mono,monospace" font-size="8">
+      <circle cx="178" cy="30" r="4.5" fill="#22d3ee"/><text x="188" y="33" fill="#e2e8f0">Saptawara (7 Hari)</text>
+      <circle cx="178" cy="52" r="4.5" fill="#10b981"/><text x="188" y="55" fill="#e2e8f0">Pancawara (5 Pasaran)</text>
+      <circle cx="178" cy="74" r="4.5" fill="#fbbf24"/><text x="188" y="77" fill="#e2e8f0">Selapan (7 × 5 = 35H)</text>
+      <circle cx="178" cy="96" r="4.5" fill="#f472b6"/><text x="188" y="99" fill="#e2e8f0">Pawukon (30 × 7 = 210H)</text>
+      <circle cx="178" cy="118" r="4.5" fill="#a78bfa"/><text x="188" y="121" fill="#e2e8f0">Windu (8 Thn Jawa)</text>
+      <rect x="174" y="132" width="114" height="24" rx="6" fill="rgba(15,23,42,0.75)" stroke="rgba(34,211,238,0.32)"/>
+      <text x="231" y="143" text-anchor="middle" fill="#67e8f9" font-size="6.8" font-weight="bold">1 KURUP = 120 THN JAWA</text>
+      <text x="231" y="152" text-anchor="middle" fill="#fde68a" font-size="6">15 Windu · Aboge / Asapon</text>
     </g>
+    <text x="150" y="170" text-anchor="middle" fill="#94a3b8" font-size="6.8" font-family="JetBrains Mono,monospace">RODA PENANGGALAN JAWA–SAKA–HIJRIYAH</text>
   </svg>`;
+}
+function svgJoglo(){
+  return `<svg viewBox="0 0 320 185" style="width:100%;max-width:340px;margin:0 auto;height:auto">
+    <defs>
+      <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <!-- Garis Tanah -->
+    <line x1="18" y1="142" x2="302" y2="142" stroke="#475569" stroke-width="2"/>
+    <!-- Atap Tajug / Brunjung Joglo -->
+    <polygon points="160,26 112,72 208,72" fill="rgba(251,191,36,0.25)" stroke="url(#gRoof)" stroke-width="2.2"/>
+    <polygon points="112,72 52,102 268,102 208,72" fill="rgba(16,185,129,0.18)" stroke="#34d399" stroke-width="1.8"/>
+    <polygon points="52,102 26,112 294,112 268,102" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.5"/>
+    <!-- Tumpang Sari (balok berundak) -->
+    <rect x="128" y="72" width="64" height="7" fill="rgba(251,191,36,0.45)" stroke="#fde047" stroke-width="1"/>
+    <rect x="135" y="65" width="50" height="7" fill="rgba(251,191,36,0.38)" stroke="#fde047" stroke-width="1"/>
+    <rect x="142" y="58" width="36" height="7" fill="rgba(251,191,36,0.32)" stroke="#fde047" stroke-width="1"/>
+    <!-- 4 Tiang Soko Guru (tampak depan 2 + belakang 2 bayangan) -->
+    <rect x="122" y="79" width="7" height="63" fill="#b45309" stroke="#fde047" stroke-width="1"/>
+    <rect x="191" y="79" width="7" height="63" fill="#b45309" stroke="#fde047" stroke-width="1"/>
+    <rect x="142" y="79" width="4" height="63" fill="rgba(180,83,9,0.45)"/>
+    <rect x="174" y="79" width="4" height="63" fill="rgba(180,83,9,0.45)"/>
+    <!-- Tiang Pendopo & Dalem -->
+    <rect x="46" y="108" width="5" height="34" fill="#64748b"/>
+    <rect x="86" y="102" width="5" height="40" fill="#64748b"/>
+    <rect x="229" y="102" width="5" height="40" fill="#64748b"/>
+    <rect x="269" y="108" width="5" height="34" fill="#64748b"/>
+    <!-- Pembagian Zona -->
+    <g font-family="JetBrains Mono,monospace" font-size="6.8" text-anchor="middle">
+      <rect x="28" y="148" width="84" height="17" rx="4" fill="rgba(34,211,238,0.16)" stroke="#22d3ee" stroke-width="0.9"/>
+      <text x="70" y="159" fill="#67e8f9" font-weight="bold">PENDOPO (Publik)</text>
+      <rect x="118" y="148" width="84" height="17" rx="4" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="0.9"/>
+      <text x="160" y="159" fill="#fde047" font-weight="bold">PRINGGITAN</text>
+      <rect x="208" y="148" width="84" height="17" rx="4" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="0.9"/>
+      <text x="250" y="159" fill="#6ee7b7" font-weight="bold">DALEM (Privat)</text>
+      <line x1="160" y1="26" x2="215" y2="22" stroke="#fde047" stroke-dasharray="2 2"/>
+      <text x="218" y="24" text-anchor="start" fill="#fde047" font-size="6.4">Atap Brunjung</text>
+      <line x1="178" y1="61" x2="224" y2="52" stroke="#fbbf24" stroke-dasharray="2 2"/>
+      <text x="227" y="54" text-anchor="start" fill="#fbbf24" font-size="6.4">Tumpang Sari</text>
+      <line x1="122" y1="118" x2="78" y2="118" stroke="#6ee7b7" stroke-dasharray="2 2"/>
+      <text x="76" y="116" text-anchor="end" fill="#6ee7b7" font-size="6.4">4 Soko Guru</text>
+    </g>
+    <text x="160" y="179" text-anchor="middle" fill="#94a3b8" font-size="6.8" font-family="JetBrains Mono,monospace">POTONGAN KOSMOLOGIS &amp; STRUKTUR RUMAH JOGLO</text>
+  </svg>`;
+}
+function svgBatikMotif(){
+  return `<svg viewBox="0 0 320 175" style="width:100%;max-width:340px;margin:0 auto;height:auto">
+    <!-- Panel Kiri: Motif Kawung -->
+    <rect x="14" y="14" width="136" height="128" rx="10" fill="#0b192c" stroke="rgba(251,191,36,0.45)" stroke-width="1.3"/>
+    <g transform="translate(82,78)">
+      ${[[0,-28],[28,0],[0,28],[-28,0]].map(([cx,cy]) =>
+        `<g transform="translate(${cx},${cy})">
+          <ellipse cx="0" cy="-12" rx="6.5" ry="12" fill="rgba(251,191,36,0.34)" stroke="#fde047" stroke-width="1.2"/>
+          <ellipse cx="0" cy="12" rx="6.5" ry="12" fill="rgba(251,191,36,0.34)" stroke="#fde047" stroke-width="1.2"/>
+          <ellipse cx="-12" cy="0" rx="12" ry="6.5" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="1.2"/>
+          <ellipse cx="12" cy="0" rx="12" ry="6.5" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="1.2"/>
+          <circle r="3.4" fill="#fde047"/>
+        </g>`
+      ).join("")}
+      <circle r="5" fill="#22d3ee" stroke="#fff" stroke-width="1.2"/>
+    </g>
+    <text x="82" y="156" text-anchor="middle" fill="#fde047" font-size="7.5" font-weight="bold" font-family="JetBrains Mono,monospace">KAWUNG · 4 ARAH &amp; PANCER</text>
+    <!-- Panel Kanan: Motif Parang -->
+    <rect x="170" y="14" width="136" height="128" rx="10" fill="#0b192c" stroke="rgba(34,211,238,0.45)" stroke-width="1.3"/>
+    <clipPath id="parangClip"><rect x="174" y="18" width="128" height="120" rx="8"/></clipPath>
+    <g clip-path="url(#parangClip)">
+      ${[-40,-10,20,50,80,110].map((oy, idx) =>
+        `<g transform="translate(170,${oy}) rotate(-32)">
+          <path d="M0 16 Q22 2 44 16 T88 16 T132 16 T176 16" fill="none" stroke="${idx%2?'#22d3ee':'#fbbf24'}" stroke-width="7" stroke-linecap="round" opacity=".78"/>
+          <path d="M0 16 Q22 2 44 16 T88 16 T132 16 T176 16" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="22" cy="14" r="3" fill="#fde68a"/><circle cx="66" cy="14" r="3" fill="#fde68a"/><circle cx="110" cy="14" r="3" fill="#fde68a"/>
+        </g>`
+      ).join("")}
+    </g>
+    <text x="238" y="156" text-anchor="middle" fill="#67e8f9" font-size="7.5" font-weight="bold" font-family="JetBrains Mono,monospace">PARANG · OMBAK &amp; KETEGUHAN</text>
+    <text x="160" y="170" text-anchor="middle" fill="#94a3b8" font-size="6.4" font-family="JetBrains Mono,monospace">GEOMETRI BATIK LARANGAN KERATON · UNESCO 2009</text>
+  </svg>`;
+}
+function svgPranataMangsa(){
+  const cNow = currentClockInfo();
+  const activePm = typeof pranataMangsaOf === "function" ? pranataMangsaOf(cNow.m, cNow.d) : { name: "Kapitu (Palguna)" };
+  const names = ["Kasa","Karo","Katelu","Kapat","Kalima","Kanem","Kapitu","Kawolu","Kasanga","Kasapuluh","Dhesta","Saddha"];
+  const cols = ["#f59e0b","#f97316","#ef4444","#fbbf24","#10b981","#06b6d4","#0ea5e9","#3b82f6","#6366f1","#a855f7","#34d399","#eab308"];
+  const cx = 100, cy = 92, rOut = 74, rIn = 40;
+  const wedges = names.map((nm, i) => {
+    const a0 = (-90 + i * 30) * Math.PI / 180;
+    const a1 = (-90 + (i + 1) * 30) * Math.PI / 180;
+    const x0 = cx + rOut * Math.cos(a0), y0 = cy + rOut * Math.sin(a0);
+    const x1 = cx + rOut * Math.cos(a1), y1 = cy + rOut * Math.sin(a1);
+    const xi0 = cx + rIn * Math.cos(a1), yi0 = cy + rIn * Math.sin(a1);
+    const xi1 = cx + rIn * Math.cos(a0), yi1 = cy + rIn * Math.sin(a0);
+    const am = (a0 + a1) / 2;
+    const lx = cx + 57 * Math.cos(am), ly = cy + 57 * Math.sin(am);
+    const isAct = activePm.name.toLowerCase().startsWith(nm.toLowerCase());
+    return `<path d="M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L ${xi0.toFixed(1)} ${yi0.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${xi1.toFixed(1)} ${yi1.toFixed(1)} Z" fill="${cols[i]}" fill-opacity="${isAct?0.85:0.26}" stroke="${isAct?'#ffffff':'rgba(15,23,42,0.85)'}" stroke-width="${isAct?2.1:1.2}"/>
+    <text x="${lx.toFixed(1)}" y="${(ly+2.2).toFixed(1)}" text-anchor="middle" fill="${isAct?'#020617':'#e2e8f0'}" font-size="6.1" font-weight="${isAct?'900':'700'}" font-family="JetBrains Mono,monospace">${i+1}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 320 184" style="width:100%;max-width:340px;margin:0 auto;height:auto">
+    ${wedges}
+    <circle cx="${cx}" cy="${cy}" r="36" fill="#071324" stroke="rgba(34,211,238,0.45)" stroke-width="1.5"/>
+    <text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#67e8f9" font-size="6.5" font-weight="bold" font-family="JetBrains Mono,monospace">AKTIF</text>
+    <text x="${cx}" y="${cy+8}" text-anchor="middle" fill="#fde047" font-size="8.2" font-weight="900" font-family="Orbitron,sans-serif">${esc(activePm.name.split(" ")[0].toUpperCase())}</text>
+    <g font-family="JetBrains Mono,monospace" font-size="7.4">
+      <text x="190" y="34" fill="#67e8f9" font-weight="bold">4 FASE MUSIM JAWA</text>
+      <rect x="190" y="44" width="10" height="10" rx="2" fill="#f97316"/><text x="206" y="52" fill="#e2e8f0">Ketiga (Kasa–Katelu)</text>
+      <text x="206" y="61" fill="#94a3b8" font-size="6.2">Kemarau · Jun–Sep</text>
+      <rect x="190" y="72" width="10" height="10" rx="2" fill="#10b981"/><text x="206" y="80" fill="#e2e8f0">Labuh (Kapat–Kanem)</text>
+      <text x="206" y="89" fill="#94a3b8" font-size="6.2">Pancaroba I · Sep–Des</text>
+      <rect x="190" y="100" width="10" height="10" rx="2" fill="#0ea5e9"/><text x="206" y="108" fill="#e2e8f0">Rendheng (Kapitu–Kasanga)</text>
+      <text x="206" y="117" fill="#94a3b8" font-size="6.2">Musim Hujan · Des–Mar</text>
+      <rect x="190" y="128" width="10" height="10" rx="2" fill="#a855f7"/><text x="206" y="136" fill="#e2e8f0">Mareng (Kasapuluh–Saddha)</text>
+      <text x="206" y="145" fill="#94a3b8" font-size="6.2">Panen &amp; Peralihan · Mar–Jun</text>
+    </g>
+    <text x="160" y="178" text-anchor="middle" fill="#94a3b8" font-size="6.6" font-family="JetBrains Mono,monospace">RODA 12 PRANATA MANGSA · ASTRONOMI PERTANIAN NUSANTARA</text>
+  </svg>`;
+}
+function svgGamelanScale(){
+  const slendro = [{n:"1",l:"Ji",h:46},{n:"2",l:"Ro",h:60},{n:"3",l:"Lu",h:74},{n:"5",l:"Ma",h:88},{n:"6",l:"Nem",h:102}];
+  const pelog = [{n:"1",l:"Ji",h:42},{n:"2",l:"Ro",h:52},{n:"3",l:"Lu",h:62},{n:"4",l:"Pat",h:72},{n:"5",l:"Ma",h:82},{n:"6",l:"Nem",h:92},{n:"7",l:"Pi",h:102}];
+  return `<svg viewBox="0 0 320 178" style="width:100%;max-width:340px;margin:0 auto;height:auto">
+    <!-- Panel Slendro -->
+    <rect x="12" y="14" width="138" height="134" rx="10" fill="rgba(15,23,42,0.8)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+    <text x="81" y="30" text-anchor="middle" fill="#fde047" font-size="8" font-weight="bold" font-family="Orbitron,sans-serif">SLENDRO (5 NADA)</text>
+    ${slendro.map((b,i) => {
+      const x = 26 + i * 23, y = 132 - b.h * 0.85;
+      return `<rect x="${x}" y="${y.toFixed(1)}" width="16" height="${(b.h*0.85).toFixed(1)}" rx="3" fill="rgba(251,191,36,0.72)" stroke="#fef08a" stroke-width="0.9"/>
+      <text x="${x+8}" y="${(y-4).toFixed(1)}" text-anchor="middle" fill="#fde68a" font-size="7" font-weight="bold" font-family="JetBrains Mono,monospace">${b.n}</text>
+      <text x="${x+8}" y="143" text-anchor="middle" fill="#94a3b8" font-size="6.4" font-family="JetBrains Mono,monospace">${b.l}</text>`;
+    }).join("")}
+    <!-- Panel Pelog -->
+    <rect x="160" y="14" width="148" height="134" rx="10" fill="rgba(15,23,42,0.8)" stroke="rgba(34,211,238,0.45)" stroke-width="1.2"/>
+    <text x="234" y="30" text-anchor="middle" fill="#67e8f9" font-size="8" font-weight="bold" font-family="Orbitron,sans-serif">PELOG (7 NADA)</text>
+    ${pelog.map((b,i) => {
+      const x = 171 + i * 18.5, y = 132 - b.h * 0.85;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="13.5" height="${(b.h*0.85).toFixed(1)}" rx="3" fill="${b.n==='4'||b.n==='7'?'rgba(244,114,182,0.75)':'rgba(34,211,238,0.72)'}" stroke="#e0f2fe" stroke-width="0.8"/>
+      <text x="${(x+6.8).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" fill="#e0f2fe" font-size="6.6" font-weight="bold" font-family="JetBrains Mono,monospace">${b.n}</text>
+      <text x="${(x+6.8).toFixed(1)}" y="143" text-anchor="middle" fill="#94a3b8" font-size="6" font-family="JetBrains Mono,monospace">${b.l}</text>`;
+    }).join("")}
+    <text x="160" y="162" text-anchor="middle" fill="#6ee7b7" font-size="6.5" font-weight="bold" font-family="JetBrains Mono,monospace">PATET: NEM · SANGA · MANYURA  |  PELOG: LIMA · NEM · BARANG</text>
+    <text x="160" y="173" text-anchor="middle" fill="#94a3b8" font-size="6.4" font-family="JetBrains Mono,monospace">WARISAN BUDAYA TAKBENDA UNESCO 2021 · KARAWITAN</text>
+  </svg>`;
+}
+function svgNusantaraArch(){
+  return `<svg viewBox="0 0 320 176" style="width:100%;max-width:340px;margin:0 auto;height:auto">
+    <!-- 6 Siluet Rumah Adat Nusantara -->
+    <g stroke-width="1.5" stroke-linejoin="round">
+      <!-- 1. Rumah Gadang (Sumatera) -->
+      <path d="M10 112 Q24 88 28 68 Q34 92 42 74 Q50 92 56 68 Q60 88 74 112 Z" fill="rgba(244,114,182,0.28)" stroke="#f472b6"/>
+      <rect x="20" y="112" width="44" height="22" fill="rgba(244,114,182,0.16)" stroke="#f472b6"/>
+      <text x="42" y="145" text-anchor="middle" fill="#f9a8d4" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Gadang</text>
+      <text x="42" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Sumatera</text>
+      <!-- 2. Joglo (Jawa) -->
+      <polygon points="102,76 80,104 124,104" fill="rgba(251,191,36,0.28)" stroke="#fbbf24"/>
+      <polygon points="80,104 68,112 136,112 124,104" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
+      <rect x="82" y="112" width="40" height="22" fill="rgba(251,191,36,0.14)" stroke="#fbbf24"/>
+      <text x="102" y="145" text-anchor="middle" fill="#fde047" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Joglo</text>
+      <text x="102" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Jawa</text>
+      <!-- 3. Candi Bentar (Bali-Nusra) -->
+      <polygon points="142,134 142,84 152,84 152,96 149,134" fill="rgba(16,185,129,0.28)" stroke="#34d399"/>
+      <polygon points="168,134 168,84 158,84 158,96 161,134" fill="rgba(16,185,129,0.28)" stroke="#34d399"/>
+      <text x="155" y="145" text-anchor="middle" fill="#6ee7b7" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Bentar</text>
+      <text x="155" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Bali</text>
+      <!-- 4. Betang / Lamin (Kalimantan) -->
+      <polygon points="178,108 192,90 218,90 232,108" fill="rgba(56,189,248,0.25)" stroke="#38bdf8"/>
+      <rect x="180" y="108" width="50" height="14" fill="rgba(56,189,248,0.16)" stroke="#38bdf8"/>
+      <line x1="186" y1="122" x2="186" y2="134" stroke="#38bdf8"/><line x1="205" y1="122" x2="205" y2="134" stroke="#38bdf8"/><line x1="224" y1="122" x2="224" y2="134" stroke="#38bdf8"/>
+      <text x="205" y="145" text-anchor="middle" fill="#7dd3fc" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Betang</text>
+      <text x="205" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Kalimantan</text>
+      <!-- 5. Tongkonan (Sulawesi) -->
+      <path d="M235 80 Q254 102 273 80 L264 114 L244 114 Z" fill="rgba(167,139,250,0.28)" stroke="#a78bfa"/>
+      <rect x="245" y="114" width="18" height="20" fill="rgba(167,139,250,0.16)" stroke="#a78bfa"/>
+      <text x="254" y="145" text-anchor="middle" fill="#c4b5fd" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Tongkonan</text>
+      <text x="254" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Sulawesi</text>
+      <!-- 6. Honai (Papua) -->
+      <path d="M279 114 Q295 72 311 114 Z" fill="rgba(251,146,60,0.32)" stroke="#fb923c"/>
+      <rect x="283" y="114" width="24" height="20" rx="2" fill="rgba(251,146,60,0.18)" stroke="#fb923c"/>
+      <text x="295" y="145" text-anchor="middle" fill="#fdba74" font-size="6.2" font-weight="bold" font-family="JetBrains Mono,monospace">Honai</text>
+      <text x="295" y="153" text-anchor="middle" fill="#94a3b8" font-size="5.4" font-family="JetBrains Mono,monospace">Papua</text>
+    </g>
+    <!-- Pita Zona Waktu -->
+    <rect x="14" y="18" width="108" height="20" rx="5" fill="rgba(16,185,129,0.22)" stroke="#10b981"/>
+    <text x="68" y="31" text-anchor="middle" fill="#6ee7b7" font-size="7" font-weight="bold" font-family="JetBrains Mono,monospace">WIB (UTC+7)</text>
+    <rect x="128" y="18" width="96" height="20" rx="5" fill="rgba(34,211,238,0.22)" stroke="#22d3ee"/>
+    <text x="176" y="31" text-anchor="middle" fill="#67e8f9" font-size="7" font-weight="bold" font-family="JetBrains Mono,monospace">WITA (UTC+8)</text>
+    <rect x="230" y="18" width="76" height="20" rx="5" fill="rgba(251,191,36,0.22)" stroke="#fbbf24"/>
+    <text x="268" y="31" text-anchor="middle" fill="#fde047" font-size="7" font-weight="bold" font-family="JetBrains Mono,monospace">WIT (UTC+9)</text>
+    <line x1="10" y1="134" x2="314" y2="134" stroke="#475569" stroke-width="1.5"/>
+    <text x="160" y="168" text-anchor="middle" fill="#e2e8f0" font-size="6.8" font-weight="bold" font-family="JetBrains Mono,monospace">BHINNEKA TUNGGAL IKA · 38 PROVINSI · 3 ZONA WAKTU</text>
+  </svg>`;
+}
+
+const GALERI_SVG_DB = [
+  {
+    id:"gunungan", cat:"Kosmologi", badge:"KOSMOLOGI JAWA", col:"b-am",
+    title:"Gunungan (Kayon) — Pohon Kehidupan",
+    subtitle:"Simbol makrokosmos (alam semesta) & mikrokosmos (batin manusia) dalam wayang kulit.",
+    render: () => svgGunungan(),
+    ringkas:"Kata 'Kayon' berasal dari bahasa Jawa Kuno 'kayu' dan Arab 'hayyu' (hidup). Dalam pementasan wayang kulit (UNESCO 2003), Gunungan dibuka sebagai penanda awal kehidupan, dimiringkan di pergantian babak/pathet, lalu ditancapkan tegak di akhir ('tancep kayon') saat semua kembali kepada Sang Pencipta.",
+    elemen:[
+      ["1. Puncak Esa (Mustaka)","Bentuk segitiga meruncing ke atas melambangkan tujuan hidup manusia menuju satu titik kebenaran sejati (Tuhan Yang Maha Esa)."],
+      ["2. Pohon Kalpataru & Cabang","Melambangkan perlindungan, ilmu, serta empat unsur kehidupan yang tumbuh subur menaungi segala makhluk."],
+      ["3. Dua Penjaga (Cingkarabala–Balaupata)","Diapit simbol ujian nafsu dan godaan batin; setiap manusia yang ingin masuk ke derajat mulia wajib mampu mengendalikan amarah dan ego."],
+      ["4. Gerbang Gapura","Simbol pintu kesadaran spiritual serta rumah batin yang tertib dan terbuka kepada kebaikan."],
+      ["5. Tirta / Kolam Bawah","Melambangkan sumber kesucian, keteduhan hati, serta awal dan akhir perjalanan kehidupan dunia."]
+    ],
+    konteks:"Dalam tradisi keraton Surakarta dan Yogyakarta, terdapat dua gaya utama Gunungan: Gunungan Blumbangan (memiliki kolam di bawah, melambangkan ketenteraman/wanita) dan Gunungan Gapuran (menonjolkan pintu gerbang, melambangkan ketegasan/pria).",
+    filosofi:"Sangkan Paraning Dumadi — memahami dari mana kita berasal, untuk apa hidup di dunia, dan ke mana kita kelak kembali.",
+    wiki:"Gunungan_(wayang)"
+  },
+  {
+    id:"siklus", cat:"Waktu", badge:"PENANGGALAN", col:"b-cy",
+    title:"Siklus Waktu Jawa — Roda Ephemeris",
+    subtitle:"Integrasi 5 lapisan waktu: Saptawara, Pancawara, Selapan, Pawukon, dan Windu.",
+    render: () => svgCalendarCycle(),
+    ringkas:"Berbeda dari kalender modern yang linear, masyarakat Jawa memandang waktu sebagai lingkaran harmonis yang berulang. Kalender Sultan Agung (1555 AJ / 1633 M) menyatukan sistem Saka Jawa, peredaran bulan Hijriyah, dan siklus pasar tradisional 5 harian sehingga setiap tanggal menyimpan banyak lapisan penanda sekaligus.",
+    elemen:[
+      ["Saptawara (7 Hari)","Senin–Minggu (Soma–Radite) berjumlah 7 hari, merupakan poros pekan umum internasional."],
+      ["Pancawara (5 Pasaran)","Legi, Pahing, Pon, Wage, Kliwon — berakar pada giliran hari pasar tradisional Jawa kuno setiap 5 hari."],
+      ["Selapan (7 × 5 = 35 Hari)","Pertemuan unik hari + pasaran yang berulang tiap 35 hari. Dipakai untuk tradisi syukuran bayi (selapanan) dan peringatan budaya."],
+      ["Pawukon / Wuku (30 × 7 = 210 Hari)","Terdiri dari 30 wuku (Sinta hingga Watugunung), masing-masing berumur 7 hari dengan dewa pelindung simboliknya."],
+      ["Windu (8 Tahun) & Kurup (120 Tahun)","Urutan tahun Alip–Ehe–Jimawal–Je–Dal–Be–Wawu–Jimakir; 15 windu membentuk 1 kurup (mis. perpindahan Aboge ke Asapon)."]
+    ],
+    konteks:"Setiap tahun Jimawal, Dal, dan Jimakir berstatus tahun Wuntu (kabisat Jawa: 355 hari), sedangkan tahun lainnya berumur 354 hari (Wastu). Aplikasi ini memakai jangkar terverifikasi 1 Jan 1900 = Senin Pahing.",
+    filosofi:"Kesadaran siklis melatih manusia hidup seimbang: setiap kesulitan akan berganti kelapangan, dan setiap kelapangan menuntut kewaspadaan.",
+    wiki:"Kalender_Jawa"
+  },
+  {
+    id:"kiblat", cat:"Kosmologi", badge:"ARAH & ENERGI", col:"b-em",
+    title:"Kiblat Papat Lima Pancer",
+    subtitle:"Kompas kosmologi empat penjuru mata angin & satu pusat kesadaran diri.",
+    render: () => svgKiblatCompass("Kliwon"),
+    ringkas:"Konsep 'Kiblat Papat Lima Pancer' (empat arah mata angin, kelima titik pusat) memetakan hubungan antara arah ruang, warna simbolis, watak nafsu manusia, dan siklus lima pasaran Jawa. Ini bukan sekadar arah geografis kompas, melainkan peta pengendalian diri agar hati nurani tetap menjadi pusat komando.",
+    elemen:[
+      ["Timur · Legi · Putih","Dihubungkan dengan fajar, awal kehidupan, kemurnian niat, dan nafsu Mutmainah (dorongan tenang berbuat baik)."],
+      ["Selatan · Pahing · Abang (Merah)","Simbol energi aktif, panas matahari siang, keberanian, dan nafsu Amarah yang perlu dikendalikan agar tidak menjadi emosi destruktif."],
+      ["Barat · Pon · Kuning","Simbol senja, kematangan sikap, daya tarik duniawi, dan nafsu Sufiah (keinginan/cinta terhadap keindahan dan harta)."],
+      ["Utara · Wage · Ireng (Hitam)","Simbol malam, keheningan, keteguhan seperti tanah/baja, dan nafsu Lauwamah (naluri fisik, makan, istirahat)."],
+      ["Tengah · Kliwon · Mancawarna (Pancer)","Titik kesadaran utama (hati nurani / ruh) yang menyelaraskan keempat arah agar hidup tidak berat sebelah."]
+    ],
+    konteks:"Dalam naskah primbon klasik terdapat variasi penempatan arah pasaran antar keraton/daerah (sebagaimana dicatat di Tab 06 Neptu & Primbon). Yang selalu seragam adalah filosofi keseimbangan di titik pancer.",
+    filosofi:"Sedulur papat lima pancer — kekuatan terbesar lahir ketika empat dorongan batin berada di bawah kendali kesadaran yang jernih.",
+    wiki:"Kiblat_Papat_Lima_Pancer"
+  },
+  {
+    id:"joglo", cat:"Arsitektur", badge:"ARSITEKTUR ADAT", col:"b-am",
+    title:"Anatomi Rumah Joglo & Tumpang Sari",
+    subtitle:"Tata ruang kosmologis Jawa: publik, transisi budaya, hingga ruang inti keluarga.",
+    render: () => svgJoglo(),
+    ringkas:"Rumah Joglo bukan sekadar hunian beratap tinggi, melainkan diagram hidup bermasyarakat. Susunan ruangnya berjenjang dari paling terbuka di depan (Pendopo) menuju ruang paling sakral di belakang (Dalem Agung), ditopang struktur kayu jati bersambungan pasak (tanpa paku baja) yang fleksibel meredam gempa bumi.",
+    elemen:[
+      ["Atap Brunjung","Bagian atap tengah yang menjulang curam bak gunung — mempercepat aliran hujan tropis dan menciptakan kantong udara sejuk di dalam ruangan."],
+      ["Tumpang Sari","Susunan balok kayu berundak terbalik yang mengunci empat tiang utama. Semakin banyak tingkatnya, makin tinggi pula tingkat kerumitan rekayasa tukang kayu (undagi)."],
+      ["4 Tiang Soko Guru","Empat tiang pokok penyangga inti yang melambangkan empat penjuru angin/unsur alam yang menopang kehidupan rumah tangga."],
+      ["Pendopo (Zona Publik)","Ruang terbuka tanpa dinding di depan untuk menerima tamu, musyawarah warga, dan pentas gamelan atau tari."],
+      ["Pringgitan & Dalem Agung","Pringgitan adalah ruang transisi tempat pementasan wayang kulit ('ringgit'), sementara Dalem berisi Senthong Kiwa, Tengah (sakral), dan Tengen."]
+    ],
+    konteks:"Prinsip struktur kayu fleksibel dengan sambungan purus-lubang juga menjadi ciri khas rumah adat seluruh Indonesia — mulai Omo Sebua di Nias, Rumah Gadang Minang, hingga Tongkonan Toraja.",
+    filosofi:"Hunian yang baik memuliakan tamu (terbuka di depan), merawat seni (harmonis di tengah), dan melindungi kehormatan keluarga (tenang di dalam).",
+    wiki:"Joglo"
+  },
+  {
+    id:"batik", cat:"Seni", badge:"SENI & SIMBOL", col:"b-vi",
+    title:"Geometri Filosofis Batik Kawung & Parang",
+    subtitle:"Dua motif klasik 'larangan' keraton yang merangkum etika kepemimpinan & keteguhan.",
+    render: () => svgBatikMotif(),
+    ringkas:"Batik Indonesia diakui UNESCO (2009) bukan hanya karena teknik malam (canting), tetapi karena setiap goresan geometrinya memuat doa dan falsafah. Kawung dan Parang merupakan dua motif paling tua yang dahulu khusus dipakai keluarga keraton sebagai pengingat moral pemimpin.",
+    elemen:[
+      ["Kawung (Empat Kelopak)","Terinspirasi dari belahan buah kolang-kaling (pohon aren) yang simetris mengelilingi satu titik tengah — melambangkan keteraturan kosmos & Kiblat Papat."],
+      ["Makna Manfaat Pohon Aren","Seluruh bagian pohon aren bermanfaat (daun, ijuk, nira, buah, batang) — pesan agar manusia berguna bagi masyarakat."],
+      ["Parang (Miring 45°)","Garis diagonal berirama huruf 'S' yang melambangkan ombak samudra (segara) tanpa putus."],
+      ["Keteguhan & Perlawanan Ego","Ombak yang tak lelah menghantam karang mengajarkan sifat pantang menyerah, konsistensi perbaikan diri, dan keberanian membela kebenaran."],
+      ["Aksen Mlinjon / Titik Putih","Titik berlian di antara gelombang parang melambangkan kejernihan hati yang menjaga semangat agar tidak menjadi kesombongan."]
+    ],
+    konteks:"Selain Kawung & Parang (gaya Pedalaman/Mataram), pesisir Jawa memiliki Batik Mega Mendung (Cirebon), Batik Kudusan, Batik Lasem, hingga Batik Gajah Oling (Banyuwangi) dengan warna lebih cerah akibat pengaruh perdagangan maritim.",
+    filosofi:"Busana Jawa ('ageman') bukan sekadar hiasan raga, melainkan pengingat sifat luhur yang harus diemban pemakainya.",
+    wiki:"Batik"
+  },
+  {
+    id:"mangsa", cat:"Waktu", badge:"ASTRONOMI MUSIM", col:"b-cy",
+    title:"Roda 12 Pranata Mangsa (Live)",
+    subtitle:"Kalender musim pertanian berbasis bintang Waluku (Orion), angin & fenomena alam.",
+    render: () => svgPranataMangsa(),
+    ringkas:"Pranata Mangsa (berarti 'ketentuan musim') adalah panduan klimatologi rakyat yang dibakukan pada masa Sri Susuhunan Pakubuwono VII (1855 M). Sektor yang menyala terang pada roda di atas otomatis menyesuaikan musim aktif hari ini dan terintegrasi langsung dengan Radar Cuaca Windy.",
+    elemen:[
+      ["Ketiga · Kemarau (Kasa–Katelu)","Juni–September: angin timur kering, daun berguguran, tanah retak, waktu cocok untuk palawija & perawatan saluran air."],
+      ["Labuh · Pancaroba I (Kapat–Kanem)","September–Desember: hujan pertama mulai turun, tanah gembur, masa penting pengolahan lahan dan semai bibit padi."],
+      ["Rendheng · Hujan (Kapitu–Kasanga)","Desember–Maret: puncak hujan & angin barat (muson barat). Perlu kewaspadaan banjir, longsor, dan drainase sawah."],
+      ["Mareng · Panen (Kasapuluh–Saddha)","Maret–Juni: curah hujan menurun, panen raya padi dan peralihan udara pagi sejuk ('bediding')."],
+      ["Tautan Sains Modern","Menyelaraskan kearifan pengamatan rasi bintang kuno dengan data satelit ECMWF/Windy, BMKG, serta pemantauan El Niño–La Niña."]
+    ],
+    konteks:"Roda musim serupa dimiliki pula oleh daerah lain di Nusantara: Aceh mengenal Keuneunong, Bali mengenal Kerta Masa/Wariga, dan Bugis-Makassar memakai Lontara Pananrang.",
+    filosofi:"Niteni alam — manusia yang peka membaca tanda hujan, angin, dan bintang akan bijak menanam, memanen, serta menjaga lingkungan.",
+    wiki:"Pranata_Mangsa"
+  },
+  {
+    id:"gamelan", cat:"Seni", badge:"MUSIK & LARAS", col:"b-em",
+    title:"Laras Gamelan: Slendro & Pelog",
+    subtitle:"Harmoni pentatonik & heptatonik Nusantara yang diakui UNESCO (2021).",
+    render: () => svgGamelanScale(),
+    ringkas:"Gamelan Jawa adalah ansambel perkusi perunggu berlapis (gong, kempul, kenong, bonang, saron, gender, slenthem) bersama kendang, rebab, dan suling. Berbeda dari tangga nada diatonis Barat, gamelan menggunakan dua sistem tala unik yang membangkitkan suasana batin berbeda: Slendro dan Pelog.",
+    elemen:[
+      ["Laras Slendro (5 Nada)","Tersusun dari 1 (Ji), 2 (Ro), 3 (Lu), 5 (Ma), 6 (Nem) dengan jarak interval hampir merata. Nuansanya riang, lincah, jernih, sekaligus teduh."],
+      ["Laras Pelog (7 Nada)","Tersusun dari 1–7 (Ji, Ro, Lu, Pat, Ma, Nem, Pi) dengan jarak interval lebar & sempit kontras. Nada 4 (Pat) dan 7 (Pi) ditandai merah muda sebagai pembeda karakter."],
+      ["Konsep Pathet (Suasana Waktu)","Dalam wayang semalam suntuk: Pathet Nem (awal malam/santai), Pathet Sanga (tengah malam/renungan), dan Pathet Manyura (dini hari/klimaks kemenangan)."],
+      ["Struktur Kolotomik","Gong ageng menandai akhir siklus besar, kenong membagi frasa tengah, saron membawa kerangka melodi (balungan), dan kendang mengatur tempo."]
+    ],
+    konteks:"Anda dapat mendengarkan sintesis Web Audio offline Slendro & Pelog secara langsung melalui tombol Musik Pro di pojok kiri/kanan bawah aplikasi ini.",
+    filosofi:"Gamelan mengajarkan demokrasi harmoni: tidak ada satu instrumen yang memonopoli — gong besar dan saron kecil sama pentingnya membentuk keindahan.",
+    wiki:"Gamelan"
+  },
+  {
+    id:"nusantara", cat:"Nusantara", badge:"GEOGRAFI BUDAYA", col:"b-rs",
+    title:"Spektrum Arsitektur Nusantara & 3 Zona Waktu",
+    subtitle:"Merajut 38 provinsi dari Sabang hingga Merauke dalam Bhinneka Tunggal Ika.",
+    render: () => svgNusantaraArch(),
+    ringkas:"Indonesia membentang lebih dari 5.100 km melintasi 3 zona waktu (WIB, WITA, WIT) dan ribuan pulau. Keanekaragaman bentuk rumah adat menunjukkan kecerdasan rekayasa leluhur dalam menyesuaikan struktur bangunan dengan iklim tropis, kondisi rawa/sungai, hembusan angin laut, dan sabuk gempa.",
+    elemen:[
+      ["Sumatera — Rumah Gadang & Rumoh Aceh","Atap gonjong runcing & struktur panggung bertiang kayu tahan gempa dengan orientasi angin lembah dan sungai."],
+      ["Jawa — Joglo & Limasan","Struktur rangka Soko Guru terpisah dari dinding, dirancang fleksibel saat guncangan tektonik dan lapang untuk sirkulasi udara."],
+      ["Bali & Nusra — Candi Bentar & Mbaru Niang","Gerbang terbelah simbol keseimbangan rwa bhineda (baik–buruk) serta rumah kerucut anti-angin pegunungan Wae Rebo."],
+      ["Kalimantan — Betang & Lamin","Rumah panjang komunal tepi sungai yang melindungi banyak keluarga dari banjir pasang dan mempererat musyawarah."],
+      ["Sulawesi — Tongkonan & Boyang","Atap melengkung bak haluan perahu (warisan pelaut Austronesia) serta struktur panggung kokoh di perbukitan Toraja."],
+      ["Maluku & Papua — Baileo & Honai","Baileo tanpa dinding lambang keterbukaan negeri Maluku; Honai bundar beratap jerami menjaga kehangatan suhu pegunungan Lembah Baliem."]
+    ],
+    konteks:"Jelajahi rincian lengkap seluruh 38 provinsi (45 simpul budaya) secara interaktif melalui sub-tab 'Peta Budaya' tepat di sebelah tab Galeri SVG ini.",
+    filosofi:"Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa — berbeda-beda budaya, bahasa, dan rumah adatnya, tetapi satu tujuan dalam persatuan dan kebaikan.",
+    wiki:"Arsitektur_Indonesia"
+  }
+];
+
+function askGaleriItem(id){
+  const item = GALERI_SVG_DB.find(x => x.id === id);
+  if (item) askPreset(`Jelaskan secara mendalam makna simbol dan sejarah ${item.title}`);
+}
+function downloadSvgArtwork(id){
+  const item = GALERI_SVG_DB.find(x => x.id === id);
+  if (!item) return;
+  const raw = item.render().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  downloadBlob(raw, `BerkahNusantara_${item.id}.svg`, "image/svg+xml;charset=utf-8");
+  toast(`SVG "${item.title}" diunduh!`, "ok");
+}
+function openGaleriModal(id){
+  const item = GALERI_SVG_DB.find(x => x.id === id);
+  if (!item) return;
+  openModal(`<i class="fa-solid fa-swatchbook" style="color:var(--am)"></i> ${esc(item.title)}`, `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="badge ${item.col}">${esc(item.badge)}</span>
+      <span class="badge b-cy">Kategori: ${esc(item.cat)}</span>
+    </div>
+    <div class="svg-modal-stage">${item.render()}</div>
+    <p style="font-size:.84rem;line-height:1.72;color:var(--txt);margin-bottom:12px">${esc(item.ringkas)}</p>
+    <h4 class="font-tech" style="font-size:.8rem;color:var(--cy);margin-bottom:8px"><i class="fa-solid fa-layer-group"></i> BEDAH ELEMEN &amp; MAKNA SIMBOL</h4>
+    <div class="svg-elem-list" style="margin-bottom:12px">
+      ${item.elemen.map(([k,v]) => `<div class="svg-elem-item"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}
+    </div>
+    <div class="sub-card" style="margin-bottom:10px">
+      <div class="font-mono" style="font-size:.64rem;font-weight:800;color:var(--am);margin-bottom:4px"><i class="fa-solid fa-clock-rotate-left"></i> KONTEKS SEJARAH &amp; TRADISI</div>
+      <p style="font-size:.78rem;line-height:1.65;color:var(--txt2)">${esc(item.konteks)}</p>
+    </div>
+    <div class="svg-phil-box" style="margin-bottom:12px">
+      <b style="color:var(--em2)"><i class="fa-solid fa-feather-pointed"></i> Falsafah Inti:</b> ${esc(item.filosofi)}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm btn-p" onclick="downloadSvgArtwork('${esc(item.id)}')"><i class="fa-solid fa-download"></i> Unduh File .SVG</button>
+      <button class="btn btn-sm btn-cy" onclick="closeModal();askGaleriItem('${esc(item.id)}')"><i class="fa-solid fa-robot"></i> Tanya AI Visual</button>
+      <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/${encodeURIComponent(item.wiki)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
+    </div>
+  `);
 }
 
 /* ---------- 9. MAIN TABS RENDERER ---------- */
@@ -2732,6 +3266,8 @@ function renderBudaya(){
     const cNow = currentClockInfo();
     const lk = (typeof gmState !== "undefined" && gmState.layerKey) || "roadmap";
     const pf = (typeof gmState !== "undefined" && gmState.pasFilter) || "ALL";
+    const rf = (typeof gmState !== "undefined" && gmState.regionFilter) || "ALL";
+    const sq = (typeof gmState !== "undefined" && gmState.searchQ) || "";
     const sr = (typeof gmState === "undefined") ? true : !!gmState.showRoutes;
     const wOv = (typeof gmState !== "undefined" && gmState.windyOverlay) || "rain";
     const wLat = (typeof gmState !== "undefined" && gmState.windyLat) || -6.8048;
@@ -2740,17 +3276,32 @@ function renderBudaya(){
     const wSrcInit = (typeof gmBuildWindyUrl === "function")
       ? gmBuildWindyUrl(wLat, wLon, wOv, 7)
       : `https://embed.windy.com/embed2.html?lat=${wLat.toFixed(4)}&lon=${wLon.toFixed(4)}&detailLat=${wLat.toFixed(4)}&detailLon=${wLon.toFixed(4)}&zoom=7&level=surface&overlay=${encodeURIComponent(wOv)}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+    const provCount = new Set(PETA_BUDAYA.map(p => p.prov)).size;
+    const regions = ["ALL","Sumatera","Jawa","Bali & Nusa Tenggara","Kalimantan","Sulawesi","Maluku","Papua"];
+    const regShort = { ALL:"Semua Nusantara", Sumatera:"Sumatera (10)", Jawa:"Jawa (13)", "Bali & Nusa Tenggara":"Bali & Nusra (3)", Kalimantan:"Kalimantan (5)", Sulawesi:"Sulawesi (6)", Maluku:"Maluku (2)", Papua:"Papua (6)" };
     body = `
     <div class="card">
       <div class="gm-weton-banner">
         <div>
-          <span class="badge b-em"><i class="fa-solid fa-earth-asia"></i> PETA BUDAYA JAWA × WETON REALISTIS</span>
+          <span class="badge b-em"><i class="fa-solid fa-earth-asia"></i> PETA BUDAYA NUSANTARA (${provCount} PROVINSI · ${PETA_BUDAYA.length} SIMPUL)</span>
           <strong class="font-mono" style="margin-left:8px;color:var(--txt)">Hari Ini: ${esc(cNow.w.weton)} (Neptu ${cNow.w.neptu}) · Pasaran ${esc(cNow.w.pasaran)}</strong>
         </div>
         <div class="flex gap-2 flex-wrap">
           <button class="btn btn-sm btn-cy" onclick="gmLocateUser()"><i class="fa-solid fa-location-crosshairs"></i> Lokasi Saya</button>
-          <button class="btn btn-sm btn-s" onclick="gmResetView()"><i class="fa-solid fa-rotate"></i> Reset Jawa</button>
+          <button class="btn btn-sm btn-p" onclick="gmResetView()"><i class="fa-solid fa-globe"></i> Seluruh Indonesia</button>
+          <button class="btn btn-sm btn-s" onclick="gmFocusRegion('Jawa')"><i class="fa-solid fa-location-dot"></i> Fokus Jawa</button>
         </div>
+      </div>
+
+      <div class="gm-kpi-strip">
+        <div class="gm-kpi-mini"><span>Cakupan Nasional</span><b>${provCount} Provinsi</b><small>Lengkap Aceh s.d. Papua Selatan</small></div>
+        <div class="gm-kpi-mini"><span>Simpul Budaya</span><b style="color:var(--cy)">${PETA_BUDAYA.length} Kota/Wilayah</b><small>9 simpul Jawa asli + 36 simpul baru</small></div>
+        <div class="gm-kpi-mini"><span>Gugus Pulau</span><b style="color:var(--am)">7 Wilayah</b><small>WIB · WITA · WIT (5.100+ km)</small></div>
+        <div class="gm-kpi-mini"><span>Warisan Tercatat</span><b style="color:var(--vi)">UNESCO &amp; Adat</b><small>Rumah adat, tari, kain, filosofi &amp; kuliner</small></div>
+      </div>
+
+      <div class="gm-region-pills" id="gmRegionPills">
+        ${regions.map(rg => `<button class="gm-reg-pill${rf===rg?" on":""}" data-region="${esc(rg)}" onclick="gmFocusRegion('${esc(rg)}')">${esc(regShort[rg] || rg)}</button>`).join("")}
       </div>
 
       <div class="gm-map-shell">
@@ -2762,6 +3313,7 @@ function renderBudaya(){
             <button class="gm-pill${lk==="dark"?" on":""}" data-layer="dark" onclick="gmSetLayer('dark')"><i class="fa-solid fa-moon"></i> HUD Gelap</button>
           </div>
           <div class="flex gap-2 items-center flex-wrap">
+            <input id="gmSearchInp" class="inp" value="${esc(sq)}" style="width:190px;padding:5px 9px;font-size:.68rem" placeholder="Cari kota / suku / rumah adat…" oninput="gmOnSearch(this.value)">
             <select id="gmPasFilter" class="inp" style="width:auto;padding:5px 9px;font-size:.68rem" onchange="gmRenderMarkers()">
               <option value="ALL"${pf==="ALL"?" selected":""}>Semua Pasaran (5)</option>
               <option value="Legi"${pf==="Legi"?" selected":""}>Legi (Timur)</option>
@@ -2777,16 +3329,49 @@ function renderBudaya(){
         <div class="gm-stage">
           <div id="javaCultureMap"></div>
           <div class="gm-hud-overlay">
-            <div class="gm-hud-chip" id="gmHudInfo">Klik pin kota pada peta untuk membedah Weton, Neptu &amp; warisan budaya.</div>
+            <div class="gm-hud-chip" id="gmHudInfo">Klik pin kota pada peta Indonesia untuk membedah budaya, rumah adat, suku, falsafah lokal &amp; acuan pasaran.</div>
           </div>
+        </div>
+
+        <div class="gm-legend-row">
+          <span><i class="gm-legend-dot" style="background:#34d399"></i>Legi</span>
+          <span><i class="gm-legend-dot" style="background:#fb923c"></i>Pahing</span>
+          <span><i class="gm-legend-dot" style="background:#f472b6"></i>Pon</span>
+          <span><i class="gm-legend-dot" style="background:#38bdf8"></i>Wage</span>
+          <span><i class="gm-legend-dot" style="background:#c4b5fd"></i>Kliwon</span>
+          <span><i class="gm-legend-line" style="border-color:#22d3ee"></i>Pantura Jawa</span>
+          <span><i class="gm-legend-line" style="border-color:#fbbf24"></i>Selatan Jawa</span>
+          <span><i class="gm-legend-line" style="border-color:#34d399"></i>Jalur Rempah Nusantara</span>
+          <span><i class="gm-legend-line" style="border-color:#f472b6"></i>Koridor Utara (Borneo–Sulawesi–Papua)</span>
         </div>
       </div>
 
       <div class="gm-detail-grid">
         <div class="sub-card" id="gmDetailCard"></div>
         <div class="sub-card">
-          <div class="font-mono" style="font-size:.66rem;font-weight:800;color:var(--am);margin-bottom:8px"><i class="fa-solid fa-city"></i> DAFTAR SIMPUL KOTA (${PETA_BUDAYA.length})</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+            <div class="font-mono" style="font-size:.66rem;font-weight:800;color:var(--am)" id="gmCityCountLbl"><i class="fa-solid fa-city"></i> DAFTAR SIMPUL BUDAYA (${PETA_BUDAYA.length})</div>
+            <div class="gm-nav-pair">
+              <button class="tool-btn icon-only" style="width:26px;height:26px" onclick="gmStepCity(-1)" title="Simpul Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="tool-btn icon-only" style="width:26px;height:26px" onclick="gmStepCity(1)" title="Simpul Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
           <div class="gm-city-list" id="gmCityList"></div>
+        </div>
+      </div>
+
+      <div class="gm-guide-grid">
+        <div class="gm-guide-card">
+          <h4><i class="fa-solid fa-compass" style="color:var(--em)"></i> Penjelasan Peta &amp; Sistem Waktu</h4>
+          <p>Setiap pin menampilkan <b>acuan pasaran &amp; neptu simbolik</b> untuk keperluan edukasi komparatif (merujuk konsep <i>Kiblat Papat Lima Pancer</i>). Di luar Jawa, setiap daerah memiliki sistem musim &amp; penanggalan adat sendiri — seperti <b>Keuneunong</b> (Aceh), <b>Parhalaan</b> (Batak), <b>Wariga/Saka</b> (Bali–Lombok), <b>Lontara Pananrang/Kutika</b> (Bugis–Makassar), serta <b>Sasi Laut</b> (Maluku–Papua).</p>
+        </div>
+        <div class="gm-guide-card">
+          <h4><i class="fa-solid fa-ship" style="color:var(--cy)"></i> Jalur Rempah &amp; Koridor Budaya</h4>
+          <p>Garis putus-putus memvisualkan jaringan pelayaran &amp; akulturasi berabad-abad: <b>Jalur Rempah Maritim</b> (hijau) menghubungkan Aceh, Palembang, Jawa, Bali, Makassar, hingga Ternate &amp; Ambon; <b>Koridor Utara</b> (merah muda) merajut Borneo–Sulawesi–Papua; sementara <b>Pantura</b> (cyan) &amp; <b>Selatan Jawa</b> (emas) memperlihatkan poros Mataram–pesisir.</p>
+        </div>
+        <div class="gm-guide-card">
+          <h4><i class="fa-solid fa-circle-info" style="color:var(--am)"></i> Cara Menggunakan Peta</h4>
+          <p>1) Pilih <b>gugus pulau</b> untuk terbang cepat ke wilayah tersebut. 2) Ketik nama kota, suku, tari, kuliner, atau rumah adat di kotak cari. 3) Klik pin mana saja untuk melihat <b>penjelasan budaya mendalam</b> sekaligus menyinkronkan titik <b>Radar Cuaca Windy</b> di bawahnya. 4) Perbesar peta (<i>zoom</i> ≥ 7) agar seluruh label kota tampil rapi tanpa bertumpuk.</p>
         </div>
       </div>
 
@@ -2826,9 +3411,55 @@ function renderBudaya(){
       </div>
     </div>`;
   }
-  else if (f === "galeri") body = `<div class="grid g3"><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--am)">Gunungan (Kayon)</h4>${svgGunungan()}</div><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--cy)">Siklus Waktu Jawa</h4>${svgCalendarCycle()}</div><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--em)">Kiblat Papat Lima Pancer</h4>${svgKiblatCompass("Kliwon")}</div></div>`;
+  else if (f === "galeri") {
+    const gf = state.subGaleri || "SEMUA";
+    const gCats = [["SEMUA", `Semua (${GALERI_SVG_DB.length})`], ["Kosmologi", "Kosmologi & Filosofi"], ["Waktu", "Waktu & Musim"], ["Arsitektur", "Arsitektur"], ["Seni", "Seni & Musik"], ["Nusantara", "Nusantara"]];
+    const gList = gf === "SEMUA" ? GALERI_SVG_DB : GALERI_SVG_DB.filter(x => x.cat === gf);
+    body = `
+    <div class="svg-gal-intro">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <span class="badge b-am"><i class="fa-solid fa-swatchbook"></i> GALERI SVG INTERAKTIF · ${GALERI_SVG_DB.length} KARYA BERPENJELASAN LENGKAP</span>
+          <h3 class="font-tech" style="font-size:1.05rem;margin-top:6px">Bedah Simbol, Geometri, Waktu &amp; Kosmologi Nusantara</h3>
+          <p style="font-size:.79rem;color:var(--txt2);line-height:1.65;margin-top:4px;max-width:78ch">
+            Setiap ilustrasi vektor (SVG) di galeri ini dirancang tajam tanpa pecah di layar mana pun serta dilengkapi <b>makna historis</b>, <b>anotasi elemen simbolis</b>, <b>falsafah terkait</b>, opsi <b>unduh file .SVG</b>, dan analisis mendalam melalui <b>JARVIS JAWA AI</b>.
+          </p>
+        </div>
+      </div>
+      <div class="subtabs" style="margin:11px 0 0">
+        ${gCats.map(([k,l]) => `<button class="stb${gf===k?" on":""}" onclick="state.subGaleri='${k}';renderActiveTab()">${l}</button>`).join("")}
+      </div>
+    </div>
+    <div class="svg-gal-grid">
+      ${gList.map(item => `
+        <article class="svg-gal-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+            <div>
+              <span class="badge ${item.col}">${esc(item.badge)}</span>
+              <h4 class="font-tech" style="font-size:.92rem;margin-top:6px;color:var(--txt)">${esc(item.title)}</h4>
+              <div style="font-size:.72rem;color:var(--txt2);margin-top:2px">${esc(item.subtitle)}</div>
+            </div>
+          </div>
+          <div class="svg-gal-stage">${item.render()}</div>
+          <p style="font-size:.78rem;line-height:1.64;color:var(--txt)">${esc(item.ringkas)}</p>
+          <div class="font-mono" style="font-size:.63rem;font-weight:800;color:var(--cy);margin-top:2px"><i class="fa-solid fa-diagram-project"></i> BEDAH BAGIAN &amp; MAKNA SIMBOL (${item.elemen.length} POIN)</div>
+          <div class="svg-elem-list">
+            ${item.elemen.map(([k,v]) => `<div class="svg-elem-item"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}
+          </div>
+          <div style="font-size:.73rem;line-height:1.58;color:var(--txt2)"><b style="color:var(--am)">Konteks &amp; Sejarah:</b> ${esc(item.konteks)}</div>
+          <div class="svg-phil-box"><b style="color:var(--em2)"><i class="fa-solid fa-feather-pointed"></i> Falsafah:</b> ${esc(item.filosofi)}</div>
+          <div class="svg-gal-acts">
+            <button class="btn btn-sm btn-p" onclick="openGaleriModal('${esc(item.id)}')"><i class="fa-solid fa-magnifying-glass-plus"></i> Bedah Lengkap</button>
+            <button class="btn btn-sm btn-s" onclick="downloadSvgArtwork('${esc(item.id)}')"><i class="fa-solid fa-download"></i> Unduh .SVG</button>
+            <button class="btn btn-sm btn-cy" onclick="askGaleriItem('${esc(item.id)}')"><i class="fa-solid fa-robot"></i> Tanya AI</button>
+            <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/${encodeURIComponent(item.wiki)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wiki</a>
+          </div>
+        </article>
+      `).join("")}
+    </div>`;
+  }
   else body = `<div class="grid g2">${ARTIKEL.map((a, idx) => `<div class="card" style="cursor:pointer" onclick="openArtModal(${idx})"><div style="display:flex;justify-content:space-between"><span class="badge b-cy">${esc(a.c)}</span><span class="font-mono" style="font-size:.66rem;color:var(--txt3)">${a.m} baca</span></div><h3 class="font-tech" style="font-size:.94rem;margin:8px 0 6px">${esc(a.t)}</h3><p style="font-size:.77rem;color:var(--txt2);line-height:1.6">${esc(a.body[0])}</p></div>`).join("")}</div>`;
-  return `<div class="sec-head" style="margin-top:4px"><h2><i class="fa-solid fa-masks-theater" style="color:var(--vi)"></i> ENSIKLOPEDIA BUDAYA JAWA</h2><div class="rule"></div></div>
+  return `<div class="sec-head" style="margin-top:4px"><h2><i class="fa-solid fa-masks-theater" style="color:var(--vi)"></i> ENSIKLOPEDIA BUDAYA JAWA &amp; NUSANTARA</h2><div class="rule"></div></div>
     <div class="subtabs">${tabs.map(([k,l])=>`<button class="stb${f===k?" on":""}" onclick="state.subBudaya='${k}';renderActiveTab()">${l}</button>`).join("")}</div>${body}`;
 }
 function filterKamus(q){
@@ -3152,7 +3783,7 @@ async function generateUniversalAiAnswer(raw){
 
   if (/cuaca|hujan|windy|angin|suhu|pranata mangsa/.test(q)) {
     const cNow = currentClockInfo(), pm = pranataMangsaOf(cNow.m, cNow.d);
-    const city = PETA_BUDAYA.find(p => q.includes(p.name.toLowerCase().replace(" (solo)",""))) || PETA_BUDAYA.find(p => p.id === gmState.selectedId) || PETA_BUDAYA[2];
+    const city = PETA_BUDAYA.find(p => q.includes(p.name.toLowerCase().replace(" (solo)",""))) || PETA_BUDAYA.find(p => p.id === gmState.selectedId) || PETA_BUDAYA.find(p => p.id === "kudus") || PETA_BUDAYA[0];
     const arahPas = PASARAN[cNow.w.pasIdx].arahK;
     try {
       const wx = await fetchLiveWeather(city.lat, city.lon);
@@ -4556,6 +5187,8 @@ function buildSearchIndex(){
   TOKOH.forEach(t => idx.push({ title:t.name, cat:"Tokoh", act:()=>{switchTab("budaya");state.subBudaya="tokoh";renderActiveTab();} }));
   KAMUS.forEach(k => idx.push({ title:`${k[0]} → ${k[1]}`, cat:"Kamus", act:()=>{switchTab("budaya");state.subBudaya="kamus";renderActiveTab();} }));
   ARTIKEL.forEach((a,i) => idx.push({ title:a.t, cat:"Artikel", act:()=>openArtModal(i) }));
+  PETA_BUDAYA.forEach(p => idx.push({ title:`${p.name} — ${p.prov} (${p.rumah.split(" (")[0]})`, cat:"Peta Budaya", act:()=>{gmState.selectedId=p.id;gmState.regionFilter="ALL";switchTab("budaya");state.subBudaya="peta";renderActiveTab();setTimeout(()=>gmSelectCity(p.id,true),240);} }));
+  GALERI_SVG_DB.forEach(g => idx.push({ title:g.title, cat:"Galeri SVG", act:()=>{switchTab("budaya");state.subBudaya="galeri";state.subGaleri="SEMUA";renderActiveTab();setTimeout(()=>openGaleriModal(g.id),120);} }));
   return idx;
 }
 const SEARCH_IDX = buildSearchIndex();
@@ -4668,7 +5301,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- 9B. INTERACTIVE REALISTIC CULTURAL MAP ENGINE (v3.2 BEBAS WATERMARK + FALLBACK) ---------- */
+/* ---------- 9B. INTERACTIVE REALISTIC CULTURAL MAP ENGINE (v3.3 NUSANTARA 38 PROVINSI) ---------- */
 const gmState = {
   map: null,
   container: null,
@@ -4676,6 +5309,8 @@ const gmState = {
   refLayer: null,
   layerKey: "roadmap",
   pasFilter: "ALL",
+  regionFilter: "ALL",
+  searchQ: "",
   markersLayer: null,
   routeLayer: null,
   userLayer: null,
@@ -4691,8 +5326,20 @@ const gmState = {
   lastWeather: null
 };
 const PAS_HEX = { Legi:"#34d399", Pahing:"#fb923c", Pon:"#f472b6", Wage:"#38bdf8", Kliwon:"#c4b5fd" };
-const GM_ROUTE_NORTH = ["cirebon","semarang","kudus","surabaya","banyuwangi"];
-const GM_ROUTE_SOUTH = ["cirebon","banyumas","yogyakarta","surakarta","malang","banyuwangi"];
+const GM_ROUTE_NORTH = ["banten","jakarta","cirebon","semarang","kudus","surabaya","madura","banyuwangi"];
+const GM_ROUTE_SOUTH = ["banten","bandung","banyumas","yogyakarta","surakarta","malang","banyuwangi"];
+const GM_ROUTE_SPICE = ["aceh","medan","padang","palembang","lampung","jakarta","cirebon","kudus","surabaya","banyuwangi","bali","ntb","sulsel","ambon","malut"];
+const GM_ROUTE_NORTH_ARCH = ["kalbar","kalteng","kalsel","kaltim","kaltara","sulut","malut","papbd","papbar","papua","pappeg","papsel"];
+const GM_REGION_BOUNDS = {
+  "ALL": [[-10.9, 94.7], [6.0, 141.3]],
+  "Sumatera": [[-6.1, 94.7], [6.0, 106.8]],
+  "Jawa": [[-8.9, 105.5], [-5.7, 114.8]],
+  "Bali & Nusa Tenggara": [[-10.8, 114.3], [-7.8, 125.2]],
+  "Kalimantan": [[-4.2, 108.5], [4.3, 119.2]],
+  "Sulawesi": [[-6.0, 118.2], [2.0, 125.6]],
+  "Maluku": [[-8.5, 124.2], [2.8, 131.5]],
+  "Papua": [[-9.2, 129.8], [0.5, 141.3]]
+};
 
 function gmTileConfig(key){
   if (key === "satellite") {
@@ -4738,12 +5385,48 @@ function gmTileConfig(key){
 function gmFilteredCities(){
   const sel = $("#gmPasFilter");
   if (sel) gmState.pasFilter = sel.value || "ALL";
-  const f = gmState.pasFilter || "ALL";
-  return f === "ALL" ? PETA_BUDAYA : PETA_BUDAYA.filter(p => p.pasaran === f);
+  const pf = gmState.pasFilter || "ALL";
+  const rf = gmState.regionFilter || "ALL";
+  const sq = (gmState.searchQ || "").trim().toLowerCase();
+  return PETA_BUDAYA.filter(p => {
+    if (pf !== "ALL" && p.pasaran !== pf) return false;
+    if (rf !== "ALL" && (p.pulau || "Jawa") !== rf) return false;
+    if (sq) {
+      const hay = [p.name, p.prov, p.pulau, p.suku, p.bahasa, p.rumah, p.pakaian, p.seni, p.kuliner, p.tokoh, p.filosofi, p.bud].join(" ").toLowerCase();
+      if (!hay.includes(sq)) return false;
+    }
+    return true;
+  });
+}
+
+function gmOnSearch(val){
+  gmState.searchQ = val || "";
+  gmRenderMarkers();
+}
+
+function gmFocusRegion(reg){
+  gmState.regionFilter = GM_REGION_BOUNDS[reg] ? reg : "ALL";
+  gmSyncControls();
+  gmRenderMarkers();
+  if (gmState.map && window.L) {
+    const b = GM_REGION_BOUNDS[gmState.regionFilter];
+    gmState.map.flyToBounds(b, { padding: [26, 26], maxZoom: gmState.regionFilter === "ALL" ? 5 : 8, duration: .7 });
+    gmUpdateHud(`<i class="fa-solid fa-earth-asia" style="color:#34d399"></i> Menampilkan wilayah: <b>${esc(gmState.regionFilter === "ALL" ? "Seluruh Indonesia (38 Provinsi)" : gmState.regionFilter)}</b>`);
+  }
+}
+
+function gmStepCity(dir){
+  const items = gmFilteredCities();
+  if (!items.length) return;
+  let idx = items.findIndex(p => p.id === gmState.selectedId);
+  if (idx < 0) idx = 0;
+  idx = (idx + dir + items.length) % items.length;
+  gmSelectCity(items[idx].id, true);
 }
 
 function gmSyncControls(){
   $$("#gmLayerPills .gm-pill").forEach(b => b.classList.toggle("on", b.dataset.layer === gmState.layerKey));
+  $$("#gmRegionPills .gm-reg-pill").forEach(b => b.classList.toggle("on", b.dataset.region === gmState.regionFilter));
   $$("#windyOverlayPills .gm-pill").forEach(b => b.classList.toggle("on", b.dataset.ov === gmState.windyOverlay));
   const btn = $("#gmRouteBtn");
   if (btn) {
@@ -4794,7 +5477,11 @@ function gmApplyBaseLayer(){
 
 function gmAskCity(id){
   const p = PETA_BUDAYA.find(x => x.id === id);
-  if (p) askPreset(`Ceritakan budaya Jawa dan filosofi weton pasaran ${p.pasaran} di ${p.name}`);
+  if (!p) return;
+  const prompt = (p.pulau === "Jawa")
+    ? `Ceritakan budaya, rumah adat, dan filosofi weton pasaran ${p.pasaran} di ${p.name}, ${p.prov}`
+    : `Ceritakan kekayaan budaya ${p.prov} (${p.name}): suku ${p.suku}, rumah adat ${p.rumah}, seni tradisi, kuliner, dan falsafah lokal`;
+  askPreset(prompt);
 }
 
 function gmSetLayer(key){
@@ -4825,22 +5512,37 @@ function gmRenderRoutes(){
   gmState.routeLayer.clearLayers();
   if (!gmState.showRoutes) return;
   const cities = gmFilteredCities();
-  const north = GM_ROUTE_NORTH.map(id => cities.find(p => p.id === id)).filter(Boolean).map(p => [p.lat, p.lon]);
-  const south = GM_ROUTE_SOUTH.map(id => cities.find(p => p.id === id)).filter(Boolean).map(p => [p.lat, p.lon]);
-  if (north.length > 1) {
-    L.polyline(north, { color: "#22d3ee", weight: 3, opacity: .82, dashArray: "7 7" }).addTo(gmState.routeLayer);
-  }
-  if (south.length > 1) {
-    L.polyline(south, { color: "#fbbf24", weight: 2.5, opacity: .76, dashArray: "4 6" }).addTo(gmState.routeLayer);
-  }
+  const mapLine = (ids, style) => {
+    const pts = ids.map(id => cities.find(p => p.id === id)).filter(Boolean).map(p => [p.lat, p.lon]);
+    if (pts.length > 1) L.polyline(pts, style).addTo(gmState.routeLayer);
+  };
+  mapLine(GM_ROUTE_SPICE, { color: "#34d399", weight: 2.3, opacity: .68, dashArray: "8 6" });
+  mapLine(GM_ROUTE_NORTH_ARCH, { color: "#f472b6", weight: 2.0, opacity: .60, dashArray: "5 7" });
+  mapLine(GM_ROUTE_NORTH, { color: "#22d3ee", weight: 2.8, opacity: .82, dashArray: "7 6" });
+  mapLine(GM_ROUTE_SOUTH, { color: "#fbbf24", weight: 2.4, opacity: .76, dashArray: "4 6" });
+}
+
+function gmSyncTooltipVisibility(){
+  if (!gmState.map) return;
+  const z = gmState.map.getZoom();
+  Object.entries(gmState.markerMap).forEach(([cid, m]) => {
+    const p = PETA_BUDAYA.find(x => x.id === cid);
+    const shouldShow = (cid === gmState.selectedId) || (z >= 7) || (z >= 5 && gmState.regionFilter !== "ALL") || (p && p.hub && z >= 5 && gmState.regionFilter === "ALL" && p.pulau !== "Jawa") || (cid === "yogyakarta" || cid === "jakarta");
+    const tt = m.getTooltip();
+    if (!tt) return;
+    const el = tt.getElement();
+    if (el) el.style.opacity = shouldShow ? "1" : "0";
+  });
 }
 
 function gmRenderCityList(cities){
   const listEl = $("#gmCityList");
-  if (!listEl) return;
+  const cntEl = $("#gmCityCountLbl");
   const items = cities || gmFilteredCities();
+  if (cntEl) cntEl.innerHTML = `<i class="fa-solid fa-city"></i> DAFTAR SIMPUL BUDAYA (${items.length}/${PETA_BUDAYA.length})`;
+  if (!listEl) return;
   if (!items.length) {
-    listEl.innerHTML = `<div style="font-size:.75rem;color:var(--txt3);padding:6px">Tidak ada kota cocok dengan filter.</div>`;
+    listEl.innerHTML = `<div style="font-size:.75rem;color:var(--txt3);padding:8px;grid-column:1/-1">Tidak ada simpul budaya yang cocok dengan filter / kata kunci.</div>`;
     return;
   }
   listEl.innerHTML = items.map(p => {
@@ -4848,10 +5550,10 @@ function gmRenderCityList(cities){
     const active = p.id === gmState.selectedId;
     return `<button class="gm-city-btn${active?" on":""}" onclick="gmSelectCity('${esc(p.id)}', true)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <strong style="font-size:.78rem">${esc(p.name)}</strong>
-        <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.72)">${esc(p.pasaran)} · ${p.neptu}</span>
+        <strong style="font-size:.76rem">${esc(p.name)}</strong>
+        <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.72);font-size:.54rem">${esc(p.pasaran)} · ${p.neptu}</span>
       </div>
-      <span class="font-mono" style="font-size:.6rem;color:var(--txt2)">${esc(p.prov)} · ${esc(p.arah)}</span>
+      <span class="font-mono" style="font-size:.58rem;color:var(--txt2)">${esc(p.prov)} · ${esc(p.waktu || "WIB")}</span>
     </button>`;
   }).join("");
 }
@@ -4859,35 +5561,48 @@ function gmRenderCityList(cities){
 function gmRenderDetail(city){
   const card = $("#gmDetailCard");
   if (!card) return;
-  const p = city || PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+  const p = city || PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[0];
   const cNow = currentClockInfo();
   const matchToday = cNow.w.pasaran === p.pasaran;
   const col = PAS_HEX[p.pasaran] || "#22d3ee";
-  const qWiki = encodeURIComponent(p.name.replace(/\s*\(.*?\)/g, ""));
+  const qWiki = encodeURIComponent(p.prov);
   card.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
       <div>
-        <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.75)">SIMPUL BUDAYA · ${esc(p.prov.toUpperCase())}</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+          <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.75)">${esc((p.pulau||"Nusantara").toUpperCase())} · ${esc(p.prov.toUpperCase())}</span>
+          <span class="badge b-am">${esc(p.waktu || "WIB")}</span>
+          ${p.unesco ? `<span class="badge b-em"><i class="fa-solid fa-award"></i> UNESCO</span>` : ""}
+        </div>
         <h3 class="font-tech" style="font-size:1.05rem;margin-top:6px"><i class="fa-solid fa-location-dot" style="color:${col}"></i> ${esc(p.name)}</h3>
       </div>
       <div style="text-align:right">
-        <span class="badge ${matchToday?"b-em":"b-cy"}">${matchToday?"SELARAS WETON HARI INI ✓":"PASARAN "+esc(p.pasaran.toUpperCase())}</span>
-        <div class="font-mono" style="font-size:.62rem;color:var(--txt3);margin-top:3px">Neptu Acuan: ${p.neptu} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</div>
+        <span class="badge ${matchToday?"b-em":"b-cy"}">${matchToday?"SELARAS WETON HARI INI ✓":"ACUAN "+esc(p.pasaran.toUpperCase())}</span>
+        <div class="font-mono" style="font-size:.6rem;color:var(--txt3);margin-top:3px">Neptu Simbolik: ${p.neptu} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}</div>
       </div>
     </div>
-    <p style="font-size:.8rem;color:var(--txt2);line-height:1.65;margin-top:8px">${esc(p.bud)}</p>
-    <dl class="kv" style="margin-top:10px;font-size:.76rem">
-      <dt>Tokoh / Jejak</dt><dd>${esc(p.tokoh)}</dd>
-      <dt>Seni &amp; Tradisi</dt><dd>${esc(p.seni)}</dd>
-      <dt>Kuliner Khas</dt><dd>${esc(p.kuliner)}</dd>
-      <dt>Arah Simbolik</dt><dd>${esc(p.arah)}</dd>
+    <p style="font-size:.8rem;color:var(--txt);line-height:1.66;margin-top:9px">${esc(p.bud)}</p>
+    ${p.filosofi ? `<div class="svg-phil-box" style="margin-top:9px"><b style="color:var(--em2)"><i class="fa-solid fa-feather-pointed"></i> Falsafah / Kearifan Lokal:</b> ${esc(p.filosofi)}</div>` : ""}
+    <dl class="kv" style="margin-top:10px;font-size:.75rem">
+      <dt>Suku Utama</dt><dd>${esc(p.suku || "-")}</dd>
+      <dt>Bahasa Daerah</dt><dd>${esc(p.bahasa || "-")}</dd>
+      <dt>Rumah Adat</dt><dd>${esc(p.rumah || "-")}</dd>
+      <dt>Busana / Kain</dt><dd>${esc(p.pakaian || "-")}</dd>
+      <dt>Tokoh / Jejak</dt><dd>${esc(p.tokoh || "-")}</dd>
+      <dt>Seni &amp; Tradisi</dt><dd>${esc(p.seni || "-")}</dd>
+      <dt>Kuliner Khas</dt><dd>${esc(p.kuliner || "-")}</dd>
+      <dt>Arah Simbolik</dt><dd>${esc(p.arah || "-")}</dd>
+      ${p.unesco ? `<dt>Warisan UNESCO</dt><dd><b style="color:var(--em2)">${esc(p.unesco)}</b></dd>` : ""}
     </dl>
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
       <button class="btn btn-sm btn-cy" onclick="gmAskCity('${esc(p.id)}')"><i class="fa-solid fa-robot"></i> Tanya AI Visual</button>
       <a class="btn btn-sm btn-s" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
       <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/${qWiki}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
+    </div>
+    <div style="font-size:.63rem;color:var(--txt3);margin-top:8px;font-family:'JetBrains Mono',monospace">
+      Catatan: Acuan Pasaran/Neptu adalah pemetaan simbolik Jawa untuk edukasi lintas budaya; tradisi lokal setiap daerah tetap dihormati sesuai aslinya.
     </div>`;
-  gmUpdateHud(`<strong style="color:${col}">${esc(p.name)}</strong> · ${esc(p.pasaran)} (Neptu ${p.neptu})<br><span style="color:#94a3b8">${esc(p.prov)} · ${p.lat.toFixed(2)}°, ${p.lon.toFixed(2)}°</span>`);
+  gmUpdateHud(`<strong style="color:${col}">${esc(p.name)}</strong> (${esc(p.prov)})<br><span style="color:#94a3b8">${esc(p.pulau || "")} · ${esc(p.waktu || "WIB")} · Acuan ${esc(p.pasaran)} (${p.neptu})</span>`);
 }
 
 function gmHighlightActiveMarker(){
@@ -4895,38 +5610,56 @@ function gmHighlightActiveMarker(){
     const dot = m.getElement()?.querySelector(".gm-pin-dot");
     if (dot) dot.classList.toggle("active", cid === gmState.selectedId);
   });
+  gmSyncTooltipVisibility();
 }
 
 function gmRenderOfflineSvg(host){
   const cities = gmFilteredCities();
-  const minLon = 105.5, maxLon = 115.2, minLat = -8.9, maxLat = -5.7;
-  const W = 900, H = 420;
-  const px = lon => ((lon - minLon) / (maxLon - minLon)) * (W - 80) + 40;
-  const py = lat => ((maxLat - lat) / (maxLat - minLat)) * (H - 80) + 40;
-  const javaPoly = [
-    [105.9,-6.1],[106.8,-6.0],[107.6,-6.2],[108.5,-6.7],[109.6,-6.9],[110.4,-6.9],[110.9,-6.5],
-    [111.5,-6.7],[112.7,-7.1],[113.2,-7.7],[114.4,-7.7],[114.5,-8.6],[113.4,-8.4],[112.4,-8.4],
-    [111.1,-8.3],[110.1,-8.0],[109.0,-7.8],[108.0,-7.8],[106.6,-7.4],[105.6,-6.8]
-  ].map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(" ");
+  const minLon = 94.4, maxLon = 141.6, minLat = -11.3, maxLat = 6.4;
+  const W = 1000, H = 400;
+  const px = lon => ((lon - minLon) / (maxLon - minLon)) * (W - 60) + 30;
+  const py = lat => ((maxLat - lat) / (maxLat - minLat)) * (H - 56) + 28;
+  const poly = pts => pts.map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(" ");
+  const islands = [
+    [[95.2,5.6],[97.8,4.3],[99.8,2.9],[102.0,1.4],[103.8,-0.5],[105.7,-3.1],[106.0,-5.9],[104.5,-5.8],[102.2,-3.8],[100.3,-1.0],[97.5,2.2],[95.3,5.2]], // Sumatera
+    [[105.5,-6.2],[108.5,-6.6],[111.0,-6.6],[114.5,-8.1],[114.3,-8.7],[111.0,-8.3],[108.0,-7.8],[105.6,-6.9]], // Jawa
+    [[114.5,-8.2],[115.6,-8.4],[115.5,-8.9],[114.5,-8.6]], // Bali
+    [[116.0,-8.3],[116.7,-8.4],[116.6,-8.9],[116.0,-8.8]], // Lombok
+    [[117.0,-8.3],[119.2,-8.4],[119.1,-9.0],[117.1,-8.9]], // Sumbawa
+    [[119.8,-8.3],[123.0,-8.2],[122.9,-8.8],[119.9,-8.8]], // Flores
+    [[119.0,-9.4],[120.8,-9.8],[120.5,-10.3],[119.1,-9.8]], // Sumba
+    [[123.4,-10.1],[125.1,-9.0],[124.8,-9.6],[123.5,-10.4]], // Timor
+    [[109.1,1.3],[111.6,2.3],[114.9,4.2],[117.7,4.1],[118.9,1.2],[117.6,-1.2],[116.1,-3.6],[113.5,-3.3],[110.3,-2.9],[109.0,-0.4]], // Kalimantan
+    [[118.8,-5.5],[119.2,-2.5],[120.1,-0.3],[122.5,0.6],[125.2,1.6],[124.5,0.5],[121.5,-0.5],[122.7,-1.6],[123.2,-3.9],[121.8,-4.5],[120.5,-3.5],[119.6,-5.6]], // Sulawesi
+    [[127.3,2.0],[128.6,1.4],[128.0,-0.8],[127.4,-0.2]], // Halmahera
+    [[127.9,-2.8],[130.9,-3.3],[130.6,-3.8],[128.0,-3.5]], // Seram
+    [[126.1,-3.1],[127.2,-3.2],[127.1,-3.8],[126.1,-3.7]], // Buru
+    [[130.9,-1.2],[134.1,-0.8],[136.5,-1.8],[141.0,-2.6],[141.0,-9.1],[138.0,-8.1],[135.2,-4.7],[132.5,-3.2],[130.8,-1.8]] // Papua
+  ];
   const linePts = arr => arr.map(id => cities.find(c => c.id === id)).filter(Boolean).map(c => `${px(c.lon).toFixed(1)},${py(c.lat).toFixed(1)}`).join(" ");
-  const northPts = linePts(GM_ROUTE_NORTH), southPts = linePts(GM_ROUTE_SOUTH);
+  const spicePts = linePts(GM_ROUTE_SPICE), northArchPts = linePts(GM_ROUTE_NORTH_ARCH);
+  const pNorth = linePts(GM_ROUTE_NORTH), pSouth = linePts(GM_ROUTE_SOUTH);
 
   host.innerHTML = `
-    <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0f2942,#050d1a);padding:12px">
+    <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0f2942,#050d1a);padding:10px">
       <div class="font-mono" style="font-size:.66rem;color:#fde68a;margin-bottom:6px">
-        <i class="fa-solid fa-wifi"></i> Mode Peta SVG Offline (Leaflet tidak termuat / tanpa internet)
+        <i class="fa-solid fa-earth-asia"></i> Peta SVG Nusantara Offline (${cities.length} Simpul · 38 Provinsi)
       </div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:calc(100% - 26px)">
-        <polygon points="${javaPoly}" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round"/>
-        ${gmState.showRoutes && northPts ? `<polyline points="${northPts}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="7 6"/>` : ""}
-        ${gmState.showRoutes && southPts ? `<polyline points="${southPts}" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 6"/>` : ""}
+        <line x1="0" y1="${py(0).toFixed(1)}" x2="${W}" y2="${py(0).toFixed(1)}" stroke="rgba(251,191,36,0.22)" stroke-dasharray="4 6"/>
+        <text x="14" y="${(py(0)-4).toFixed(1)}" fill="rgba(251,191,36,0.6)" font-size="8" font-family="JetBrains Mono,monospace">KHATULISTIWA 0°</text>
+        ${islands.map(pl => `<polygon points="${poly(pl)}" fill="rgba(16,185,129,0.24)" stroke="#34d399" stroke-width="1.6" stroke-linejoin="round"/>`).join("")}
+        ${gmState.showRoutes && spicePts ? `<polyline points="${spicePts}" fill="none" stroke="#34d399" stroke-width="1.6" opacity="0.65" stroke-dasharray="6 5"/>` : ""}
+        ${gmState.showRoutes && northArchPts ? `<polyline points="${northArchPts}" fill="none" stroke="#f472b6" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 6"/>` : ""}
+        ${gmState.showRoutes && pNorth ? `<polyline points="${pNorth}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 4"/>` : ""}
+        ${gmState.showRoutes && pSouth ? `<polyline points="${pSouth}" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3 4"/>` : ""}
         ${cities.map(c => {
           const x = px(c.lon), y = py(c.lat), col = PAS_HEX[c.pasaran] || "#22d3ee", act = c.id === gmState.selectedId;
           return `<g style="cursor:pointer" onclick="gmSelectCity('${esc(c.id)}', true)">
-            ${act ? `<circle cx="${x}" cy="${y}" r="18" fill="${col}" opacity="0.28"/>` : ""}
-            <circle cx="${x}" cy="${y}" r="${act ? 11 : 8.5}" fill="${col}" stroke="#fff" stroke-width="2"/>
-            <text x="${x}" y="${y + 3.5}" text-anchor="middle" fill="#04121a" font-size="9.5" font-weight="900" font-family="JetBrains Mono,monospace">${c.neptu}</text>
-            <text x="${x}" y="${y - 14}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">${esc(c.name.replace(" (Solo)", ""))}</text>
+            ${act ? `<circle cx="${x}" cy="${y}" r="14" fill="${col}" opacity="0.3"/>` : ""}
+            <circle cx="${x}" cy="${y}" r="${act ? 8.5 : 5.8}" fill="${col}" stroke="#fff" stroke-width="1.5"/>
+            <text x="${x}" y="${y + 2.5}" text-anchor="middle" fill="#04121a" font-size="${act?7.5:5.5}" font-weight="900" font-family="JetBrains Mono,monospace">${c.neptu}</text>
+            ${act || c.hub ? `<text x="${x}" y="${y - 10}" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="700" font-family="JetBrains Mono,monospace">${esc(c.name.split(" & ")[0].replace(" (Solo)","").replace(" (Madura)","").replace(" (Osing)","").replace(" (Banten)","").replace(" (Betawi)","").replace(" (Priangan)",""))}</text>` : ""}
           </g>`;
         }).join("")}
       </svg>
@@ -4939,7 +5672,7 @@ function gmSelectCity(id, pan){
   gmState.selectedId = id;
   gmRenderCityList(gmFilteredCities());
   gmRenderDetail(p);
-  gmUpdateWindy(p.lat, p.lon, p.name, 8, false);
+  gmUpdateWindy(p.lat, p.lon, `${p.name}, ${p.prov}`, 8, false);
   const host = $("#javaCultureMap");
   if (!gmState.map || !window.L) {
     if (host) gmRenderOfflineSvg(host);
@@ -4948,18 +5681,22 @@ function gmSelectCity(id, pan){
   gmHighlightActiveMarker();
   const mk = gmState.markerMap[id];
   if (pan) {
-    gmState.map.flyTo([p.lat, p.lon], Math.max(gmState.map.getZoom(), 9), { duration: .65 });
-    setTimeout(() => mk?.openPopup(), 560);
+    gmState.map.flyTo([p.lat, p.lon], Math.max(gmState.map.getZoom(), 8), { duration: .65 });
+    setTimeout(() => { mk?.openPopup(); gmSyncTooltipVisibility(); }, 580);
   } else {
     mk?.openPopup();
+    gmSyncTooltipVisibility();
   }
 }
 
 function gmResetView(){
+  gmState.regionFilter = "ALL";
+  gmSyncControls();
+  gmRenderMarkers();
   if (gmState.map && window.L) {
-    gmState.map.flyToBounds([[-8.6, 108.0], [-6.3, 114.7]], { padding: [34, 34], maxZoom: 8, duration: .65 });
-    gmUpdateHud(`<i class="fa-solid fa-earth-asia" style="color:#34d399"></i> Tampilan direset ke koridor budaya Pulau Jawa.`);
-    gmUpdateWindy(-7.45, 110.5, "Koridor Pulau Jawa", 6, false);
+    gmState.map.flyToBounds(GM_REGION_BOUNDS.ALL, { padding: [26, 26], maxZoom: 5, duration: .7 });
+    gmUpdateHud(`<i class="fa-solid fa-earth-asia" style="color:#34d399"></i> Tampilan menampilkan seluruh Indonesia (38 Provinsi · ${PETA_BUDAYA.length} Simpul Budaya).`);
+    gmUpdateWindy(-2.2, 117.5, "Seluruh Nusantara", 5, false);
   } else {
     const host = $("#javaCultureMap");
     if (host) gmRenderOfflineSvg(host);
@@ -4987,10 +5724,10 @@ function gmLocateUser(){
         .addTo(gmState.userLayer)
         .bindPopup(`<b>Lokasi Anda</b><br>Simpul budaya terdekat: ${esc(nearest.name)} (±${km} km)`)
         .openPopup();
-      gmState.map.flyTo([lat, lon], 10, { duration: .75 });
+      gmState.map.flyTo([lat, lon], 9, { duration: .75 });
     }
     gmUpdateHud(`<i class="fa-solid fa-location-crosshairs" style="color:#34d399"></i> Terdekat: <b>${esc(nearest.name)}</b> (±${km} km).`);
-    gmUpdateWindy(lat, lon, `Lokasi Anda (dekat ${nearest.name})`, 9, false);
+    gmUpdateWindy(lat, lon, `Lokasi Anda (dekat ${nearest.name})`, 8, false);
     toast(`Lokasi ditemukan! Terdekat: ${nearest.name} (±${km} km)`, "ok");
   }, err => toast("Gagal mengakses lokasi: " + (err.message || "izin ditolak"), "warn"), { enableHighAccuracy: true, timeout: 8000 });
 }
@@ -5000,7 +5737,7 @@ function gmRenderMarkers(){
   if (items.length && !items.some(p => p.id === gmState.selectedId)) {
     gmState.selectedId = items[0].id;
   }
-  const activeCity = items.find(p => p.id === gmState.selectedId) || items[0] || PETA_BUDAYA[2];
+  const activeCity = items.find(p => p.id === gmState.selectedId) || items[0] || PETA_BUDAYA[0];
   gmRenderCityList(items);
   gmRenderDetail(activeCity);
 
@@ -5025,16 +5762,19 @@ function gmRenderMarkers(){
       popupAnchor: [0, -12]
     });
     const marker = L.marker([p.lat, p.lon], { icon }).addTo(gmState.markersLayer);
-    marker.bindTooltip(esc(p.name.replace(" (Solo)", "")), { permanent: true, direction: "top", offset: [0, -14], className: "gm-city-lbl" });
+    const shortLbl = p.name.split(" & ")[0].replace(/\s*\(.*?\)/g, "");
+    marker.bindTooltip(esc(shortLbl), { permanent: true, direction: "top", offset: [0, -14], className: "gm-city-lbl" });
     marker.bindPopup(`
-      <div style="min-width:195px">
+      <div style="min-width:210px">
         <div style="font-weight:800;color:${col};font-size:.84rem">${esc(p.name)}</div>
-        <div style="font-size:.68rem;color:#cbd5e1;margin:2px 0 4px">${esc(p.prov)} · ${esc(p.pasaran)} (Neptu ${p.neptu})</div>
-        <div style="font-size:.71rem;line-height:1.45;color:#e2e8f0">${esc(p.seni)}</div>
+        <div style="font-size:.66rem;color:#cbd5e1;margin:2px 0 4px">${esc(p.prov)} · ${esc(p.waktu || "WIB")} · Acuan ${esc(p.pasaran)} (${p.neptu})</div>
+        <div style="font-size:.7rem;line-height:1.45;color:#e2e8f0"><b>Rumah Adat:</b> ${esc(p.rumah || "-")}</div>
+        <div style="font-size:.69rem;line-height:1.45;color:#cbd5e1;margin-top:3px">${esc(p.seni)}</div>
       </div>`);
     marker.on("click", () => gmSelectCity(p.id, false));
     gmState.markerMap[p.id] = marker;
   });
+  gmSyncTooltipVisibility();
 }
 
 function initCultureMap(){
@@ -5046,18 +5786,20 @@ function initCultureMap(){
   if (!window.L) {
     gmCleanupMap();
     gmRenderMarkers();
-    const acOffline = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
-    gmUpdateWindy(acOffline.lat, acOffline.lon, acOffline.name, 7, false);
+    const acOffline = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[0];
+    gmUpdateWindy(acOffline.lat, acOffline.lon, `${acOffline.name}, ${acOffline.prov}`, 5, false);
     return;
   }
 
   if (!gmState.map) {
     gmState.container = host;
-    const map = L.map(host, { center: [-7.45, 111.0], zoom: 7, zoomControl: true, scrollWheelZoom: true });
+    const map = L.map(host, { center: [-2.2, 117.5], zoom: 5, minZoom: 4, zoomControl: true, scrollWheelZoom: true });
     gmState.map = map;
     gmApplyBaseLayer();
     gmState.routeLayer = L.layerGroup().addTo(map);
     gmState.markersLayer = L.layerGroup().addTo(map);
+    map.fitBounds(GM_REGION_BOUNDS.ALL, { padding: [18, 18], maxZoom: 5 });
+    map.on("zoomend", gmSyncTooltipVisibility);
     if ("ResizeObserver" in window) {
       gmState.resizeObs = new ResizeObserver(() => {
         try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {}
@@ -5067,8 +5809,8 @@ function initCultureMap(){
   }
 
   gmRenderMarkers();
-  const activeC = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
-  gmUpdateWindy(activeC.lat, activeC.lon, activeC.name, 7, false);
+  const activeC = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[0];
+  gmUpdateWindy(activeC.lat, activeC.lon, `${activeC.name}, ${activeC.prov}`, 6, false);
   setTimeout(() => { try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {} }, 180);
   setTimeout(() => { try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {} }, 450);
 }
@@ -5167,7 +5909,7 @@ async function gmRefreshWeather(){
   if (!synth) return;
   const cNow = currentClockInfo();
   const pm = pranataMangsaOf(cNow.m, cNow.d);
-  const city = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+  const city = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA.find(x => x.id === "kudus") || PETA_BUDAYA[0];
   const arahPasaran = PASARAN[cNow.w.pasIdx].arahK;
   const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
   setTxt("#wkMangsa", pm.name);
