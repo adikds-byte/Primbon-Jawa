@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE — Weton, Neptu, Zodiak, 3D Earth, Anti-Hacker HUD &amp; Music Pro</title>
-<meta name="description" content="Aplikasi profesional v3.0 Ultimate: Ramal Weton, Hitung Neptu, Zodiak & Shio, Kalender Jawa & Hijriyah, Kecocokan Pegat-Pesthi, Ensiklopedia Budaya Jawa, Chatbot AI Visual, Help System, Animasi 3D Bumi Nyata, Perisai Anti-Hacker HUD, 102 My Aplikasi, dan Play Musik Hybrid (YouTube, Facebook, Lokal & Gamelan).">
+<title>BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE — Weton, Peta Budaya, Radar Windy &amp; Universal AI</title>
+<meta name="description" content="Aplikasi profesional v3.2 Ultimate (Bebas Watermark Peta, Radar Windy & Universal AI): Ramal Weton, Hitung Neptu, Zodiak & Shio, Kalender Jawa & Hijriyah, Kecocokan Pegat-Pesthi, Peta Budaya Esri/OSM Bebas Watermark, Radar Cuaca Windy Live x Pranata Mangsa, Chatbot Hybrid Universal AI + Foto Wikipedia, 3D Bumi Nyata, Anti-Hacker HUD, 102 My Aplikasi, dan Play Musik Hybrid.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com https://*.facebook.com https://web.facebook.com https://fb.watch; connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://noembed.com https://*.ytimg.com https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://raw.githubusercontent.com https://unpkg.com https://www.facebook.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com https://*.facebook.com https://web.facebook.com https://fb.watch https://embed.windy.com https://www.windy.com; connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://noembed.com https://*.ytimg.com https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://unpkg.com https://www.facebook.com https://api.open-meteo.com https://id.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org;">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020617'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2310b981' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fbbf24'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -28,6 +28,8 @@ if (window.tailwind) tailwind.config = {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 /* ============ GLOBAL TOKENS ============ */
@@ -868,6 +870,120 @@ html:not(.dark) .ah-key { color: #be123c; }
   .container-app { max-width: 100%; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; } }
+
+/* ============ v3.1: REALISTIC GOOGLE-MAPS-STYLE PETA BUDAYA JAWA WETON ============ */
+.gm-map-shell { position: relative; border-radius: 18px; overflow: hidden; border: 1.5px solid var(--border2); background: #071324; box-shadow: var(--shadow); }
+.gm-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--bg-header); border-bottom: 1px solid var(--line); }
+.gm-layer-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.gm-pill { font-family: 'JetBrains Mono', monospace; font-size: .64rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-sub); color: var(--txt2); transition: .18s; }
+.gm-pill:hover { border-color: var(--cy); color: var(--txt); }
+.gm-pill.on { background: linear-gradient(135deg, #059669, #0891b2); color: #fff; border-color: #34d399; }
+.gm-stage { position: relative; width: 100%; height: 470px; min-height: 360px; background: #0b192c; }
+@media (max-width: 720px) { .gm-stage { height: 380px; } }
+#javaCultureMap { width: 100%; height: 100%; z-index: 1; }
+.gm-hud-overlay { position: absolute; top: 12px; left: 12px; z-index: 450; display: flex; flex-direction: column; gap: 6px; max-width: 280px; pointer-events: none; }
+.gm-hud-chip { pointer-events: auto; background: rgba(2, 6, 23, .88); backdrop-filter: blur(10px); border: 1px solid rgba(34, 211, 238, .45); border-radius: 10px; padding: 7px 10px; font-family: 'JetBrains Mono', monospace; font-size: .64rem; color: #e2e8f0; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+.gm-weton-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; background: rgba(6, 78, 59, .24); border: 1px solid rgba(52, 211, 153, .42); margin-bottom: 10px; font-size: .76rem; }
+.gm-detail-grid { display: grid; grid-template-columns: 1.35fr .95fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 900px) { .gm-detail-grid { grid-template-columns: 1fr; } }
+.gm-city-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 7px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
+.gm-city-btn { text-align: left; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg-sub); transition: .18s; display: flex; flex-direction: column; gap: 2px; }
+.gm-city-btn:hover, .gm-city-btn.on { border-color: var(--cy); background: rgba(34, 211, 238, .12); transform: translateY(-1px); }
+.gm-pin { background: transparent; border: none; }
+.gm-pin-dot { width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: .62rem; font-weight: 900; color: #04121a; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.55); transition: transform .18s; }
+.gm-pin-dot.active { transform: scale(1.24); box-shadow: 0 0 0 4px rgba(34, 211, 238, .45), 0 6px 18px rgba(0,0,0,.65); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgba(6, 14, 28, .96) !important; color: #f1f5f9 !important; border: 1px solid rgba(34, 211, 238, .55) !important; border-radius: 12px !important; }
+
+/* ============ v3.1 PATCH: FIX LEAFLET, HUD, TOOLTIP & LIGHT THEME ============ */
+.gm-hud-overlay {
+  top: auto !important;
+  bottom: 28px !important;
+  left: 12px !important;
+  max-width: min(320px, calc(100% - 24px)) !important;
+  z-index: 500 !important;
+}
+#javaCultureMap { touch-action: none; }
+#javaCultureMap .leaflet-tile { max-width: none !important; max-height: none !important; }
+#javaCultureMap .leaflet-overlay-pane svg { max-width: none !important; }
+.gm-pin-dot { width: 24px; height: 24px; }
+.gm-city-lbl {
+  background: rgba(2, 6, 23, .84) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(34, 211, 238, .44) !important;
+  border-radius: 6px !important;
+  padding: 1px 5px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .45) !important;
+}
+.gm-city-lbl::before { display: none !important; }
+.leaflet-popup-content { color: #f1f5f9 !important; margin: 10px 12px !important; }
+.leaflet-popup-content a { color: #67e8f9 !important; }
+.leaflet-popup-close-button { color: #94a3b8 !important; }
+.leaflet-popup-close-button:hover { color: #ffffff !important; }
+.leaflet-control-attribution {
+  background: rgba(2, 6, 23, .75) !important;
+  color: #cbd5e1 !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a { color: #67e8f9 !important; }
+[data-theme="light"] .gm-weton-banner { background: rgba(16, 185, 129, .14); border-color: rgba(5, 150, 105, .45); }
+[data-theme="light"] .gm-city-btn { background: rgba(241, 245, 249, .95); }
+
+/* ============ v3.2: NO-WATERMARK DARK HUD TILE, WINDY RADAR & CHAT PHOTO ============ */
+.gm-tile-hud-dark {
+  filter: invert(96%) hue-rotate(180deg) brightness(0.86) contrast(1.08) saturate(0.72);
+}
+.windy-panel {
+  margin-top: 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(34, 211, 238, .48);
+  background: var(--bg-card);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.windy-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.windy-shell {
+  position: relative; width: 100%; height: 420px; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--border2); background: #050f1e;
+}
+@media (max-width: 720px) { .windy-shell { height: 340px; } }
+.windy-frame { width: 100%; height: 100%; border: 0; display: block; }
+.windy-kpi-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+}
+@media (max-width: 820px) { .windy-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.windy-kpi {
+  background: var(--bg-sub); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px;
+}
+.windy-kpi span { display: block; font-family: 'JetBrains Mono', monospace; font-size: .58rem; color: var(--txt3); text-transform: uppercase; letter-spacing: .08em; }
+.windy-kpi b { display: block; font-family: 'Orbitron', sans-serif; font-size: .95rem; color: var(--txt); margin-top: 3px; }
+.windy-synth {
+  margin-top: 10px; padding: 11px 13px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(6, 78, 59, .26), rgba(8, 51, 68, .28));
+  border: 1px solid rgba(52, 211, 153, .42); font-size: .78rem; line-height: 1.6;
+}
+html:not(.dark) .windy-synth {
+  background: linear-gradient(135deg, rgba(209, 250, 229, .65), rgba(207, 250, 254, .75));
+}
+.ai-photo-wrap {
+  border-radius: 9px; overflow: hidden; margin-bottom: 6px;
+  border: 1px solid rgba(34, 211, 238, .32); background: #020617;
+}
+.ai-photo-img {
+  width: 100%; max-height: 190px; object-fit: cover; display: block;
+}
+.ai-photo-cap {
+  font-family: 'JetBrains Mono', monospace; font-size: .56rem; color: #94a3b8;
+  padding: 4px 7px; background: rgba(2, 6, 23, .9);
+}
+.ai-src-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 440px) { .ai-src-grid { grid-template-columns: repeat(2, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -881,7 +997,7 @@ html:not(.dark) .ah-key { color: #be123c; }
   </div>
   <div>
     <div class="font-tech" style="font-size:clamp(1.15rem,3vw,1.65rem);font-weight:900;letter-spacing:.1em;background:linear-gradient(92deg,#34d399,#22d3ee,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent">BERKAH JAWA × ZODIAK PRO</div>
-    <div class="font-mono" style="font-size:.66rem;letter-spacing:.22em;color:#94a3b8;margin-top:4px">ULTIMATE v3.0 · 3D EARTH · ANTI-HACKER HUD · MUSIC PRO</div>
+    <div class="font-mono" style="font-size:.66rem;letter-spacing:.22em;color:#94a3b8;margin-top:4px">ULTIMATE v3.2 · PETA BUDAYA · RADAR WINDY · UNIVERSAL AI</div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 14px;border-radius:99px;background:rgba(2,6,23,.82);border:1px solid rgba(34,211,238,.42)">
     <span id="bootClock" class="font-mono" style="font-size:.74rem;font-weight:800;color:#6ee7b7">--:--:-- WIB</span>
@@ -893,7 +1009,7 @@ html:not(.dark) .ah-key { color: #be123c; }
   <div id="bootBarWrap"><div id="bootBar"></div></div>
   <div id="bootStatus" class="font-mono" style="font-size:.7rem;color:#a5f3fc;letter-spacing:.08em">Menginisialisasi Ephemeris Jawa, Bumi 3D &amp; Perisai Anti-Hacker…</div>
   <button id="bootSkip" class="btn btn-cy btn-sm" onclick="window.bootEnter && window.bootEnter()" style="margin-top:4px">
-    <i class="fa-solid fa-rocket"></i> MASUK KE v3.0 ULTIMATE
+    <i class="fa-solid fa-rocket"></i> MASUK KE v3.2 ULTIMATE
   </button>
 </div>
 
@@ -984,7 +1100,7 @@ html:not(.dark) .ah-key { color: #be123c; }
         </svg>
         <div style="min-width:0">
           <div class="brand-title">BERKAH JAWA × ZODIAK PRO</div>
-          <div class="brand-sub">ULTIMATE v3.0 · 3D EARTH · ANTI-HACKER HUD · MUSIC PRO</div>
+          <div class="brand-sub">ULTIMATE v3.2 · PETA BUDAYA · RADAR WINDY · UNIVERSAL AI</div>
         </div>
       </div>
 
@@ -1021,7 +1137,7 @@ html:not(.dark) .ah-key { color: #be123c; }
 
   <footer id="pageFoot">
     <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:6px;align-items:center">
-      <div><strong style="color:var(--em)">BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
+      <div><strong style="color:var(--em)">BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center">
         <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i> My Profil</a>
         <a href="https://adikds-byte.github.io/Asmaul-Husna/" target="_blank" rel="noopener noreferrer" style="color:var(--em2)"><i class="fa-solid fa-star-and-crescent"></i> Asmaul Husna</a>
@@ -1072,7 +1188,7 @@ html:not(.dark) .ah-key { color: #be123c; }
       </div>
       <div>
         <div class="font-tech" style="font-size:.78rem;font-weight:900;letter-spacing:.06em">JARVIS JAWA AI</div>
-        <div class="font-mono" style="font-size:.58rem;color:#a5f3fc">Visual SVG · Wikipedia · Google · AI Sources</div>
+        <div class="font-mono" style="font-size:.58rem;color:#a5f3fc">Semua Topik · Foto Wikipedia · Cuaca · AI Links</div>
       </div>
     </div>
     <div style="display:flex;gap:5px">
@@ -1084,7 +1200,7 @@ html:not(.dark) .ah-key { color: #be123c; }
   <div class="chat-chips" id="chatChips"></div>
   <div class="chat-inp-row">
     <button class="tool-btn icon-only cy" id="chatMicBtn" onclick="startChatVoice()" title="Input Suara Bahasa Indonesia"><i class="fa-solid fa-microphone"></i></button>
-    <input id="chatInput" class="inp" style="padding:7px 11px;font-size:.78rem" placeholder="Tanya weton, tgl lahir (17 Agustus 1945), zodiak, jodoh…" onkeydown="if(event.key==='Enter')sendChat()">
+    <input id="chatInput" class="inp" style="padding:7px 11px;font-size:.78rem" placeholder="Tanya APA SAJA: sains, sejarah, rumus, cuaca, weton, zodiak, tokoh…" onkeydown="if(event.key==='Enter')sendChat()">
     <button class="btn btn-p btn-sm" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
   </div>
 </section>
@@ -1245,7 +1361,7 @@ html:not(.dark) .ah-key { color: #be123c; }
   <div class="ah-card" id="ahCard" data-sec-ok="1">
     <div class="ah-laser"></div>
     <i class="ah-br tl"></i><i class="ah-br tr"></i><i class="ah-br bl"></i><i class="ah-br br"></i>
-    <div class="ah-corner-tag"><span>SYS.SHIELD // v3.0</span><span id="ahLevelTag">TINGKAT: TINGGI</span></div>
+    <div class="ah-corner-tag"><span>SYS.SHIELD // v3.2</span><span id="ahLevelTag">TINGKAT: TINGGI</span></div>
 
     <div class="ah-emblem" aria-hidden="true">
       <div class="ah-shock"></div>
@@ -1276,7 +1392,7 @@ html:not(.dark) .ah-key { color: #be123c; }
     </div>
 
     <p class="ah-desc">
-      Perintah ini dicegah oleh lapisan perisai <b>Berkah Jawa × Zodiak Pro v3.0</b>.
+      Perintah ini dicegah oleh lapisan perisai <b>Berkah Jawa × Zodiak Pro v3.2</b>.
       Gunakan <code>Ctrl+K</code> untuk pencarian cepat. Data lokal Anda tetap aman.
     </p>
     <button class="btn btn-sm ah-close-btn" onclick="ahCloseAlert()">Tutup Peringatan (Esc)</button>
@@ -1300,7 +1416,7 @@ html:not(.dark) .ah-key { color: #be123c; }
 <script>
 "use strict";
 /* =====================================================================
-   BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE
+   BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE
    Single-File Cultural, Calendric, Zodiac, 3D Earth, Anti-Hacker HUD,
    Universal Music Pro (YT + FB + Local + URL + Gamelan) & 102 My Aplikasi
    Creator: Ir. Mohamad Hartadi (Adi) · Kudus, Central Java
@@ -1754,14 +1870,15 @@ const ARTIKEL = [
   {t:"Ngoko, Krama & Etika Relasi",c:"Bahasa",m:"4 mnt",body:["Bahasa Jawa memiliki tingkatan tutur ngoko (akrab), madya (menengah), krama (halus), dan krama inggil (penghormatan).","Memilih tingkat bahasa bukan sekadar tata kata, melainkan wujud kepekaan menghargai usia, posisi, dan hubungan antarmanusia."]}
 ];
 const PETA_BUDAYA = [
-  {name:"Kudus",x:288,y:210,bud:"Kota kretek & religi Menara Kudus; perpaduan akulturasi budaya Jawa–Islam (Masjid Al-Aqsha), ukir gebyok, dan tradisi Dandangan."},
-  {name:"Semarang",x:262,y:216,bud:"Kota pelabuhan pesisir bersejarah; Lawang Sewu, Kota Lama, budaya peranakan, dan kuliner legendaris."},
-  {name:"Surakarta (Solo)",x:284,y:244,bud:"Kasunanan & Mangkunegaran; batik halus, gamelan lembut, tari srimpi, dan tata busana klasik."},
-  {name:"Yogyakarta",x:274,y:258,bud:"Kasultanan & Pakualaman; wayang wong, batik kawung-parang, sekaten, serta filosofi Tugu–Merapi–Laut Selatan."},
-  {name:"Cirebon",x:172,y:198,bud:"Kesultanan Cirebon, batik megamendung, tari topeng, dan wayang cepak."},
-  {name:"Banyumas",x:225,y:238,bud:"Budaya ngapak yang lugas dan hangat; calung, ebeg, serta lengger."},
-  {name:"Surabaya",x:376,y:184,bud:"Budaya arek yang tegas dan egaliter; ludruk, tari remo, dan sejarah kepahlawanan."},
-  {name:"Banyuwangi",x:444,y:230,bud:"Budaya Osing di ujung timur Jawa; tari Gandrung, batik Gajah Oling, serta pesona alam Ijen dan pesisir selatan."}
+  {id:"cirebon",name:"Cirebon",prov:"Jawa Barat",lat:-6.7320,lon:108.5523,pasaran:"Legi",neptu:12,arah:"Timur Laut",tokoh:"Sunan Gunung Jati",seni:"Batik Mega Mendung, Tarling, Topeng Cirebon",kuliner:"Empal Gentong, Nasi Jamblang",bud:"Pusat akulturasi Sunda, Jawa, Islam, dan Tionghoa di pesisir utara; terkenal dengan Batik Mega Mendung, Keraton Kasepuhan, dan Tari Topeng."},
+  {id:"semarang",name:"Semarang",prov:"Jawa Tengah",lat:-6.9666,lon:110.4196,pasaran:"Pahing",neptu:13,arah:"Tengah Pesisir",tokoh:"Ki Ageng Pandanaran",seni:"Semarangan, Gambang Semarang, Dugderan",kuliner:"Lumpia Semarang, Tahu Gimbal",bud:"Kota pelabuhan bersejarah dengan Lawang Sewu, Kota Lama, Kelenteng Sam Poo Kong, serta tradisi Dugderan menjelang Ramadan."},
+  {id:"kudus",name:"Kudus",prov:"Jawa Tengah",lat:-6.8048,lon:110.8405,pasaran:"Kliwon",neptu:16,arah:"Utara Muria",tokoh:"Sunan Kudus & Sunan Muria",seni:"Ukir Gebyok, Tari Kretek, Dandangan",kuliner:"Soto Kudus, Lentog Tanjung",bud:"Kota santri & kretek di lereng Muria; Menara Kudus (Masjid Al-Aqsha) memadukan arsitektur Hindu-Jawa dan Islam, serta tradisi buka luwur."},
+  {id:"banyumas",name:"Banyumas",prov:"Jawa Tengah",lat:-7.5150,lon:109.2940,pasaran:"Wage",neptu:11,arah:"Barat Daya",tokoh:"Raden Joko Kahiman",seni:"Calung, Ebeg / Kuda Lumping, Lengger",kuliner:"Soto Sokaraja, Mendoan",bud:"Wilayah budaya Banyumasan (Ngapak) yang egaliter dan hangat; terkenal dengan Ebeg, Calung, dan filosofi cablaka."},
+  {id:"surakarta",name:"Surakarta (Solo)",prov:"Jawa Tengah",lat:-7.5755,lon:110.8243,pasaran:"Pon",neptu:12,arah:"Tengah",tokoh:"Pakubuwono & Mangkunegara I",seni:"Wayang Kulit Purwa, Tari Bedhaya, Karawitan",kuliner:"Nasi Liwet, Tengkleng, Serabi Solo",bud:"Pusat Kasunanan Surakarta & Praja Mangkunegaran; kiblat karawitan halus, batik sidomukti, dan tata upacara adat Mataram."},
+  {id:"yogyakarta",name:"Yogyakarta",prov:"DI Yogyakarta",lat:-7.7956,lon:110.3695,pasaran:"Kliwon",neptu:14,arah:"Selatan",tokoh:"Sultan Hamengkubuwono I & IX",seni:"Wayang Wong, Sekaten, Batik Kawung",kuliner:"Gudeg, Bakpia Pathok",bud:"Kasultanan & Pakualaman dengan sumbu filosofis Laut Selatan–Kraton–Tugu–Merapi, Grebeg Garebeg, dan pelestarian aksara Jawa."},
+  {id:"surabaya",name:"Surabaya",prov:"Jawa Timur",lat:-7.2575,lon:112.7521,pasaran:"Pahing",neptu:14,arah:"Timur",tokoh:"Raden Wijaya & Bung Tomo",seni:"Ludruk, Tari Remo, Kidungan",kuliner:"Rujak Cingur, Lontong Balap",bud:"Kota Pahlawan berkarakter Arek yang lugas, terbuka, dan dinamis; dikenal dengan Ludruk, Tari Remo, dan tradisi maritim Selat Madura."},
+  {id:"malang",name:"Malang",prov:"Jawa Timur",lat:-7.9666,lon:112.6326,pasaran:"Pon",neptu:13,arah:"Selatan Jatim",tokoh:"Ken Arok & Mpu Sindok",seni:"Wayang Topeng Malangan, Bantengan",kuliner:"Bakso Malang, Orem-Orem",bud:"Pewaris jejak Singhasari dan dataran tinggi Malang; terkenal dengan Wayang Topeng Malangan, Bantengan, dan kesenian rakyat."},
+  {id:"banyuwangi",name:"Banyuwangi",prov:"Jawa Timur",lat:-8.2192,lon:114.3691,pasaran:"Legi",neptu:13,arah:"Ujung Timur",tokoh:"Prabu Tawangalun & Sayu Wiwit",seni:"Tari Gandrung, Seblang, Barong Kemiren",kuliner:"Sego Tempong, Rujak Soto",bud:"Jantung budaya Osing di ujung timur Pulau Jawa; terkenal dengan Tari Gandrung Sewu, ritual Seblang, Batik Gajah Oling, dan lanskap Ijen."}
 ];
 const FAQ_DATA = [
   ["Apa itu weton dan bagaimana cara menghitungnya?","Weton adalah gabungan hari pekan (Minggu–Sabtu) dan pasaran Jawa (Legi, Pahing, Pon, Wage, Kliwon). Aplikasi ini menggunakan jangkar terverifikasi 1 Januari 1900 = Senin Pahing (uji silang: 17 Agustus 1945 = Jumat Legi, 24 Desember 2026 = Kamis Kliwon)."],
@@ -2168,6 +2285,7 @@ function renderActiveTab(){
   root.innerHTML = `<div class="sec on">${fn()}</div>`;
   const after = {
     dash: afterDash, calc: afterCalc, kalender: afterKalender,
+    budaya: () => { if (state.subBudaya === 'peta' && typeof initCultureMap === 'function') initCultureMap(); },
     security: () => { if (typeof secPaint === "function") secPaint(); }
   }[state.tab];
   if (after) after();
@@ -2189,10 +2307,10 @@ function renderDash(){
           <span class="badge b-rs"><i class="fa-solid fa-shield-halved"></i> ANTI-HACKER v3.0</span>
         </div>
         <h1 class="font-tech" style="font-size:clamp(1.5rem,3.5vw,2.35rem);font-weight:900;line-height:1.12;background:linear-gradient(92deg,#6ee7b7,#22d3ee 55%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent">
-          Berkah Jawa × Zodiak Pro v3.0
+          Berkah Jawa × Zodiak Pro v3.2
         </h1>
         <p style="font-size:.87rem;color:var(--txt2);line-height:1.68;max-width:58ch">
-          Edisi <b>Ultimate</b> lengkap: <b>Weton–Neptu–Zodiak–Shio</b>, kalender <b>Masehi–Hijriyah–Jawa–Wuku</b>, <b>3D Bumi Nyata</b>, <b>Perisai Anti-Hacker HUD</b>, <b>Play Musik Hybrid (YouTube, Facebook, Lokal &amp; Gamelan)</b>, <b>Programmer Animasi</b>, dan direktori <b>${MY_APPS.length || 102} My Aplikasi</b>.
+          Edisi <b>v3.2 Ultimate</b>: <b>Weton–Neptu–Zodiak–Shio</b>, kalender <b>Masehi–Hijriyah–Jawa–Wuku</b>, <b>Peta Budaya Bebas Watermark (Esri/OSM)</b>, <b>Radar Cuaca Windy × Pranata Mangsa</b>, <b>Chatbot Universal AI + Foto Wikipedia</b>, <b>3D Bumi Nyata</b>, <b>Anti-Hacker HUD</b>, <b>Play Musik Hybrid</b>, dan <b>${MY_APPS.length || 102} My Aplikasi</b>.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
           <button class="btn btn-p" onclick="switchTab('calc')"><i class="fa-solid fa-calculator"></i> Hitung Weton</button>
@@ -2266,7 +2384,7 @@ function renderDash(){
     </div>
   </div>
 
-  <div class="sec-head"><h2><i class="fa-solid fa-layer-group" style="color:var(--vi)"></i> Modul Utama v3.0</h2><div class="rule"></div></div>
+  <div class="sec-head"><h2><i class="fa-solid fa-layer-group" style="color:var(--vi)"></i> Modul Utama v3.2</h2><div class="rule"></div></div>
   <div class="grid g3">
     <div class="rcard r-epic" style="cursor:pointer" onclick="switchTab('calc')"><span class="rt">EPIC · CORE</span><h3 class="font-tech" style="margin:8px 0 4px;font-size:.94rem">Kalkulator Weton &amp; Zodiak</h3><p style="font-size:.78rem;color:var(--txt2);line-height:1.6">Hitung weton, neptu, wuku, pancasuda, pangarasan, tanggal Jawa, Hijriyah, Zodiak Barat, Shio, hingga laporan Word (.doc).</p></div>
     <div class="rcard r-legendary" style="cursor:pointer" onclick="toggleMusic()"><span class="rt">LEGENDARY · MEDIA</span><h3 class="font-tech" style="margin:8px 0 4px;font-size:.94rem">Play Musik Pro Hybrid</h3><p style="font-size:.78rem;color:var(--txt2);line-height:1.6">Putar YouTube, Facebook Video/Reel, URL langsung, file audio/video lokal (IndexedDB), &amp; 3 Gamelan Nusantara offline.</p></div>
@@ -2610,13 +2728,104 @@ function renderBudaya(){
   else if (f === "tokoh") body = `<div class="grid g4">${TOKOH.map(t => `<div class="card"><span class="badge b-cy">${esc(t.era)}</span><h3 class="font-tech" style="font-size:.9rem;margin:8px 0 4px">${esc(t.name)}</h3><p style="font-size:.76rem;color:var(--txt2);line-height:1.6">${esc(t.desc)}</p></div>`).join("")}</div>`;
   else if (f === "sejarah") body = `<div class="card"><div class="timeline">${SEJARAH.map(s => `<div class="tl-item"><span class="badge b-am">${esc(s.era)}</span><h3 class="font-tech" style="font-size:.95rem;margin:6px 0 4px">${esc(s.title)}</h3><p style="font-size:.8rem;color:var(--txt2);line-height:1.65">${esc(s.text)}</p></div>`).join("")}</div></div>`;
   else if (f === "kamus") body = `<div class="card"><input id="kamusQ" class="inp mb-3" placeholder="Cari kata Indonesia / Jawa (mis. makan, rumah, terima kasih)…" oninput="filterKamus(this.value)"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Indonesia</th><th>Jawa (Krama / Ngoko)</th><th>Contoh</th><th>Catatan</th></tr></thead><tbody id="kamusBody">${KAMUS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td style="color:var(--em)">${esc(r[1])}</td><td><i>${esc(r[2])}</i></td><td style="color:var(--txt2)">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div></div>`;
-  else if (f === "peta") body = `<div class="card"><h3 class="font-tech" style="font-size:.95rem;color:var(--cy);margin-bottom:8px">PETA SIMPUL BUDAYA JAWA (KLIK KOTA)</h3>
-    <svg viewBox="0 0 540 310" style="width:100%;max-height:360px;background:rgba(2,6,23,.45);border-radius:14px;border:1px solid var(--line)">
-      <path d="M55,198 Q130,170 220,188 T360,172 Q435,195 490,222 L470,256 Q370,275 260,268 T72,240 Z" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2"/>
-      ${PETA_BUDAYA.map((p,i)=>`<g style="cursor:pointer" onclick="openModal('📍 '+PETA_BUDAYA[${i}].name, '<p style=line-height:1.7;font-size:.86rem>'+esc(PETA_BUDAYA[${i}].bud)+'</p>')">
-        <circle cx="${p.x}" cy="${p.y}" r="14" fill="rgba(34,211,238,0.18)"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="#22d3ee" stroke="#04121a" stroke-width="1.5"/>
-        <text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="JetBrains Mono,monospace">${esc(p.name)}</text></g>`).join("")}
-    </svg></div>`;
+  else if (f === "peta") {
+    const cNow = currentClockInfo();
+    const lk = (typeof gmState !== "undefined" && gmState.layerKey) || "roadmap";
+    const pf = (typeof gmState !== "undefined" && gmState.pasFilter) || "ALL";
+    const sr = (typeof gmState === "undefined") ? true : !!gmState.showRoutes;
+    const wOv = (typeof gmState !== "undefined" && gmState.windyOverlay) || "rain";
+    const wLat = (typeof gmState !== "undefined" && gmState.windyLat) || -6.8048;
+    const wLon = (typeof gmState !== "undefined" && gmState.windyLon) || 110.8405;
+    const wLbl = (typeof gmState !== "undefined" && gmState.windyLabel) || "Kudus";
+    const wSrcInit = (typeof gmBuildWindyUrl === "function")
+      ? gmBuildWindyUrl(wLat, wLon, wOv, 7)
+      : `https://embed.windy.com/embed2.html?lat=${wLat.toFixed(4)}&lon=${wLon.toFixed(4)}&detailLat=${wLat.toFixed(4)}&detailLon=${wLon.toFixed(4)}&zoom=7&level=surface&overlay=${encodeURIComponent(wOv)}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+    body = `
+    <div class="card">
+      <div class="gm-weton-banner">
+        <div>
+          <span class="badge b-em"><i class="fa-solid fa-earth-asia"></i> PETA BUDAYA JAWA × WETON REALISTIS</span>
+          <strong class="font-mono" style="margin-left:8px;color:var(--txt)">Hari Ini: ${esc(cNow.w.weton)} (Neptu ${cNow.w.neptu}) · Pasaran ${esc(cNow.w.pasaran)}</strong>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-sm btn-cy" onclick="gmLocateUser()"><i class="fa-solid fa-location-crosshairs"></i> Lokasi Saya</button>
+          <button class="btn btn-sm btn-s" onclick="gmResetView()"><i class="fa-solid fa-rotate"></i> Reset Jawa</button>
+        </div>
+      </div>
+
+      <div class="gm-map-shell">
+        <div class="gm-top-bar">
+          <div class="gm-layer-pills" id="gmLayerPills">
+            <button class="gm-pill${lk==="roadmap"?" on":""}" data-layer="roadmap" onclick="gmSetLayer('roadmap')"><i class="fa-solid fa-map"></i> Peta Jalan</button>
+            <button class="gm-pill${lk==="satellite"?" on":""}" data-layer="satellite" onclick="gmSetLayer('satellite')"><i class="fa-solid fa-satellite"></i> Satelit</button>
+            <button class="gm-pill${lk==="terrain"?" on":""}" data-layer="terrain" onclick="gmSetLayer('terrain')"><i class="fa-solid fa-mountain-sun"></i> Topografi</button>
+            <button class="gm-pill${lk==="dark"?" on":""}" data-layer="dark" onclick="gmSetLayer('dark')"><i class="fa-solid fa-moon"></i> HUD Gelap</button>
+          </div>
+          <div class="flex gap-2 items-center flex-wrap">
+            <select id="gmPasFilter" class="inp" style="width:auto;padding:5px 9px;font-size:.68rem" onchange="gmRenderMarkers()">
+              <option value="ALL"${pf==="ALL"?" selected":""}>Semua Pasaran (5)</option>
+              <option value="Legi"${pf==="Legi"?" selected":""}>Legi (Timur)</option>
+              <option value="Pahing"${pf==="Pahing"?" selected":""}>Pahing (Selatan)</option>
+              <option value="Pon"${pf==="Pon"?" selected":""}>Pon (Barat)</option>
+              <option value="Wage"${pf==="Wage"?" selected":""}>Wage (Utara)</option>
+              <option value="Kliwon"${pf==="Kliwon"?" selected":""}>Kliwon (Pancer)</option>
+            </select>
+            <button class="btn btn-sm ${sr?"btn-cy":"btn-s"}" id="gmRouteBtn" onclick="gmToggleRoutes()"><i class="fa-solid fa-route"></i> Jalur Budaya${sr?" (ON)":""}</button>
+          </div>
+        </div>
+
+        <div class="gm-stage">
+          <div id="javaCultureMap"></div>
+          <div class="gm-hud-overlay">
+            <div class="gm-hud-chip" id="gmHudInfo">Klik pin kota pada peta untuk membedah Weton, Neptu &amp; warisan budaya.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gm-detail-grid">
+        <div class="sub-card" id="gmDetailCard"></div>
+        <div class="sub-card">
+          <div class="font-mono" style="font-size:.66rem;font-weight:800;color:var(--am);margin-bottom:8px"><i class="fa-solid fa-city"></i> DAFTAR SIMPUL KOTA (${PETA_BUDAYA.length})</div>
+          <div class="gm-city-list" id="gmCityList"></div>
+        </div>
+      </div>
+
+      <div class="windy-panel" id="windyPanelWrap">
+        <div class="windy-head">
+          <div>
+            <span class="badge b-cy"><i class="fa-solid fa-cloud-bolt"></i> RADAR CUACA WINDY × WETON × PRANATA MANGSA</span>
+            <h3 class="font-tech" style="font-size:.98rem;margin-top:6px" id="windyTitle">Radar Live &amp; Sinkronisasi Weton — ${esc(wLbl)}</h3>
+          </div>
+          <div class="gm-layer-pills" id="windyOverlayPills">
+            <button class="gm-pill${wOv==="rain"?" on":""}" data-ov="rain" onclick="gmSetWindyOverlay('rain')"><i class="fa-solid fa-cloud-rain"></i> Hujan</button>
+            <button class="gm-pill${wOv==="wind"?" on":""}" data-ov="wind" onclick="gmSetWindyOverlay('wind')"><i class="fa-solid fa-wind"></i> Angin</button>
+            <button class="gm-pill${wOv==="temp"?" on":""}" data-ov="temp" onclick="gmSetWindyOverlay('temp')"><i class="fa-solid fa-temperature-half"></i> Suhu</button>
+            <button class="gm-pill${wOv==="clouds"?" on":""}" data-ov="clouds" onclick="gmSetWindyOverlay('clouds')"><i class="fa-solid fa-cloud"></i> Awan</button>
+            <button class="gm-pill${wOv==="pressure"?" on":""}" data-ov="pressure" onclick="gmSetWindyOverlay('pressure')"><i class="fa-solid fa-gauge-high"></i> Tekanan</button>
+            <button class="gm-pill${wOv==="waves"?" on":""}" data-ov="waves" onclick="gmSetWindyOverlay('waves')"><i class="fa-solid fa-water"></i> Ombak</button>
+          </div>
+        </div>
+        <div class="windy-shell">
+          <iframe id="windyRadarFrame" class="windy-frame" data-sec-ok="1" src="${esc(wSrcInit)}" loading="lazy" allowfullscreen title="Radar Cuaca Windy Live" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center;justify-content:space-between">
+          <div class="font-mono" style="font-size:.63rem;color:var(--txt2)" id="windyCoordsLbl">Koordinat: ${wLat.toFixed(4)}, ${wLon.toFixed(4)} · Overlay Windy: ${esc(wOv.toUpperCase())}</div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-sm btn-em" onclick="gmRefreshWeather()"><i class="fa-solid fa-rotate"></i> Sinkron Cuaca Live</button>
+            <button class="btn btn-sm btn-cy" onclick="gmAskWeatherWeton()"><i class="fa-solid fa-robot"></i> Analisis AI Cuaca × Weton</button>
+            <a id="windyExtLink" class="btn btn-sm btn-s" href="https://www.windy.com/?${wLat.toFixed(4)},${wLon.toFixed(4)},8" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di Windy</a>
+          </div>
+        </div>
+        <div class="windy-kpi-grid" id="windyKpiGrid">
+          <div class="windy-kpi"><span>Suhu &amp; Kondisi</span><b id="wkTemp">Memuat…</b></div>
+          <div class="windy-kpi"><span>Kelembapan &amp; Hujan</span><b id="wkHum">—</b></div>
+          <div class="windy-kpi"><span>Angin Aktual</span><b id="wkWind">—</b></div>
+          <div class="windy-kpi"><span>Pranata Mangsa</span><b id="wkMangsa">—</b></div>
+        </div>
+        <div class="windy-synth" id="windyWetonSynth">Memuat sintesis cuaca aktual, arah angin, weton hari ini, dan pranata mangsa…</div>
+      </div>
+    </div>`;
+  }
   else if (f === "galeri") body = `<div class="grid g3"><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--am)">Gunungan (Kayon)</h4>${svgGunungan()}</div><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--cy)">Siklus Waktu Jawa</h4>${svgCalendarCycle()}</div><div class="card"><h4 class="font-tech" style="font-size:.86rem;margin-bottom:8px;color:var(--em)">Kiblat Papat Lima Pancer</h4>${svgKiblatCompass("Kliwon")}</div></div>`;
   else body = `<div class="grid g2">${ARTIKEL.map((a, idx) => `<div class="card" style="cursor:pointer" onclick="openArtModal(${idx})"><div style="display:flex;justify-content:space-between"><span class="badge b-cy">${esc(a.c)}</span><span class="font-mono" style="font-size:.66rem;color:var(--txt3)">${a.m} baca</span></div><h3 class="font-tech" style="font-size:.94rem;margin:8px 0 6px">${esc(a.t)}</h3><p style="font-size:.77rem;color:var(--txt2);line-height:1.6">${esc(a.body[0])}</p></div>`).join("")}</div>`;
   return `<div class="sec-head" style="margin-top:4px"><h2><i class="fa-solid fa-masks-theater" style="color:var(--vi)"></i> ENSIKLOPEDIA BUDAYA JAWA</h2><div class="rule"></div></div>
@@ -2665,8 +2874,8 @@ function renderArsip(){
     body = `<div class="card">${FAQ_DATA.map(([q,a],i)=>`<div class="faq-item"><button class="faq-q" onclick="this.nextElementSibling.style.maxHeight=this.nextElementSibling.style.maxHeight?'':'360px'"><span>${i+1}. ${esc(q)}</span><i class="fa-solid fa-plus" style="color:var(--cy)"></i></button><div class="faq-a"><p>${esc(a)}</p></div></div>`).join("")}</div>`;
   } else {
     body = `<div class="card" style="line-height:1.75;font-size:.84rem;color:var(--txt2)">
-      <h3 class="font-tech" style="font-size:1.05rem;color:var(--em);margin-bottom:8px">Tentang BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE</h3>
-      <p>Penggabungan penuh antara <b>Berkah Jawa × Zodiak Pro v2.2</b> dan sistem keamanan <b>Anti-Hacker HUD</b> dari <b>Asmaul Husna Pro v1.5</b>. Kini hadir dengan <b>102 My Aplikasi</b> (#1 My Profil, #2 Asmaul Husna), <b>Programmer Hologram &amp; My Profil Animation</b>, <b>Play Musik Pro Hybrid</b> (YouTube + Facebook Video/Reel + File Lokal Audio/Video IndexedDB + URL + Gamelan), dan <b>Floating Capsule Dock</b> hide/unhide.</p>
+      <h3 class="font-tech" style="font-size:1.05rem;color:var(--em);margin-bottom:8px">Tentang BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE</h3>
+      <p>Pembaruan penuh <b>v3.2 Ultimate</b> berbasis <b>v3.1 Peta Budaya Fixed</b>: migrasi peta budaya ke <b>Esri ArcGIS &amp; OpenStreetMap bebas watermark API REQUIRED</b> (dengan layer cadangan otomatis), integrasi <b>Radar Cuaca Windy Live × Open-Meteo × Pranata Mangsa</b>, serta upgrade <b>JARVIS JAWA AI Universal v3.2</b> (menjawab segala topik dengan Wikipedia live, foto Wikimedia, parser matematika aman, cuaca aktual, diagram SVG, dan 8 tautan lintas AI). Tetap lengkap dengan <b>Anti-Hacker HUD</b>, <b>102 My Aplikasi</b>, <b>Programmer Hologram</b>, dan <b>Play Musik Pro Hybrid</b>.</p>
       <p class="mt-2">Dikembangkan oleh <b style="color:var(--txt)">Ir. Mohamad Hartadi (Adi)</b> — Kudus, Jawa Tengah · Konsultan: <b style="color:var(--txt)">PT. Agrinas Palma Nusantara</b>.</p>
       <div class="disclaimer">Seluruh hitungan weton, primbon, shio, dan zodiak ditujukan untuk pelestarian budaya dan refleksi hiburan — bukan sains prediksi atau pengganti ikhtiar, akal sehat, doa, maupun saran profesional medis/hukum/finansial.</div></div>`;
   }
@@ -2693,9 +2902,9 @@ function wrapWordDoc(title, bodyHtml){
     .note{border:1px dashed #64748b;background:#f8fafc;padding:10px;margin-top:16px;font-size:9.5pt;color:#334155}
     .sig{margin-top:28px;text-align:right;font-size:10pt}
   </style></head><body><h1>${esc(title)}</h1>
-  <p><b>BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE</b> | Dicetak: ${esc(c.masehiStr)} ${esc(c.timeStr)} WIB | ${esc(c.hijriText)}</p>${bodyHtml}
+  <p><b>BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE</b> | Dicetak: ${esc(c.masehiStr)} ${esc(c.timeStr)} WIB | ${esc(c.hijriText)}</p>${bodyHtml}
   <div class="note"><b>Penafian:</b> Laporan ini menyajikan informasi tradisi budaya Jawa (weton, neptu, wuku, primbon), kalender Hijriyah, Zodiak Barat, dan Shio untuk tujuan edukasi &amp; pelestarian budaya — bukan ramalan ilmiah mutlak.</div>
-  <div class="sig">Dokumen otomatis oleh<br><br><b>BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE</b><br>Ir. Mohamad Hartadi (Adi) · Kudus, Jawa Tengah</div></body></html>`;
+  <div class="sig">Dokumen otomatis oleh<br><br><b>BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE</b><br>Ir. Mohamad Hartadi (Adi) · Kudus, Jawa Tengah</div></body></html>`;
 }
 function exportWordSingle(){
   if (!state.lastCalc) { const c = currentClockInfo(); state.lastCalc = { name:"", w:c.w, jv:c.jv, wk:c.wk, hj:c.hj, ps:pancasudaOf(c.w), zd:c.zd, sh:shioOf(c.y,c.m,c.d) }; }
@@ -2728,12 +2937,12 @@ function exportWordPair(){
   toast("Laporan Kecocokan Word (.doc) diunduh", "ok");
 }
 function exportBackup(fmt){
-  const data = { app:"Berkah Jawa x Zodiak Pro v3.0 Ultimate", exported:new Date().toISOString(), favs:state.favs, hist:state.hist };
+  const data = { app:"Berkah Jawa x Zodiak Pro v3.2 Ultimate", exported:new Date().toISOString(), favs:state.favs, hist:state.hist };
   if (fmt==="json") downloadBlob(JSON.stringify(data,null,2), "berkah_jawa_v3_backup.json", "application/json");
   else if (fmt==="csv") {
     const rows = [["Tipe","Label/Judul"]].concat(state.favs.map(f=>["Favorit",f.title]), state.hist.map(h=>["Riwayat",h.label]));
     downloadBlob(rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"), "berkah_jawa_v3_backup.csv", "text/csv");
-  } else downloadBlob(`BERKAH JAWA × ZODIAK PRO v3.0 BACKUP\nFavorit:\n${state.favs.map(f=>"- "+f.title).join("\n")}\n\nRiwayat:\n${state.hist.map(h=>"- "+h.label).join("\n")}`, "berkah_jawa_v3_backup.txt", "text/plain");
+  } else downloadBlob(`BERKAH JAWA × ZODIAK PRO v3.2 BACKUP\nFavorit:\n${state.favs.map(f=>"- "+f.title).join("\n")}\n\nRiwayat:\n${state.hist.map(h=>"- "+h.label).join("\n")}`, "berkah_jawa_v3_backup.txt", "text/plain");
   toast("Cadangan " + fmt.toUpperCase() + " diunduh", "ok");
 }
 function importBackup(file){
@@ -2750,13 +2959,27 @@ function importBackup(file){
   rd.readAsText(file);
 }
 
-/* ---------- 11. CHATBOT JARVIS JAWA AI ---------- */
-const CHAT_CHIPS = ["Weton hari ini","17 Agustus 1945","Jumat Kliwon","Zodiak Libra","Cocokkan 12 Mei 1995 dan 22 Agustus 1997","Cara hitung Pegat–Pesthi","Kalender Jawa & Hijriyah","Filosofi Memayu Hayuning Bawana"];
+/* ---------- 11. CHATBOT JARVIS JAWA AI v3.2 (HYBRID UNIVERSAL AI + FOTO WIKIPEDIA + CUACA) ---------- */
+const CHAT_CHIPS = [
+  "Weton hari ini",
+  "Cuaca Kudus & weton",
+  "17 Agustus 1945",
+  "Cocokkan 12 Mei 1995 dan 22 Agustus 1997",
+  "Black hole itu apa?",
+  "Teori relativitas Einstein",
+  "Cara kerja panel surya",
+  "125 * 48 + 250",
+  "Jumat Kliwon",
+  "Zodiak Libra"
+];
+
 function sourceLinksHtml(query){
   const q = encodeURIComponent(query);
   const links = [
-    ["Wikipedia", `https://id.wikipedia.org/wiki/Special:Search?search=${q}`, "#e2e8f0", "rgba(100,116,139,.35)", "fa-brands fa-wikipedia-w"],
-    ["Google", `https://www.google.com/search?q=${q}`, "#7dd3fc", "rgba(56,189,248,.4)", "fa-brands fa-google"],
+    ["Wikipedia ID", `https://id.wikipedia.org/wiki/Special:Search?search=${q}`, "#e2e8f0", "rgba(100,116,139,.4)", "fa-brands fa-wikipedia-w"],
+    ["Wikipedia EN", `https://en.wikipedia.org/wiki/Special:Search?search=${q}`, "#cbd5e1", "rgba(148,163,184,.4)", "fa-solid fa-book"],
+    ["Google", `https://www.google.com/search?q=${q}`, "#7dd3fc", "rgba(56,189,248,.45)", "fa-brands fa-google"],
+    ["Gambar", `https://www.google.com/search?tbm=isch&q=${q}`, "#f9a8d4", "rgba(244,114,182,.45)", "fa-regular fa-image"],
     ["Gemini", `https://gemini.google.com/app`, "#6ee7b7", "rgba(16,185,129,.45)", "fa-solid fa-wand-magic-sparkles"],
     ["ChatGPT", `https://chatgpt.com/?q=${q}`, "#a7f3d0", "rgba(52,211,153,.45)", "fa-solid fa-comment-dots"],
     ["Perplexity", `https://www.perplexity.ai/search?q=${q}`, "#c4b5fd", "rgba(139,92,246,.45)", "fa-solid fa-magnifying-glass-chart"],
@@ -2764,6 +2987,7 @@ function sourceLinksHtml(query){
   ];
   return `<div class="ai-src-grid">${links.map(([lbl,url,col,bd,ico])=>`<a class="link-src" href="${url}" target="_blank" rel="noopener noreferrer" style="color:${col};border-color:${bd};background:rgba(15,23,42,.6)"><i class="${ico}"></i>${lbl}</a>`).join("")}</div>`;
 }
+
 function parseDatesFromText(txt){
   const found = [];
   for (const m of txt.matchAll(/\b(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})\b/g)) found.push([+m[1], +m[2]-1, +m[3]]);
@@ -2772,9 +2996,92 @@ function parseDatesFromText(txt){
   for (const m of txt.matchAll(/\b(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|aug|sep|okt|nov|des)\s+(\d{4})\b/gi)) { const mi = mMap[m[2].toLowerCase()]; if (mi != null) found.push([+m[3], mi, +m[1]]); }
   return found.filter(([y,m,d]) => validDateParts(y,m,d));
 }
+
+function safeEvalMath(expr){
+  const s = String(expr || "").replace(/×/g,"*").replace(/÷/g,"/").replace(/,/g,".").replace(/\s+/g,"");
+  if (!/^[\d+\-*/().^]+$/.test(s) || s.length > 80 || !/\d/.test(s)) return null;
+  let i = 0;
+  const peek = () => s[i];
+  function parseNum(){ const st = i; while (/[\d.]/.test(s[i] || "")) i++; const v = parseFloat(s.slice(st, i)); return Number.isFinite(v) ? v : NaN; }
+  function parsePow(){ let v = parseAtom(); if (peek() === "^") { i++; v = Math.pow(v, parseUnary()); } return v; }
+  function parseUnary(){ if (peek() === "-") { i++; return -parseUnary(); } if (peek() === "+") { i++; return parseUnary(); } return parsePow(); }
+  function parseAtom(){ if (peek() === "(") { i++; const v = parseExpr(); if (peek() !== ")") return NaN; i++; return v; } return parseNum(); }
+  function parseTerm(){ let v = parseUnary(); while (peek() === "*" || peek() === "/") { const op = s[i++]; const r = parseUnary(); v = op === "*" ? v * r : (r === 0 ? NaN : v / r); } return v; }
+  function parseExpr(){ let v = parseTerm(); while (peek() === "+" || peek() === "-") { const op = s[i++]; const r = parseTerm(); v = op === "+" ? v + r : v - r; } return v; }
+  const res = parseExpr();
+  return (i === s.length && Number.isFinite(res)) ? res : null;
+}
+
+function svgConceptVisual(topic, categoryLabel, accent1, accent2, points){
+  const gid = "cgBg_" + Math.floor(Math.random() * 1e6);
+  const words = (String(topic || "Konsep").replace(/[^a-zA-Z0-9\u00C0-\u024F\s-]/g, " ").trim().split(/\s+/).filter(w => w.length > 2).slice(0, 4));
+  const labels = [words[0] || "Definisi", words[1] || "Konsep", words[2] || "Konteks", words[3] || "Aplikasi"];
+  const coords = [[86,52],[314,52],[86,138],[314,138]];
+  return `<svg viewBox="0 0 400 190" style="width:100%;height:auto">
+    <defs>
+      <radialGradient id="${gid}" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="${accent1}" stop-opacity=".26"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="190" rx="8" fill="#040d1d"/>
+    <circle cx="200" cy="95" r="78" fill="url(#${gid})"/>
+    ${coords.map(([x,y]) => `<line x1="200" y1="95" x2="${x}" y2="${y}" stroke="${accent2}" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 4"/>`).join("")}
+    <circle cx="200" cy="95" r="38" fill="#07192f" stroke="${accent1}" stroke-width="2.2"/>
+    <text x="200" y="90" text-anchor="middle" fill="${accent1}" font-size="8.5" font-weight="800" font-family="JetBrains Mono,monospace">${esc(categoryLabel.toUpperCase().slice(0,14))}</text>
+    <text x="200" y="104" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="800" font-family="Inter,sans-serif">${esc((topic || "").slice(0,16))}</text>
+    ${coords.map(([x,y], idx) => `
+      <rect x="${x-54}" y="${y-18}" width="108" height="36" rx="8" fill="rgba(15,23,42,.92)" stroke="${idx%2?accent1:accent2}" stroke-width="1.3"/>
+      <text x="${x}" y="${y-2}" text-anchor="middle" fill="#94a3b8" font-size="7" font-family="JetBrains Mono,monospace">ASPEK ${idx+1}</text>
+      <text x="${x}" y="${y+11}" text-anchor="middle" fill="#f1f5f9" font-size="8.8" font-weight="700" font-family="Inter,sans-serif">${esc(labels[idx].slice(0,15))}</text>
+    `).join("")}
+    <text x="200" y="178" text-anchor="middle" fill="#64748b" font-size="7.2" font-family="JetBrains Mono,monospace">${esc((points && points.length ? points.length + " poin ringkasan • " : "") + "Diagram Peta Konsep Visual")}</text>
+  </svg>`;
+}
+
+function cleanWikiTopic(raw){
+  return String(raw || "")
+    .replace(/\b(apa itu|jelaskan|ceritakan|bagaimana|siapa|mengapa|kenapa|tolong|tentang|definisi|pengertian|cara kerja|contoh|sebutkan|dong|ya|kah)\b/gi, " ")
+    .replace(/[?!.,]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim() || String(raw || "").trim();
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs){
+  const ctrl = ("AbortController" in window) ? new AbortController() : null;
+  const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 8000) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally {
+    if (tid) clearTimeout(tid);
+  }
+}
+
+async function fetchWikiSummary(query, lang){
+  const q = encodeURIComponent(query);
+  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=3&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=5&pithumbsize=640&inprop=url&format=json&origin=*`;
+  const data = await fetchJsonWithTimeout(url, 8000);
+  const pages = data?.query?.pages ? Object.values(data.query.pages).sort((a,b) => (a.index || 99) - (b.index || 99)) : [];
+  if (!pages.length) return null;
+  const best = pages.find(p => p.extract && p.extract.trim().length > 40) || pages[0];
+  const imgRaw = best.thumbnail?.source ? safeHttpUrl(best.thumbnail.source) : "";
+  const urlRaw = safeHttpUrl(best.fullurl);
+  return {
+    title: best.title,
+    extract: (best.extract || "").trim(),
+    url: urlRaw !== "#" ? urlRaw : "",
+    img: imgRaw !== "#" ? imgRaw : "",
+    related: pages.slice(1).map(p => p.title).filter(Boolean),
+    lang: lang.toUpperCase()
+  };
+}
+
 function generateAiAnswer(raw){
   const q = raw.toLowerCase().trim(), dates = parseDatesFromText(raw);
-  const base = (c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ) => ({c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ});
+  const base = (c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ,imgUrl,imgCap,directUrl) => ({c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ,imgUrl:imgUrl||"",imgCap:imgCap||"",directUrl:directUrl||""});
+
   if (dates.length >= 2) {
     const [y1,m1,d1]=dates[0], [y2,m2,d2]=dates[1], r=compatibilityOf(y1,m1,d1,y2,m2,d2);
     return base("#f472b6","#22d3ee","COMPATIBILITY AI",`Kecocokan ${r.wA.weton} × ${r.wB.weton} (${r.j8.name})`,["Parse 2 Tanggal","Hitung Neptu","Modulo 8 & 5","Sinergi Zodiak"],
@@ -2787,7 +3094,19 @@ function generateAiAnswer(raw){
       [`Weton: <b>${w.weton}</b> (Neptu ${w.neptuDay} + ${w.neptuPasaran} = <b>${w.neptu}</b>, ${rarityOf(w.neptu)[0]})`,`Kalender Jawa: <b>${jv.day} ${jv.month} ${jv.year} ${jv.yearName}</b> · Wuku <b>${wk.name}</b>`,`Hijriyah: <b>${hj.day} ${hj.month} ${hj.year} H</b> (${hj.source})`,`Zodiak: <b>${zd.glyph} ${zd.name}</b> (${zd.elem}) · Shio: <b>${sh.name} ${sh.elem}</b>`],
       `Dalam tradisi Jawa, ${w.weton} berada pada Pancasuda <b>${ps.pancasuda}</b> (${ps.pancasudaDesc}) dan Pangarasan <b>${ps.pangarasan}</b> (${ps.pangarasanDesc}). Dari sudut pandang Zodiak Barat, <b>${zd.name}</b> menekankan karakter ${zd.traits.join(", ").toLowerCase()}.`,svgNeptuBar(w,false)+svgKiblatCompass(w.pasaran),`Perpaduan ini selaras di bidang ${HARI_TRAIT[w.dow].work.join(", ")} maupun ${zd.career}`,`Tanggal ${d} ${MONTHS[m]} ${y} menyimpan kekayaan penanda waktu Jawa, Hijriyah, Zodiak, dan Shio sekaligus — jadikan refleksi diri positif.`,`weton ${w.weton} neptu ${w.neptu} zodiak ${zd.name}`);
   }
-  if (q.includes("hari ini") || q.includes("sekarang") || q.includes("today")) {
+  const mathMatch = !dates.length && /^[=\s]*(?:hitung|berapa)?\s*([\d\s+\-*/().^×÷,]+)[=\?\s]*$/i.exec(raw);
+  if (mathMatch && /[+\-*/^×÷]/.test(mathMatch[1])) {
+    const val = safeEvalMath(mathMatch[1]);
+    if (val != null) {
+      const disp = Number.isInteger(val) ? val.toLocaleString("id-ID") : val.toLocaleString("id-ID", { maximumFractionDigits: 6 });
+      const barPct = Math.min(100, Math.max(8, Math.abs(val) > 0 ? Math.log10(Math.abs(val) + 1) * 22 : 8));
+      const svgM = `<svg viewBox="0 0 360 100" style="width:100%"><rect width="360" height="100" rx="8" fill="#040d1d"/><text x="16" y="26" fill="#67e8f9" font-size="10" font-family="JetBrains Mono,monospace">EKSPRESI: ${esc(mathMatch[1].trim())}</text><text x="16" y="60" fill="#fde68a" font-size="24" font-weight="900" font-family="Orbitron,sans-serif">= ${esc(disp)}</text><rect x="16" y="74" width="328" height="10" rx="5" fill="#1e293b"/><rect x="16" y="74" width="${(barPct*3.28).toFixed(1)}" height="10" rx="5" fill="#34d399"/></svg>`;
+      return base("#fbbf24","#34d399","MATH ENGINE AI",`Hasil Perhitungan: ${disp}`,["Validasi Ekspresi","Parser Aman","Format Angka","Visual Skala"],
+        [`Ekspresi: <b>${esc(mathMatch[1].trim())}</b>`,`Hasil eksak/dibulatkan: <b>${esc(disp)}</b>`,`Jenis bilangan: <b>${Number.isInteger(val)?"Bilangan Bulat":"Desimal"}</b>`],
+        `Dihitung secara lokal menggunakan parser aritmetika aman (mendukung tanda kurung, pangkat <code>^</code>, kali, bagi, tambah, kurang).`,svgM,"Gunakan tanda kurung untuk memastikan prioritas operasi pada rumus bertingkat.",`Nilai akhir dari ekspresi tersebut adalah <b>${esc(disp)}</b>.`,mathMatch[1].trim());
+    }
+  }
+  if (/hari ini|sekarang|today/.test(q) && !/cuaca|hujan|windy|angin|suhu|pranata mangsa/.test(q)) {
     const c=currentClockInfo(), ps=pancasudaOf(c.w);
     return base("#22d3ee","#fbbf24","LIVE TODAY AI",`Hari Ini: ${c.w.weton} · ${c.zd.name} · ${c.hijriText}`,["Baca Jam WIB","Konversi Jawa","Konversi Hijriyah","Peta Arah"],
       [`Masehi: <b>${c.masehiStr}</b> (${c.timeStr} WIB)`,`Weton: <b>${c.w.weton}</b> · Neptu <b>${c.w.neptu}</b> (${c.w.neptuDay}+${c.w.neptuPasaran})`,`Jawa: <b>${c.jv.day} ${c.jv.month} ${c.jv.year} ${c.jv.yearName}</b> · Wuku <b>${c.wk.name}</b>`,`Hijriyah: <b>${c.hijriText}</b> · Zodiak: <b>${c.zd.glyph} ${c.zd.name}</b>`],
@@ -2806,44 +3125,102 @@ function generateAiAnswer(raw){
       [`Elemen: <b>${z.elem}</b> · Modalitas: <b>${z.modal}</b> · Planet: <b>${z.planet}</b>`,`Karakter Utama: <b>${z.traits.join(", ")}</b>`,`Batu Lahir: <b>${z.stone}</b> · Warna: <b>${z.colors.join(", ")}</b>`,`Angka Populer: <b>${z.nums.join(", ")}</b> · Selaras: <b>${z.compat.join(", ")}</b>`],
       `${z.desc} Dalam karier: ${z.career} Dalam asmara: ${z.love}`,svgZodiacRadar(z),z.tip,`Gunakan karakter ${z.name} secara konstruktif sebagai refleksi gaya komunikasi dan kolaborasi.`,`zodiak ${z.name} sifat karier asmara`);
   }
-  if (/pegat|pesthi|jodoh|cocok|neptu/.test(q)) {
+  if (/pegat|pesthi|jodoh|cocok|neptu/.test(q) && q.length < 48) {
     const sample = compatibilityOf(1995,4,12,1997,7,22);
     return base("#fbbf24","#fb7185","PRIMBON AI","Rumus Neptu & Kecocokan Pegat–Pesthi (÷ 8)",["Jumlah Neptu A+B","Bagi 8 Ambil Sisa","Petakan 8 Kategori","Tafsir Bijak"],
       ["<b>Pegat (1):</b> Ujian komunikasi &amp; perbedaan prinsip","<b>Ratu (2) / Jodoh (3) / Tinari (5) / Pesthi (8/0):</b> Harmonis, serasi, lapang rezeki","<b>Topo (4):</b> Perlu tirakat/perjuangan awal","<b>Padu (6) / Sujanan (7):</b> Pengingat sabar &amp; saling percaya"],
       "Nilai Neptu Hari (Minggu 5, Senin 4, Selasa 3, Rabu 7, Kamis 8, Jumat 6, Sabtu 9) dijumlahkan dengan Pasaran (Legi 5, Pahing 7, Pon 6, Wage 4, Kliwon 8). Anda dapat mengetik dua tanggal lahir sekaligus di chat ini.",svgCompatRing(sample),"Hasil primbon bukan vonis mutlak; gunakan untuk memahami area yang perlu dirawat bersama pasangan.","Rumah tangga langgeng ditopang oleh saling mengerti, kejujuran, kerja sama, dan doa.","hitungan weton jodoh pegat ratu jodoh topo tinari padu sujanan pesthi");
   }
-  if (/kalender|hijri|windu|wuku|sura|pasaran/.test(q)) {
+  if (/kalender jawa|hijri|windu|wuku|sura|pasaran/.test(q)) {
     return base("#10b981","#a78bfa","CALENDRIC AI","Sistem Kalender Jawa, Wuku & Hijriyah",["Saptawara (7)","Pancawara (5)","Selapan (35)","Windu & Hijriyah"],
       ["<b>Selapan:</b> 7 hari × 5 pasaran = 35 hari unik","<b>Wuku (Pawukon):</b> 30 wuku × 7 hari = 210 hari","<b>Windu:</b> 8 tahun Jawa (Alip, Ehe, Jimawal, Je, Dal, Be, Wawu, Jimakir)","<b>Hijriyah:</b> Bisa berbeda ±1 hari antara hisab Kemenag/KHGT &amp; rukyat PBNU"],
       "Sultan Agung dari Mataram menyelaraskan kalender Saka dengan peredaran bulan Hijriyah pada abad ke-17. Di menu <b>08 Arsip &amp; Laporan → Pengaturan</b>, Anda dapat menyetel Koreksi Hijriyah (-1 / 0 / +1 hari).",svgCalendarCycle()+svgKiblatCompass("Legi"),"Gunakan tab 05 Kalender untuk memeriksa tanggal Masehi, Pasaran, Jawa, Wuku, dan Hijriyah sekaligus.","Penanggalan Nusantara memadukan siklus matahari, bulan, dan tradisi pasar 5 harian secara harmonis.","kalender jawa windu wuku hijriyah sultan agung");
   }
-  if (/filosofi|memayu|wayang|batik|urip|semar|budaya/.test(q)) {
+  if (/memayu|wayang|batik|urip iku|semar/.test(q)) {
     return base("#fbbf24","#10b981","CULTURE AI","Filosofi Luhur & Warisan Budaya Jawa",["Akar Kosmologi","Seni & Simbol","UNESCO Heritage","Etika Hidup"],
       ["<b>Memayu Hayuning Bawana:</b> Memperindah dunia dengan kebaikan &amp; kelestarian","<b>Urip Iku Urup:</b> Hidup itu menyala — memberi manfaat bagi sesama","<b>Wayang Kulit (UNESCO 2003)</b> &amp; <b>Batik (UNESCO 2009)</b>","<b>Tepa Selira:</b> Empati dan menghargai perasaan sesama"],
-      "Gunungan (Kayon) dalam wayang kulit melambangkan pohon kehidupan, keseimbangan alam, dan perjalanan manusia dari lahir hingga kembali kepada Sang Pencipta.",svgGunungan(),"Jelajahi tab 07 Budaya Jawa untuk Kamus Ngoko–Krama, Peta Budaya interaktif, Tokoh, dan Sejarah lengkap.","Budaya Jawa menuntun keseimbangan lahir–batin serta harmoni manusia, alam, dan Tuhan.",raw);
+      "Gunungan (Kayon) dalam wayang kulit melambangkan pohon kehidupan, keseimbangan alam, dan perjalanan manusia dari lahir hingga kembali kepada Sang Pencipta.",svgGunungan(),"Jelajahi tab 07 Budaya Jawa untuk Kamus Ngoko–Krama, Peta Budaya, Radar Windy, Tokoh, dan Sejarah lengkap.","Budaya Jawa menuntun keseimbangan lahir–batin serta harmoni manusia, alam, dan Tuhan.",raw);
   }
-  const c = currentClockInfo();
-  return base("#22d3ee","#10b981","JARVIS JAWA AI",`Panduan Interaktif untuk: "${raw.slice(0,48)}${raw.length>48?"…":""}"`,["Analisis Topik","Referensi Lintas Tradisi","Visual SVG","Tautan Sumber"],
-    ["Ketik <b>tanggal lahir</b> (mis. <i>17 Agustus 1945</i>) untuk cek Weton, Neptu, Jawa, Hijriyah, Zodiak &amp; Shio.","Ketik <b>2 tanggal lahir</b> untuk cek Kecocokan Pegat–Pesthi × Zodiak otomatis.","Tanyakan nama weton (<i>Jumat Kliwon</i>), zodiak (<i>Libra</i>), pasaran, kalender, atau filosofi Jawa.",`Info cepat hari ini: <b>${c.w.weton} (Neptu ${c.w.neptu})</b> · <b>${c.hijriText}</b> · <b>${c.zd.name}</b>`],
-    "Saya asisten budaya lokal berbasis pengetahuan terstruktur (offline-first). Setiap jawaban dilengkapi infografis SVG visual, suara TTS bahasa Indonesia, serta tautan langsung menuju Wikipedia, Google, Gemini, ChatGPT, Perplexity, dan Claude.",svgCalendarCycle(),"Coba klik tombol saran di bawah kotak chat atau tekan tombol mikrofon untuk bertanya lewat suara.","Semakin tepat kata kunci atau tanggal yang dimasukkan, semakin rinci visual dan analisis yang disajikan.",raw);
+  return null;
 }
+
+async function generateUniversalAiAnswer(raw){
+  const localHit = generateAiAnswer(raw);
+  if (localHit) return localHit;
+  const q = raw.toLowerCase();
+  const base = (c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ,imgUrl,imgCap,directUrl) => ({c1,c2,badge,title,wf,pts,prose,svg,saran,kes,srcQ,imgUrl:imgUrl||"",imgCap:imgCap||"",directUrl:directUrl||""});
+
+  if (/cuaca|hujan|windy|angin|suhu|pranata mangsa/.test(q)) {
+    const cNow = currentClockInfo(), pm = pranataMangsaOf(cNow.m, cNow.d);
+    const city = PETA_BUDAYA.find(p => q.includes(p.name.toLowerCase().replace(" (solo)",""))) || PETA_BUDAYA.find(p => p.id === gmState.selectedId) || PETA_BUDAYA[2];
+    const arahPas = PASARAN[cNow.w.pasIdx].arahK;
+    try {
+      const wx = await fetchLiveWeather(city.lat, city.lon);
+      return base("#22d3ee","#34d399","WINDY × WETON AI",`Cuaca Live ${city.name} × ${cNow.w.weton}`,["Open-Meteo Live","Pranata Mangsa","Pasaran & Arah","Rekomendasi"],
+        [`Lokasi: <b>${esc(city.name)}</b> (${city.lat.toFixed(2)}°, ${city.lon.toFixed(2)}°)`,`Cuaca Aktual: <b>${esc(wx.cond)}, ${wx.temp}°C</b> · Kelembapan <b>${wx.hum}%</b> · Hujan <b>${wx.rain} mm</b>`,`Angin: <b>${wx.windSpd} km/j dari ${esc(wx.windDir)}</b> · Arah Pasaran <b>${esc(cNow.w.pasaran)}: ${esc(arahPas)}</b>`,`Mangsa Jawa: <b>${esc(pm.name)}</b> — ${esc(pm.sifat)}`],
+        `Berdasarkan data aktual Open-Meteo disandingkan dengan budaya Jawa, hari ini <b>${esc(cNow.w.weton)} (Neptu ${cNow.w.neptu})</b> berada dalam <b>${esc(pm.name)}</b>. Anda dapat memantau pergerakan awan dan hujan langsung di panel <b>Radar Cuaca Windy</b> pada Tab 07 Budaya Jawa → Peta Budaya.`,
+        svgKiblatCompass(cNow.w.pasaran),
+        "Selalu dahulukan informasi cuaca nyata dari Windy & BMKG untuk keselamatan perjalanan maupun acara luar ruang.",
+        `Cuaca ${city.name} saat ini ${wx.cond} (${wx.temp}°C) — selaraskan persiapan dengan karakter hari ${cNow.w.weton}.`,
+        `cuaca ${city.name} bmkg windy`,
+        "",
+        "",
+        `https://www.windy.com/?${city.lat.toFixed(4)},${city.lon.toFixed(4)},8`);
+    } catch(e) {}
+  }
+
+  const topic = cleanWikiTopic(raw);
+  try {
+    let wiki = await fetchWikiSummary(topic, "id");
+    if (!wiki || !wiki.extract) {
+      const enHit = await fetchWikiSummary(topic, "en");
+      if (enHit && enHit.extract) wiki = enHit;
+    }
+    if (wiki && wiki.extract) {
+      const sentences = wiki.extract.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+      const pts = sentences.slice(0, 4).map(s => esc(s));
+      const relNote = wiki.related.length ? ` Topik terkait: ${wiki.related.join(", ")}.` : "";
+      return base("#38bdf8","#a78bfa",`UNIVERSAL AI · WIKI ${wiki.lang}`,wiki.title,["Pahami Pertanyaan","Cari Wikipedia Live","Ambil Foto Visual","Rangkum & Sumber"],
+        pts.length ? pts : [esc(wiki.extract.slice(0, 260))],
+        `${esc(wiki.extract)}${esc(relNote)}`,
+        svgConceptVisual(wiki.title, `Wiki ${wiki.lang}`, "#38bdf8", "#a78bfa", pts),
+        "Klik tombol Gambar untuk melihat foto referensi tambahan, atau lanjutkan riset mendalam lewat tautan Gemini, ChatGPT, Perplexity, dan Claude di bawah.",
+        `Ringkasan faktual "${esc(wiki.title)}" berhasil diambil langsung dari Wikipedia (${wiki.lang}) beserta visual pendukung dan tautan lintas sumber.`,
+        topic,
+        wiki.img,
+        wiki.img ? `Foto visual Wikimedia Commons: ${wiki.title}` : "",
+        wiki.url);
+    }
+  } catch(e) {}
+
+  return base("#22d3ee","#f472b6","UNIVERSAL AI ASSISTANT",`Pembahasan Topik: "${topic.slice(0,48)}${topic.length>48?"…":""}"`,["Analisis Kata Kunci","Peta Konsep SVG","Rekomendasi Sumber","Lanjut ke AI Lain"],
+    [`Topik terdeteksi: <b>${esc(topic)}</b>`,`Aplikasi ini berjalan lokal; saat pencarian Wikipedia tidak menemukan entri persis (atau sedang offline), peta konsep visual tetap dibuat otomatis.`,`Klik <b>Google</b> atau <b>Gambar</b> untuk dokumentasi foto &amp; artikel terbaru.`,`Klik <b>Gemini / ChatGPT / Perplexity / Claude</b> untuk tanya-jawab mendalam berbasis LLM online.`],
+    `Untuk topik di luar basis data budaya lokal seperti <b>${esc(topic)}</b>, diagram peta konsep di bawah membantu memetakan empat sudut bahasan utama: definisi inti, prinsip/konsep, konteks terkait, dan penerapan praktis.`,
+    svgConceptVisual(topic, "TOPIK UMUM", "#22d3ee", "#f472b6", [topic]),
+    "Coba gunakan kata kunci lebih spesifik (mis. nama tokoh, teori sains, alat, peristiwa, atau tempat) agar Wikipedia menampilkan artikel dan foto asli otomatis.",
+    `Seluruh sumber lintas platform (Wikipedia ID/EN, Google, Google Gambar, Gemini, ChatGPT, Perplexity, Claude) siap dibuka sekali klik untuk "${esc(topic)}".`,
+    raw);
+}
+
 const _aiMsgCache = {};
 function copyAiMsg(id){ const t = _aiMsgCache[id]; if (t) copyText(t); }
 function speakAiMsg(id){ const t = _aiMsgCache[id]; if (t) speakId(t.slice(0,520)); }
 function renderAiCardHtml(d, msgId){
   const cid = "ai_" + String(msgId) + "_" + Math.floor(Math.random()*9999);
   _aiMsgCache[cid] = `${d.title}\n- ${d.pts.map(p=>p.replace(/<[^>]+>/g,"")).join("\n- ")}\n${d.prose.replace(/<[^>]+>/g,"")}\nSaran: ${d.saran}\nKesimpulan: ${d.kes.replace(/<[^>]+>/g,"")}`;
+  const photoBlock = (d.imgUrl && d.imgUrl !== "#") ? `<div class="ai-photo-wrap"><img class="ai-photo-img" src="${esc(d.imgUrl)}" alt="${esc(d.title)}" loading="lazy" onerror="this.parentElement.remove()"><div class="ai-photo-cap"><i class="fa-solid fa-image"></i> ${esc(d.imgCap || d.title)}</div></div>` : "";
+  const directBtn = (d.directUrl && d.directUrl !== "#") ? `<a class="ai-act" href="${esc(d.directUrl)}" target="_blank" rel="noopener noreferrer" style="text-align:center;color:#67e8f9;border-color:rgba(34,211,238,.5)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Sumber Utama</a>` : "";
   return `<div class="ai-card" style="--c1:${d.c1};--c2:${d.c2}"><div class="ai-in">
     <div class="ai-head"><span class="ai-badge">${esc(d.badge)}</span><span class="ai-live">VISUAL READY</span></div>
     <div class="ai-title">${esc(d.title)}</div>
-    <div class="ai-k">Workflow</div><div class="ai-wf">${d.wf.map(s=>`<span>${s}</span>`).join("")}</div>
+    <div class="ai-k">Workflow</div><div class="ai-wf">${d.wf.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
     <div class="ai-k">Poin-Poin Penting</div><ul class="ai-ul">${d.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
     <div class="ai-k">Risalah &amp; Penjelasan</div><div class="ai-prose">${d.prose}</div>
-    <div class="ai-k">Gambar Visual Penjelasan</div><div class="ai-vbox">${d.svg}</div>
+    <div class="ai-k">Gambar Visual Penjelasan</div><div class="ai-vbox">${photoBlock}${d.svg}</div>
     <div class="ai-k">Saran</div><div class="ai-saran">${d.saran}</div>
     <div class="ai-k">Kesimpulan</div><div class="ai-kes">${d.kes}</div>
     <div class="ai-k">Sumber &amp; AI Lainnya</div>${sourceLinksHtml(d.srcQ)}
-    <div class="ai-acts"><button class="ai-act" onclick="copyAiMsg('${cid}')"><i class="fa-solid fa-copy"></i> Salin</button><button class="ai-act" onclick="speakAiMsg('${cid}')"><i class="fa-solid fa-volume-high"></i> Baca Suara</button></div>
+    <div class="ai-acts"><button class="ai-act" onclick="copyAiMsg('${cid}')"><i class="fa-solid fa-copy"></i> Salin</button><button class="ai-act" onclick="speakAiMsg('${cid}')"><i class="fa-solid fa-volume-high"></i> Baca Suara</button>${directBtn}</div>
   </div></div>`;
 }
 function speakId(t){
@@ -2859,16 +3236,30 @@ function toggleChat(forceOpen){
 }
 function initChatWelcome(){
   $("#chatChips").innerHTML = CHAT_CHIPS.map((c,i)=>`<button class="chat-chip" onclick="askPreset(CHAT_CHIPS[${i}])">${esc(c)}</button>`).join("");
-  const w = generateAiAnswer("Weton hari ini"); w.title = "Selamat Datang di JARVIS JAWA AI";
+  const w = generateAiAnswer("Weton hari ini");
+  w.title = "Selamat Datang di JARVIS JAWA AI v3.2 Universal";
   $("#chatMsgs").innerHTML = renderAiCardHtml(w, "init");
 }
 function clearChat(){ state.chatHist = []; Store.set("bj_chat", []); initChatWelcome(); toast("Riwayat chat dibersihkan"); }
 function askPreset(txt){ toggleChat(true); $("#chatInput").value = txt; sendChat(); }
-function sendChat(){
+async function sendChat(){
   const inp = $("#chatInput"), txt = (inp.value || "").trim(); if (!txt) return; inp.value = "";
   const box = $("#chatMsgs"); const uDiv = document.createElement("div"); uDiv.className = "msg-u"; uDiv.textContent = txt; box.appendChild(uDiv);
-  const typing = document.createElement("div"); typing.className = "font-mono"; typing.style.cssText = "font-size:.68rem;color:#67e8f9;padding:4px 8px"; typing.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyusun analisis &amp; diagram SVG…`; box.appendChild(typing); box.scrollTop = box.scrollHeight;
-  setTimeout(() => { typing.remove(); const wrap = document.createElement("div"); wrap.innerHTML = renderAiCardHtml(generateAiAnswer(txt), Date.now()); box.appendChild(wrap); state.chatHist.push({ q: txt, t: Date.now() }); state.chatHist = state.chatHist.slice(-30); Store.set("bj_chat", state.chatHist); box.scrollTop = box.scrollHeight; }, 380);
+  const typing = document.createElement("div"); typing.className = "font-mono"; typing.style.cssText = "font-size:.68rem;color:#67e8f9;padding:4px 8px";
+  typing.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mencari pengetahuan, foto visual &amp; menyusun diagram SVG…`;
+  box.appendChild(typing); box.scrollTop = box.scrollHeight;
+  try {
+    const ans = await generateUniversalAiAnswer(txt);
+    typing.remove();
+    const wrap = document.createElement("div");
+    wrap.innerHTML = renderAiCardHtml(ans, Date.now());
+    box.appendChild(wrap);
+    state.chatHist.push({ q: txt, t: Date.now() }); state.chatHist = state.chatHist.slice(-30); Store.set("bj_chat", state.chatHist);
+    box.scrollTop = box.scrollHeight;
+  } catch (err) {
+    typing.remove();
+    toast("Gagal memuat jawaban: " + (err?.message || "coba ulangi"), "warn");
+  }
 }
 function startChatVoice(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { toast("Browser tidak mendukung input suara","warn"); return; }
@@ -2907,7 +3298,7 @@ function triggerVoiceCmd(){
 /* ---------- 13. HELP SYSTEM MODAL ---------- */
 function openHelp(startTab="cepat"){
   const tabs = [["cepat","Panduan Cepat"],["rumus","Rumus & Metode"],["shortcut","Pintasan Keyboard"],["faq","FAQ"],["etika","Etika & Penafian"]];
-  openModal(`<i class="fa-solid fa-circle-question" style="color:var(--em)"></i> HELP SYSTEM — PANDUAN v3.0`, `<div class="subtabs" id="helpTabs">${tabs.map(([k,l])=>`<button class="stb${k===startTab?" on":""}" onclick="renderHelpTab('${k}')">${l}</button>`).join("")}</div><div id="helpTabBody"></div>`);
+  openModal(`<i class="fa-solid fa-circle-question" style="color:var(--em)"></i> HELP SYSTEM — PANDUAN v3.2`, `<div class="subtabs" id="helpTabs">${tabs.map(([k,l])=>`<button class="stb${k===startTab?" on":""}" onclick="renderHelpTab('${k}')">${l}</button>`).join("")}</div><div id="helpTabBody"></div>`);
   renderHelpTab(startTab);
 }
 function renderHelpTab(k){
@@ -3787,7 +4178,7 @@ setInterval(() => {
 })();
 
 /* ---------- 16. ANIMATED ANTI-HACKER HUD (MERGED FROM ASMAUL HUSNA v1.5) ---------- */
-const SEC_ALLOW = ["youtube.com","youtube-nocookie.com","ytimg.com","googlevideo.com","facebook.com","fb.watch","google.com","gstatic.com","wikipedia.org","wikimedia.org","githubusercontent.com","unpkg.com","cdn.tailwindcss.com","cdnjs.cloudflare.com","noembed.com","fonts.googleapis.com","fonts.gstatic.com"];
+const SEC_ALLOW = ["youtube.com","youtube-nocookie.com","ytimg.com","googlevideo.com","facebook.com","fb.watch","google.com","gstatic.com","wikipedia.org","wikimedia.org","githubusercontent.com","unpkg.com","cdn.tailwindcss.com","cdnjs.cloudflare.com","cdn.jsdelivr.net","noembed.com","fonts.googleapis.com","fonts.gstatic.com","windy.com","embed.windy.com","open-meteo.com","arcgisonline.com","openstreetmap.org","opentopomap.org","duckduckgo.com","copilot.microsoft.com"];
 const SEC_CFG_DEF = { blockShortcuts:true, blockContext:true, blockCopy:true, blockDrag:true, detectDevtools:true, soundAlert:true };
 const SEC_CFG_LABELS = {
   blockShortcuts:"Blokir Shortcut Inspeksi", blockContext:"Blokir Klik Kanan",
@@ -4044,7 +4435,7 @@ function renderSecurity(){
   </section>`;
 }
 function secCopyReport(){
-  const lines = ["LAPORAN ANTI-HACKER HUD · BERKAH JAWA × ZODIAK PRO v3.0", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", "Total Diblokir: " + secState.totalBlocked, ""];
+  const lines = ["LAPORAN ANTI-HACKER HUD · BERKAH JAWA × ZODIAK PRO v3.2", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", "Total Diblokir: " + secState.totalBlocked, ""];
   secState.report.forEach(r => lines.push((r.ok?"[AMAN] ":"[PERIKSA] ") + r.label + " — " + r.detail));
   copyText(lines.join("\n"));
 }
@@ -4092,7 +4483,8 @@ function secBindAntiHacker(){
   }, true);
   document.addEventListener("contextmenu", e => {
     if (!secState.cfg.blockContext) return;
-    const t = e.target; if (["INPUT","TEXTAREA","SELECT"].includes(t?.tagName) || t?.isContentEditable) return;
+    const t = e.target;
+    if (["INPUT","TEXTAREA","SELECT"].includes(t?.tagName) || t?.isContentEditable || (t instanceof Element && (t.closest("#javaCultureMap") || t.closest("#windyPanelWrap")))) return;
     e.preventDefault(); ahTriggerAlert("KLIK KANAN","Menu Konteks Dinonaktifkan","MED");
   }, true);
   ["copy","cut"].forEach(ev => document.addEventListener(ev, e => {
@@ -4103,6 +4495,7 @@ function secBindAntiHacker(){
   document.addEventListener("dragstart", e => {
     if (!secState.cfg.blockDrag) return;
     const el = e.target;
+    if (el instanceof Element && (el.closest("#javaCultureMap") || el.closest("#windyPanelWrap"))) return;
     if (el instanceof Element && (["IMG","SVG","CANVAS"].includes(el.tagName) || el.closest(".dial-wrap,.walkerHolo"))) {
       e.preventDefault(); ahTriggerAlert("SERET ELEMEN","Unduh Aset Visual Dicegah","LOW");
     }
@@ -4120,7 +4513,7 @@ function secStart(){
     const obs = new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(node => {
       if (!(node instanceof Element)) return;
       if (node.dataset && node.dataset.secOk) return;
-      if (node.closest && (node.closest("#mpYtWrap") || node.closest("#mpFbWrap") || node.closest("#secLockOv") || node.closest("#ahShieldOv"))) return;
+      if (node.closest && (node.closest("#mpYtWrap") || node.closest("#mpFbWrap") || node.closest("#windyPanelWrap") || node.closest("#secLockOv") || node.closest("#ahShieldOv"))) return;
       const tag = node.tagName;
       if (tag === "SCRIPT") { if (node.src && secHostOk(node.src)) return; secBlock(node, "Skrip"); }
       else if (tag === "IFRAME") { if (node.src && secHostOk(node.src)) return; secBlock(node, "Iframe"); }
@@ -4130,8 +4523,8 @@ function secStart(){
   } catch(e) {}
   ahApplyBodyClass(); secBindAntiHacker();
   try {
-    console.log("%c⚠ BERHENTI! PERISAI ANTI-HACKER v3.0 AKTIF", "color:#fb7185;font-size:20px;font-weight:900;");
-    console.log("%cJangan menempelkan skrip tak dikenal di konsol ini. — Berkah Jawa × Zodiak Pro v3.0", "color:#67e8f9;font-size:12px;");
+    console.log("%c⚠ BERHENTI! PERISAI ANTI-HACKER v3.2 AKTIF", "color:#fb7185;font-size:20px;font-weight:900;");
+    console.log("%cJangan menempelkan skrip tak dikenal di konsol ini. — Berkah Jawa × Zodiak Pro v3.2", "color:#67e8f9;font-size:12px;");
   } catch(e) {}
   ["pointerdown","keydown","touchstart"].forEach(ev => window.addEventListener(ev, () => { secState.lastAct = Date.now(); }, { passive:true }));
   if (secState.idle) clearInterval(secState.idle);
@@ -4147,7 +4540,7 @@ function secStart(){
     }
   }, 2500);
   secScan(false);
-  secLog("Perisai anti-hacker v3.0 aktif", "info");
+  secLog("Perisai anti-hacker v3.2 aktif", "info");
 }
 
 /* ---------- 17. GLOBAL SEARCH ---------- */
@@ -4247,7 +4640,7 @@ function runBootSequence(){
     [22, "Memuat Ephemeris Jawa & Jangkar 1900-01-01…"],
     [48, "Membangun Bola Bumi 3D Satelit & Lapisan Awan…"],
     [74, "Mengaktifkan Perisai Anti-Hacker HUD & Play Musik Pro…"],
-    [100, "BERKAH JAWA × ZODIAK PRO v3.0 ULTIMATE Siap!"]
+    [100, "BERKAH JAWA × ZODIAK PRO v3.2 ULTIMATE Siap!"]
   ];
   let i = 0;
   const iv = setInterval(() => {
@@ -4275,6 +4668,547 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- 9B. INTERACTIVE REALISTIC CULTURAL MAP ENGINE (v3.2 BEBAS WATERMARK + FALLBACK) ---------- */
+const gmState = {
+  map: null,
+  container: null,
+  baseLayer: null,
+  refLayer: null,
+  layerKey: "roadmap",
+  pasFilter: "ALL",
+  markersLayer: null,
+  routeLayer: null,
+  userLayer: null,
+  markerMap: {},
+  showRoutes: true,
+  selectedId: "kudus",
+  resizeObs: null,
+  tileErrShown: false,
+  windyOverlay: "rain",
+  windyLat: -6.8048,
+  windyLon: 110.8405,
+  windyLabel: "Kudus",
+  lastWeather: null
+};
+const PAS_HEX = { Legi:"#34d399", Pahing:"#fb923c", Pon:"#f472b6", Wage:"#38bdf8", Kliwon:"#c4b5fd" };
+const GM_ROUTE_NORTH = ["cirebon","semarang","kudus","surabaya","banyuwangi"];
+const GM_ROUTE_SOUTH = ["cirebon","banyumas","yogyakarta","surakarta","malang","banyuwangi"];
+
+function gmTileConfig(key){
+  if (key === "satellite") {
+    return {
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      opts: { maxZoom: 19, zIndex: 200, attribution: "Tiles &copy; Esri World Imagery" },
+      refUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      refOpts: { maxZoom: 19, opacity: 0.9, zIndex: 205 },
+      fallbackUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      fallbackOpts: { maxZoom: 19, zIndex: 200, attribution: "Tiles &copy; Esri World Street Map" },
+      label: "Citra Satelit (Esri + Label)"
+    };
+  }
+  if (key === "terrain") {
+    return {
+      url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+      opts: { subdomains: "abc", maxZoom: 17, zIndex: 200, attribution: "&copy; OpenStreetMap, SRTM | &copy; OpenTopoMap" },
+      fallbackUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      fallbackOpts: { maxZoom: 19, zIndex: 200, attribution: "Tiles &copy; Esri World Topo Map" },
+      label: "Topografi (OpenTopoMap / Esri)"
+    };
+  }
+  if (key === "dark") {
+    return {
+      url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      opts: { maxNativeZoom: 16, maxZoom: 19, zIndex: 200, attribution: "Tiles &copy; Esri Dark Gray Canvas" },
+      refUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      refOpts: { maxNativeZoom: 16, maxZoom: 19, opacity: 0.95, zIndex: 205 },
+      fallbackUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      fallbackOpts: { maxZoom: 19, zIndex: 200, className: "gm-tile-hud-dark", attribution: "Tiles &copy; Esri (HUD Gelap)" },
+      label: "HUD Gelap (Esri Dark Gray — Bebas Watermark)"
+    };
+  }
+  return {
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    opts: { maxZoom: 19, zIndex: 200, attribution: "Tiles &copy; Esri World Street Map" },
+    fallbackUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    fallbackOpts: { maxZoom: 19, zIndex: 200, attribution: "&copy; OpenStreetMap contributors" },
+    label: "Peta Jalan (Esri Street — Bebas Watermark)"
+  };
+}
+
+function gmFilteredCities(){
+  const sel = $("#gmPasFilter");
+  if (sel) gmState.pasFilter = sel.value || "ALL";
+  const f = gmState.pasFilter || "ALL";
+  return f === "ALL" ? PETA_BUDAYA : PETA_BUDAYA.filter(p => p.pasaran === f);
+}
+
+function gmSyncControls(){
+  $$("#gmLayerPills .gm-pill").forEach(b => b.classList.toggle("on", b.dataset.layer === gmState.layerKey));
+  $$("#windyOverlayPills .gm-pill").forEach(b => b.classList.toggle("on", b.dataset.ov === gmState.windyOverlay));
+  const btn = $("#gmRouteBtn");
+  if (btn) {
+    btn.classList.toggle("btn-cy", gmState.showRoutes);
+    btn.classList.toggle("btn-s", !gmState.showRoutes);
+    btn.innerHTML = `<i class="fa-solid fa-route"></i> Jalur Budaya${gmState.showRoutes ? " (ON)" : ""}`;
+  }
+}
+
+function gmUpdateHud(html){
+  const hud = $("#gmHudInfo");
+  if (hud) hud.innerHTML = html;
+}
+
+function gmCleanupMap(){
+  if (gmState.resizeObs) { try { gmState.resizeObs.disconnect(); } catch(e) {} gmState.resizeObs = null; }
+  if (gmState.map) { try { gmState.map.remove(); } catch(e) {} gmState.map = null; }
+  gmState.baseLayer = gmState.refLayer = gmState.routeLayer = gmState.markersLayer = gmState.userLayer = null;
+  gmState.markerMap = {};
+  gmState.container = null;
+}
+
+function gmApplyBaseLayer(){
+  if (!gmState.map || !window.L) return;
+  const cfg = gmTileConfig(gmState.layerKey);
+  if (gmState.baseLayer) { try { gmState.map.removeLayer(gmState.baseLayer); } catch(e) {} gmState.baseLayer = null; }
+  if (gmState.refLayer) { try { gmState.map.removeLayer(gmState.refLayer); } catch(e) {} gmState.refLayer = null; }
+  gmState.tileErrShown = false;
+  let switchedFallback = false;
+  const mainLayer = L.tileLayer(cfg.url, cfg.opts).addTo(gmState.map);
+  gmState.baseLayer = mainLayer;
+  if (cfg.refUrl) {
+    gmState.refLayer = L.tileLayer(cfg.refUrl, cfg.refOpts || {}).addTo(gmState.map);
+  }
+  mainLayer.on("tileerror", () => {
+    if (!switchedFallback && cfg.fallbackUrl) {
+      switchedFallback = true;
+      try { gmState.map.removeLayer(mainLayer); } catch(e) {}
+      if (gmState.refLayer) { try { gmState.map.removeLayer(gmState.refLayer); } catch(e) {} gmState.refLayer = null; }
+      gmState.baseLayer = L.tileLayer(cfg.fallbackUrl, cfg.fallbackOpts || {}).addTo(gmState.map);
+      toast("Beralih otomatis ke layer cadangan agar peta tetap jernih.", "info");
+    } else if (!gmState.tileErrShown) {
+      gmState.tileErrShown = true;
+      toast("Sebagian tile peta gagal dimuat. Periksa koneksi internet.", "warn");
+    }
+  });
+}
+
+function gmAskCity(id){
+  const p = PETA_BUDAYA.find(x => x.id === id);
+  if (p) askPreset(`Ceritakan budaya Jawa dan filosofi weton pasaran ${p.pasaran} di ${p.name}`);
+}
+
+function gmSetLayer(key){
+  gmState.layerKey = ["roadmap","satellite","terrain","dark"].includes(key) ? key : "roadmap";
+  gmSyncControls();
+  if (!gmState.map || !window.L) {
+    toast("Ganti layer peta memerlukan koneksi online Leaflet.", "warn");
+    return;
+  }
+  gmApplyBaseLayer();
+  const cfg = gmTileConfig(gmState.layerKey);
+  gmUpdateHud(`<i class="fa-solid fa-layer-group" style="color:#67e8f9"></i> Layer: <b>${esc(cfg.label)}</b>`);
+  toast("Layer peta: " + cfg.label);
+}
+
+function gmToggleRoutes(){
+  gmState.showRoutes = !gmState.showRoutes;
+  gmSyncControls();
+  if (gmState.map && window.L) gmRenderRoutes();
+  else {
+    const host = $("#javaCultureMap");
+    if (host) gmRenderOfflineSvg(host);
+  }
+}
+
+function gmRenderRoutes(){
+  if (!gmState.map || !gmState.routeLayer || !window.L) return;
+  gmState.routeLayer.clearLayers();
+  if (!gmState.showRoutes) return;
+  const cities = gmFilteredCities();
+  const north = GM_ROUTE_NORTH.map(id => cities.find(p => p.id === id)).filter(Boolean).map(p => [p.lat, p.lon]);
+  const south = GM_ROUTE_SOUTH.map(id => cities.find(p => p.id === id)).filter(Boolean).map(p => [p.lat, p.lon]);
+  if (north.length > 1) {
+    L.polyline(north, { color: "#22d3ee", weight: 3, opacity: .82, dashArray: "7 7" }).addTo(gmState.routeLayer);
+  }
+  if (south.length > 1) {
+    L.polyline(south, { color: "#fbbf24", weight: 2.5, opacity: .76, dashArray: "4 6" }).addTo(gmState.routeLayer);
+  }
+}
+
+function gmRenderCityList(cities){
+  const listEl = $("#gmCityList");
+  if (!listEl) return;
+  const items = cities || gmFilteredCities();
+  if (!items.length) {
+    listEl.innerHTML = `<div style="font-size:.75rem;color:var(--txt3);padding:6px">Tidak ada kota cocok dengan filter.</div>`;
+    return;
+  }
+  listEl.innerHTML = items.map(p => {
+    const col = PAS_HEX[p.pasaran] || "#22d3ee";
+    const active = p.id === gmState.selectedId;
+    return `<button class="gm-city-btn${active?" on":""}" onclick="gmSelectCity('${esc(p.id)}', true)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <strong style="font-size:.78rem">${esc(p.name)}</strong>
+        <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.72)">${esc(p.pasaran)} · ${p.neptu}</span>
+      </div>
+      <span class="font-mono" style="font-size:.6rem;color:var(--txt2)">${esc(p.prov)} · ${esc(p.arah)}</span>
+    </button>`;
+  }).join("");
+}
+
+function gmRenderDetail(city){
+  const card = $("#gmDetailCard");
+  if (!card) return;
+  const p = city || PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+  const cNow = currentClockInfo();
+  const matchToday = cNow.w.pasaran === p.pasaran;
+  const col = PAS_HEX[p.pasaran] || "#22d3ee";
+  const qWiki = encodeURIComponent(p.name.replace(/\s*\(.*?\)/g, ""));
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+      <div>
+        <span class="badge" style="color:${col};border-color:${col};background:rgba(2,6,23,.75)">SIMPUL BUDAYA · ${esc(p.prov.toUpperCase())}</span>
+        <h3 class="font-tech" style="font-size:1.05rem;margin-top:6px"><i class="fa-solid fa-location-dot" style="color:${col}"></i> ${esc(p.name)}</h3>
+      </div>
+      <div style="text-align:right">
+        <span class="badge ${matchToday?"b-em":"b-cy"}">${matchToday?"SELARAS WETON HARI INI ✓":"PASARAN "+esc(p.pasaran.toUpperCase())}</span>
+        <div class="font-mono" style="font-size:.62rem;color:var(--txt3);margin-top:3px">Neptu Acuan: ${p.neptu} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</div>
+      </div>
+    </div>
+    <p style="font-size:.8rem;color:var(--txt2);line-height:1.65;margin-top:8px">${esc(p.bud)}</p>
+    <dl class="kv" style="margin-top:10px;font-size:.76rem">
+      <dt>Tokoh / Jejak</dt><dd>${esc(p.tokoh)}</dd>
+      <dt>Seni &amp; Tradisi</dt><dd>${esc(p.seni)}</dd>
+      <dt>Kuliner Khas</dt><dd>${esc(p.kuliner)}</dd>
+      <dt>Arah Simbolik</dt><dd>${esc(p.arah)}</dd>
+    </dl>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn btn-sm btn-cy" onclick="gmAskCity('${esc(p.id)}')"><i class="fa-solid fa-robot"></i> Tanya AI Visual</button>
+      <a class="btn btn-sm btn-s" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
+      <a class="btn btn-sm btn-s" href="https://id.wikipedia.org/wiki/${qWiki}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-wikipedia-w"></i> Wikipedia</a>
+    </div>`;
+  gmUpdateHud(`<strong style="color:${col}">${esc(p.name)}</strong> · ${esc(p.pasaran)} (Neptu ${p.neptu})<br><span style="color:#94a3b8">${esc(p.prov)} · ${p.lat.toFixed(2)}°, ${p.lon.toFixed(2)}°</span>`);
+}
+
+function gmHighlightActiveMarker(){
+  Object.entries(gmState.markerMap).forEach(([cid, m]) => {
+    const dot = m.getElement()?.querySelector(".gm-pin-dot");
+    if (dot) dot.classList.toggle("active", cid === gmState.selectedId);
+  });
+}
+
+function gmRenderOfflineSvg(host){
+  const cities = gmFilteredCities();
+  const minLon = 105.5, maxLon = 115.2, minLat = -8.9, maxLat = -5.7;
+  const W = 900, H = 420;
+  const px = lon => ((lon - minLon) / (maxLon - minLon)) * (W - 80) + 40;
+  const py = lat => ((maxLat - lat) / (maxLat - minLat)) * (H - 80) + 40;
+  const javaPoly = [
+    [105.9,-6.1],[106.8,-6.0],[107.6,-6.2],[108.5,-6.7],[109.6,-6.9],[110.4,-6.9],[110.9,-6.5],
+    [111.5,-6.7],[112.7,-7.1],[113.2,-7.7],[114.4,-7.7],[114.5,-8.6],[113.4,-8.4],[112.4,-8.4],
+    [111.1,-8.3],[110.1,-8.0],[109.0,-7.8],[108.0,-7.8],[106.6,-7.4],[105.6,-6.8]
+  ].map(([lo, la]) => `${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(" ");
+  const linePts = arr => arr.map(id => cities.find(c => c.id === id)).filter(Boolean).map(c => `${px(c.lon).toFixed(1)},${py(c.lat).toFixed(1)}`).join(" ");
+  const northPts = linePts(GM_ROUTE_NORTH), southPts = linePts(GM_ROUTE_SOUTH);
+
+  host.innerHTML = `
+    <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0f2942,#050d1a);padding:12px">
+      <div class="font-mono" style="font-size:.66rem;color:#fde68a;margin-bottom:6px">
+        <i class="fa-solid fa-wifi"></i> Mode Peta SVG Offline (Leaflet tidak termuat / tanpa internet)
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:calc(100% - 26px)">
+        <polygon points="${javaPoly}" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round"/>
+        ${gmState.showRoutes && northPts ? `<polyline points="${northPts}" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="7 6"/>` : ""}
+        ${gmState.showRoutes && southPts ? `<polyline points="${southPts}" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 6"/>` : ""}
+        ${cities.map(c => {
+          const x = px(c.lon), y = py(c.lat), col = PAS_HEX[c.pasaran] || "#22d3ee", act = c.id === gmState.selectedId;
+          return `<g style="cursor:pointer" onclick="gmSelectCity('${esc(c.id)}', true)">
+            ${act ? `<circle cx="${x}" cy="${y}" r="18" fill="${col}" opacity="0.28"/>` : ""}
+            <circle cx="${x}" cy="${y}" r="${act ? 11 : 8.5}" fill="${col}" stroke="#fff" stroke-width="2"/>
+            <text x="${x}" y="${y + 3.5}" text-anchor="middle" fill="#04121a" font-size="9.5" font-weight="900" font-family="JetBrains Mono,monospace">${c.neptu}</text>
+            <text x="${x}" y="${y - 14}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">${esc(c.name.replace(" (Solo)", ""))}</text>
+          </g>`;
+        }).join("")}
+      </svg>
+    </div>`;
+}
+
+function gmSelectCity(id, pan){
+  const p = PETA_BUDAYA.find(x => x.id === id);
+  if (!p) return;
+  gmState.selectedId = id;
+  gmRenderCityList(gmFilteredCities());
+  gmRenderDetail(p);
+  gmUpdateWindy(p.lat, p.lon, p.name, 8, false);
+  const host = $("#javaCultureMap");
+  if (!gmState.map || !window.L) {
+    if (host) gmRenderOfflineSvg(host);
+    return;
+  }
+  gmHighlightActiveMarker();
+  const mk = gmState.markerMap[id];
+  if (pan) {
+    gmState.map.flyTo([p.lat, p.lon], Math.max(gmState.map.getZoom(), 9), { duration: .65 });
+    setTimeout(() => mk?.openPopup(), 560);
+  } else {
+    mk?.openPopup();
+  }
+}
+
+function gmResetView(){
+  if (gmState.map && window.L) {
+    gmState.map.flyToBounds([[-8.6, 108.0], [-6.3, 114.7]], { padding: [34, 34], maxZoom: 8, duration: .65 });
+    gmUpdateHud(`<i class="fa-solid fa-earth-asia" style="color:#34d399"></i> Tampilan direset ke koridor budaya Pulau Jawa.`);
+    gmUpdateWindy(-7.45, 110.5, "Koridor Pulau Jawa", 6, false);
+  } else {
+    const host = $("#javaCultureMap");
+    if (host) gmRenderOfflineSvg(host);
+  }
+}
+
+function gmLocateUser(){
+  if (!navigator.geolocation) { toast("Geolocation tidak didukung browser.", "warn"); return; }
+  toast("Mendeteksi lokasi Anda…");
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+    const rad = Math.PI / 180;
+    const distKm = c => {
+      const dLat = (c.lat - lat) * rad, dLon = (c.lon - lon) * rad;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat * rad) * Math.cos(c.lat * rad) * Math.sin(dLon / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+    const nearest = PETA_BUDAYA.slice().sort((a, b) => distKm(a) - distKm(b))[0];
+    const km = distKm(nearest).toFixed(1);
+    if (gmState.map && window.L) {
+      if (gmState.userLayer) gmState.userLayer.clearLayers();
+      else gmState.userLayer = L.layerGroup().addTo(gmState.map);
+      L.circle([lat, lon], { radius: Math.min(accuracy || 300, 5000), color: "#34d399", fillOpacity: .14 }).addTo(gmState.userLayer);
+      L.circleMarker([lat, lon], { radius: 8, color: "#fff", weight: 2, fillColor: "#22d3ee", fillOpacity: .95 })
+        .addTo(gmState.userLayer)
+        .bindPopup(`<b>Lokasi Anda</b><br>Simpul budaya terdekat: ${esc(nearest.name)} (±${km} km)`)
+        .openPopup();
+      gmState.map.flyTo([lat, lon], 10, { duration: .75 });
+    }
+    gmUpdateHud(`<i class="fa-solid fa-location-crosshairs" style="color:#34d399"></i> Terdekat: <b>${esc(nearest.name)}</b> (±${km} km).`);
+    gmUpdateWindy(lat, lon, `Lokasi Anda (dekat ${nearest.name})`, 9, false);
+    toast(`Lokasi ditemukan! Terdekat: ${nearest.name} (±${km} km)`, "ok");
+  }, err => toast("Gagal mengakses lokasi: " + (err.message || "izin ditolak"), "warn"), { enableHighAccuracy: true, timeout: 8000 });
+}
+
+function gmRenderMarkers(){
+  const items = gmFilteredCities();
+  if (items.length && !items.some(p => p.id === gmState.selectedId)) {
+    gmState.selectedId = items[0].id;
+  }
+  const activeCity = items.find(p => p.id === gmState.selectedId) || items[0] || PETA_BUDAYA[2];
+  gmRenderCityList(items);
+  gmRenderDetail(activeCity);
+
+  const host = $("#javaCultureMap");
+  if (!host) return;
+  if (!gmState.map || !window.L) {
+    gmRenderOfflineSvg(host);
+    return;
+  }
+
+  gmRenderRoutes();
+  gmState.markersLayer.clearLayers();
+  gmState.markerMap = {};
+  items.forEach(p => {
+    const col = PAS_HEX[p.pasaran] || "#22d3ee";
+    const isAct = p.id === gmState.selectedId;
+    const icon = L.divIcon({
+      className: "gm-pin",
+      html: `<div class="gm-pin-dot${isAct?" active":""}" style="background:${col}">${p.neptu}</div>`,
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor: [0, -12]
+    });
+    const marker = L.marker([p.lat, p.lon], { icon }).addTo(gmState.markersLayer);
+    marker.bindTooltip(esc(p.name.replace(" (Solo)", "")), { permanent: true, direction: "top", offset: [0, -14], className: "gm-city-lbl" });
+    marker.bindPopup(`
+      <div style="min-width:195px">
+        <div style="font-weight:800;color:${col};font-size:.84rem">${esc(p.name)}</div>
+        <div style="font-size:.68rem;color:#cbd5e1;margin:2px 0 4px">${esc(p.prov)} · ${esc(p.pasaran)} (Neptu ${p.neptu})</div>
+        <div style="font-size:.71rem;line-height:1.45;color:#e2e8f0">${esc(p.seni)}</div>
+      </div>`);
+    marker.on("click", () => gmSelectCity(p.id, false));
+    gmState.markerMap[p.id] = marker;
+  });
+}
+
+function initCultureMap(){
+  const host = $("#javaCultureMap");
+  if (!host) return;
+  if (gmState.map && gmState.container !== host) gmCleanupMap();
+  gmSyncControls();
+
+  if (!window.L) {
+    gmCleanupMap();
+    gmRenderMarkers();
+    const acOffline = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+    gmUpdateWindy(acOffline.lat, acOffline.lon, acOffline.name, 7, false);
+    return;
+  }
+
+  if (!gmState.map) {
+    gmState.container = host;
+    const map = L.map(host, { center: [-7.45, 111.0], zoom: 7, zoomControl: true, scrollWheelZoom: true });
+    gmState.map = map;
+    gmApplyBaseLayer();
+    gmState.routeLayer = L.layerGroup().addTo(map);
+    gmState.markersLayer = L.layerGroup().addTo(map);
+    if ("ResizeObserver" in window) {
+      gmState.resizeObs = new ResizeObserver(() => {
+        try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {}
+      });
+      gmState.resizeObs.observe(host);
+    }
+  }
+
+  gmRenderMarkers();
+  const activeC = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+  gmUpdateWindy(activeC.lat, activeC.lon, activeC.name, 7, false);
+  setTimeout(() => { try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {} }, 180);
+  setTimeout(() => { try { if (gmState.map) gmState.map.invalidateSize(false); } catch(e) {} }, 450);
+}
+
+
+/* ---------- 9C. INTEGRASI RADAR CUACA WINDY × WETON × PRANATA MANGSA ---------- */
+const PRANATA_MANGSA = [
+  { name:"Kasa (Kartika)", s:[6,22], e:[8,1], sifat:"Kemarau awal, angin timur kering & daun berguguran." },
+  { name:"Karo (Pusa)", s:[8,2], e:[8,24], sifat:"Tanah mulai retak, suhu siang terik & malam sejuk." },
+  { name:"Katelu (Manggasri)", s:[8,25], e:[9,17], sifat:"Puncak kering, embun pagi & sumber air menyusut." },
+  { name:"Kapat (Sitra)", s:[9,18], e:[10,12], sifat:"Sumur tenang, pancaroba awal mulai terasa." },
+  { name:"Kalima (Manggakala)", s:[10,13], e:[11,8], sifat:"Hujan pertama turun, tanah mulai gembur." },
+  { name:"Kanem (Naya)", s:[11,9], e:[12,21], sifat:"Musim hujan mantap, baik untuk olah lahan & tanam." },
+  { name:"Kapitu (Palguna)", s:[12,22], e:[2,2], sifat:"Puncak hujan & angin barat, waspadai banjir/longsor." },
+  { name:"Kawolu (Wisaka)", s:[2,3], e:[2,28], sifat:"Curah hujan masih tinggi & kelembapan maksimal." },
+  { name:"Kasanga (Jita)", s:[3,1], e:[3,25], sifat:"Hujan mulai berkurang, angin kencang sporadis." },
+  { name:"Kasapuluh (Srawana)", s:[3,26], e:[4,18], sifat:"Pancaroba ke kemarau, cuaca siang cepat berubah." },
+  { name:"Dhesta (Padrawana)", s:[4,19], e:[5,11], sifat:"Musim panen raya & peralihan udara lebih kering." },
+  { name:"Saddha (Asuji)", s:[5,12], e:[6,21], sifat:"Awal kemarau sejuk (bediding pagi hari)." }
+];
+
+function pranataMangsaOf(m, d){
+  const md = (m + 1) * 100 + d;
+  for (const pm of PRANATA_MANGSA) {
+    const a = pm.s[0] * 100 + pm.s[1], b = pm.e[0] * 100 + pm.e[1];
+    if (a <= b ? (md >= a && md <= b) : (md >= a || md <= b)) return pm;
+  }
+  return PRANATA_MANGSA[6];
+}
+
+function wmoToIndo(code){
+  const map = {
+    0:"Cerah", 1:"Cerah Berawan", 2:"Berawan Sebagian", 3:"Mendung",
+    45:"Berkabut", 48:"Kabut Tebal", 51:"Gerimis Ringan", 53:"Gerimis Sedang", 55:"Gerimis Lebat",
+    61:"Hujan Ringan", 63:"Hujan Sedang", 65:"Hujan Lebat", 71:"Salju Ringan",
+    80:"Hujan Lokal Ringan", 81:"Hujan Lokal Sedang", 82:"Hujan Lokal Deras",
+    95:"Badai Petir", 96:"Badai Petir & Hujan Es", 99:"Badai Petir Hebat"
+  };
+  return map[code] || "Berawan Dinamis";
+}
+
+function degToCompassId(deg){
+  const dirs = ["Utara","Timur Laut","Timur","Tenggara","Selatan","Barat Daya","Barat","Barat Laut"];
+  return dirs[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+}
+
+function gmBuildWindyUrl(lat, lon, ov, zoom){
+  const la = Number(lat).toFixed(4), lo = Number(lon).toFixed(4), z = zoom || 7;
+  return `https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=${z}&level=surface&overlay=${encodeURIComponent(ov || "rain")}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+}
+
+async function fetchLiveWeather(lat, lon){
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&timezone=Asia%2FJakarta`;
+  const data = await fetchJsonWithTimeout(url, 8000);
+  const c = data.current || {};
+  return {
+    temp: c.temperature_2m,
+    hum: c.relative_humidity_2m,
+    rain: c.precipitation,
+    code: c.weather_code,
+    cond: wmoToIndo(c.weather_code),
+    windSpd: c.wind_speed_10m,
+    windDeg: c.wind_direction_10m,
+    windDir: degToCompassId(c.wind_direction_10m || 0)
+  };
+}
+
+function gmUpdateWindy(lat, lon, label, zoom, skipWeather){
+  gmState.windyLat = +lat;
+  gmState.windyLon = +lon;
+  gmState.windyLabel = label || "Lokasi";
+  const z = zoom || 7;
+  const ov = gmState.windyOverlay || "rain";
+  const frame = $("#windyRadarFrame");
+  const src = gmBuildWindyUrl(gmState.windyLat, gmState.windyLon, ov, z);
+  if (frame && frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+  const titleEl = $("#windyTitle");
+  if (titleEl) titleEl.textContent = `Radar Live & Sinkronisasi Weton — ${gmState.windyLabel}`;
+  const lbl = $("#windyCoordsLbl");
+  if (lbl) lbl.textContent = `Koordinat: ${gmState.windyLat.toFixed(4)}, ${gmState.windyLon.toFixed(4)} · Overlay Windy: ${ov.toUpperCase()}`;
+  const ext = $("#windyExtLink");
+  if (ext) ext.href = `https://www.windy.com/?${gmState.windyLat.toFixed(4)},${gmState.windyLon.toFixed(4)},${Math.max(z, 8)}`;
+  gmSyncControls();
+  if (!skipWeather) gmRefreshWeather();
+}
+
+function gmSetWindyOverlay(ov){
+  const allowed = ["rain","wind","temp","clouds","pressure","waves"];
+  gmState.windyOverlay = allowed.includes(ov) ? ov : "rain";
+  gmUpdateWindy(gmState.windyLat, gmState.windyLon, gmState.windyLabel, 7, true);
+  toast("Overlay Windy: " + gmState.windyOverlay.toUpperCase());
+}
+
+async function gmRefreshWeather(){
+  const synth = $("#windyWetonSynth");
+  if (!synth) return;
+  const cNow = currentClockInfo();
+  const pm = pranataMangsaOf(cNow.m, cNow.d);
+  const city = PETA_BUDAYA.find(x => x.id === gmState.selectedId) || PETA_BUDAYA[2];
+  const arahPasaran = PASARAN[cNow.w.pasIdx].arahK;
+  const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  setTxt("#wkMangsa", pm.name);
+  setTxt("#wkTemp", "Memuat…");
+  try {
+    const wx = await fetchLiveWeather(gmState.windyLat, gmState.windyLon);
+    gmState.lastWeather = wx;
+    setTxt("#wkTemp", `${wx.temp}°C · ${wx.cond}`);
+    setTxt("#wkHum", `${wx.hum}% · ${wx.rain} mm`);
+    setTxt("#wkWind", `${wx.windSpd} km/j (${wx.windDir})`);
+    const selarasArah = wx.windDir.toLowerCase().includes(arahPasaran.toLowerCase());
+    const tips = wx.rain > 1 || [61,63,65,80,81,82,95,96,99].includes(wx.code)
+      ? "Utamakan keselamatan perjalanan, sedia jas hujan/payung, dan jadwalkan acara luar ruang dengan tenda cadangan."
+      : wx.windSpd >= 25
+        ? "Angin tergolong kencang — hindari berteduh di bawah pohon rapuh dan amankan perlengkapan luar ruang."
+        : "Cuaca relatif bersahabat untuk aktivitas silaturahmi, perjalanan, maupun hajat baik.";
+    synth.innerHTML = `
+      <strong style="color:var(--em2)"><i class="fa-solid fa-compass"></i> Sintesis Weton × Cuaca Aktual (${esc(gmState.windyLabel)})</strong><br>
+      Hari ini <b>${esc(cNow.w.weton)} (Neptu ${cNow.w.neptu})</b> berada di Mangsa <b>${esc(pm.name)}</b> (<i>${esc(pm.sifat)}</i>).
+      Cuaca live Open-Meteo: <b>${esc(wx.cond)}, ${wx.temp}°C</b>, kelembapan <b>${wx.hum}%</b>, curah hujan <b>${wx.rain} mm</b>, angin dari arah <b>${esc(wx.windDir)} (${wx.windSpd} km/j)</b>.
+      ${city ? `Simpul budaya <b>${esc(city.name)}</b> berpasaran simbolik <b>${esc(city.pasaran)}</b>.` : ""}
+      Arah simbolik pasaran hari ini: <b>${esc(arahPasaran)}</b> (${selarasArah ? "selaras dengan arah angin aktual ✓" : "berbeda arah dari angin aktual — tetap utamakan data meteorologi nyata"}).<br>
+      <span style="color:var(--am)"><b>Saran Praktis:</b> ${esc(tips)}</span>
+      <span style="color:var(--txt3);font-size:.66rem;display:block;margin-top:4px">Catatan ilmiah: Weton &amp; Pranata Mangsa adalah referensi budaya tradisional; keputusan keselamatan selalu mengacu pada radar Windy, Open-Meteo &amp; BMKG.</span>`;
+  } catch (e) {
+    setTxt("#wkTemp", "Offline / CORS");
+    setTxt("#wkHum", "—");
+    setTxt("#wkWind", "—");
+    synth.innerHTML = `
+      <strong style="color:var(--am)"><i class="fa-solid fa-wifi"></i> Mode Ringkasan Budaya (Cuaca API tidak terjangkau)</strong><br>
+      Hari ini <b>${esc(cNow.w.weton)} (Neptu ${cNow.w.neptu})</b> · Arah simbolik pasaran <b>${esc(arahPasaran)}</b> · Mangsa <b>${esc(pm.name)}</b> (<i>${esc(pm.sifat)}</i>).
+      Pantau radar awan &amp; hujan langsung melalui peta Windy di atas atau tombol <b>Buka di Windy</b>.`;
+  }
+}
+
+function gmAskWeatherWeton(){
+  const wx = gmState.lastWeather;
+  if (wx) askPreset(`cuaca ${gmState.windyLabel} ${wx.cond} ${wx.temp}°C angin ${wx.windDir} gabungkan dengan weton hari ini`);
+  else askPreset(`cuaca ${gmState.windyLabel} dan weton hari ini`);
+}
+
 /* ---------- 21. BOOTSTRAP ---------- */
 (function init(){
   applyTheme(state.theme);
@@ -4290,6 +5224,7 @@ document.addEventListener("keydown", e => {
   EarthEngine.mount($("#bgEarthCanvas"), { camZ:2.9, radius:1.05, speed:0.0014, bg:true, starCount:700 });
   runBootSequence();
 })();
+
 </script>
 </body>
 </html>
